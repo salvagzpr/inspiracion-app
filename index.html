@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Inspiración</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml"><meta name="theme-color" content="#ffe81f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#111,#f4f4f4);--q:light-dark(#ececec,#202020);--l:light-dark(#111,#8a8a8a);--s:light-dark(#555,#b5b5b5);--ac:#ff2fc0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0}h1{font-size:32px;font-weight:800}h2{font-size:26px;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:2px solid var(--l);border-radius:4px;padding:8px 12px;min-height:44px}
+button{cursor:pointer;font-weight:600}button.p,#gT button.on{background:light-dark(#111,#fff);color:light-dark(#fff,#111);border-color:light-dark(#111,#fff)}
+textarea{width:100%;resize:vertical;line-height:1.5}label{display:block;font-weight:600;font-size:14px}label>*{display:block;width:100%;margin-top:4px;font-weight:400}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+.cua{background-image:conic-gradient(var(--q) 25%,#0000 0 50%,var(--q) 0 75%,#0000 0);background-size:28px 28px}
+.b{padding:22px max(4vw,16px)}.b>*{max-width:1240px;margin-inline:auto}.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.s{color:var(--s);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px max(4vw,16px);border-bottom:2px solid var(--l)}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:4px}nav a.on{background:#ffe81f;color:#111}
+@media(max-width:760px){header{justify-content:space-between}nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:9px 8px;flex:none}}
+</style>
+<header><h1>Inspiración</h1><nav id="nav"><a href="#soltar">Soltar</a><a href="#radar">Radar</a><a href="#jugar">Jugar</a><a href="#tablero">Tablero</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a></nav><button class="p" id="mas">Añadir pieza</button></header>
+<p id="est" class="s" role="status" style="margin:0;padding:6px max(4vw,16px)" hidden></p>
+<p id="aviso" class="b s" role="status" style="padding-block:10px;margin:0">Abriendo la colección…</p>
+<style>
+.g{columns:270px;column-gap:14px}.r{break-inside:avoid;margin:0 0 14px;padding:14px;color:#111;background:var(--c,#eee);position:relative;overflow-wrap:anywhere}
+.r p{margin:0;white-space:pre-wrap;font-size:17px;line-height:1.38}.r .k{font-size:13px;margin-top:8px;opacity:.85}.r .k a{color:inherit}.r img{display:block;max-width:100%;margin-bottom:8px}
+.r .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.r .m button{background:#fff;color:#111;border:1.5px solid #111;font-size:14px;padding:4px 10px;min-height:44px}.r .m button.on{background:#111;color:#fff}
+.r mark{background:#fff;color:inherit;padding:0 2px}.r.l p{max-height:12.5em;overflow:hidden}.r.l p.ab{max-height:none}
+#sol textarea{font-size:20px;min-height:130px;background:var(--bg)}
+</style>
+<main>
+<section id="v-soltar" hidden><div class="b cua" id="sol"><div><h2>Suelte una idea</h2>
+<p style="margin:6px 0 10px"><span style="background:var(--bg)">Mientras escribe aparecen debajo las piezas que se le parecen.</span></p>
+<textarea id="idea" aria-label="Su idea" placeholder="Una imagen, una escena, algo que ha oído en la calle…"></textarea>
+<div class="f" style="margin-top:10px"><button class="p" id="idG">Guardar idea</button><button id="idM" hidden>Dictar</button><button id="idC">Copiar para una IA</button><button id="idL">Vaciar</button></div>
+<p class="s" id="idE" role="status" style="margin:8px 0 0"></p></div></div>
+<div class="b"><h3 id="afT" style="margin-bottom:12px">Piezas para empezar</h3><div class="g" id="af"></div></div></section>
+
+<style>.ra{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 20px;padding:18px 0;border-top:2px solid var(--l)}.ra time{font:800 22px/1.1 Gabarito,sans-serif}.ra h3{font-size:21px}.ra p{margin:6px 0 0;max-width:70ch}.ra .f{margin-top:12px}.ra .alta{background:#ffe81f;color:#111;padding:1px 7px;font-size:13px;font-weight:600}@media(max-width:600px){.ra{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="v-radar" hidden><div class="b cua"><div><h2>Radar</h2><p style="margin:6px 0 12px"><span style="background:var(--bg)">Fechas, tendencias y conversaciones de todo el mundo que puede aprovechar con lo que ya tiene.</span></p><div class="f"><select id="raK" aria-label="Clase"></select><button id="raN">Añadir oportunidad</button><button id="raI">Informe de la semana</button></div><p class="s" id="raU" style="margin:8px 0 0"></p><p class="s" id="raE" role="status" style="margin:8px 0 0"></p></div></div><div class="b"><div id="inf" hidden style="margin-bottom:30px"></div><div id="ral"></div></div></section>
+
+<section id="v-jugar" hidden><div class="b cua"><div><h2 id="juT"></h2><p id="juD" style="margin:6px 0 12px"></p><div class="f" id="modos"></div></div></div>
+<div class="b"><div class="f" style="margin-bottom:14px"><button class="p" id="juR">Otra tirada</button><label class="f" style="font-weight:400"><input type="checkbox" id="fuerte" style="width:22px;min-height:22px;margin:0">Incluir humor subido de tono</label></div>
+<div id="cons" style="font:800 24px/1.2 Gabarito,sans-serif;margin:0 auto 16px"></div><div class="g" id="mesa"></div><ol id="sie" hidden style="padding-left:22px;line-height:1.7"></ol>
+<div><textarea id="juN" rows="5" aria-label="Lo que sale de aquí" placeholder="Escriba aquí lo que salga…"></textarea><div class="f" style="margin-top:10px"><button class="p" id="juG">Guardar como idea</button><button id="juB">Llevar al tablero</button><span id="crono" class="s"></span></div></div></div></section>
+
+<style>
+#lz{height:max(420px,calc(100vh - 230px));overflow:auto;border-block:2px solid var(--l);max-width:none!important;touch-action:pan-x pan-y}
+#pl{position:relative;width:2600px;height:1800px;transform-origin:0 0}#pl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#pl line{stroke:var(--ac);stroke-width:4}
+.n{position:absolute;width:220px;padding:10px;color:#111;background:var(--c,#fff);border:2px solid #0000;cursor:grab;user-select:none;touch-action:none;font-size:15px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.n>div{max-height:11em;overflow:hidden}.n.on{border-color:var(--ink);outline:3px solid var(--ac)}.n img{max-width:100%;display:block;pointer-events:none}
+</style>
+<section id="v-tablero" hidden><div class="b" style="padding-block:14px"><div class="f"><select id="tbS" aria-label="Tablero"></select><button id="tbN">Nuevo</button><select id="tbL" aria-label="Plantilla"></select><button id="tbT">Nota</button><button id="tbA">Tres al azar</button><button id="tbP">Afines a la elegida</button><button id="tbE">Enlazar</button><button id="tbQ">Quitar</button><button id="zM" aria-label="Alejar">−</button><button id="zP" aria-label="Acercar">+</button><button class="p" id="tbI">Convertir en idea</button></div><p class="s" id="tbH" role="status" style="margin:8px 0 0">Toque un recorte para elegirlo y arrástrelo para moverlo.</p></div>
+<div id="lz" class="cua"><div id="pl"></div></div></section>
+
+<section id="v-coleccion" hidden><div class="b cua"><div><h2>Colección</h2><div class="f" style="margin-top:12px"><input id="bus" type="search" placeholder="Buscar" aria-label="Buscar" style="flex:1 1 200px"><select id="fT" aria-label="Tipo"></select><select id="fG" aria-label="Tema"></select><button id="fF" aria-pressed="false">Favoritas</button><button id="cop">Copia de seguridad</button></div></div></div>
+<div class="b"><p class="s" id="cn" style="margin-top:0"></p><div class="g" id="col"></div><div class="f"><button id="vm" hidden>Ver más</button></div></div></section>
+
+<style>.id{border:2px solid var(--l);border-radius:4px;padding:16px;margin-bottom:16px}.id .f{margin-top:10px}.mini{font-size:14px;background:var(--c);color:#111;padding:5px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
+<section id="v-ideas" hidden><div class="b cua"><div><h2>Ideas</h2><div class="f" style="margin-top:12px"><select id="iE" aria-label="Estado"></select><select id="iF" aria-label="Forma"></select></div></div></div><div class="b"><div id="ids"></div></div></section>
+</main>
+<style>dialog{border:2px solid var(--l);background:var(--bg);color:var(--ink);width:min(620px,94vw);max-height:92vh;padding:20px;border-radius:4px}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}.t2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#gT button{font-size:14px;padding:4px 10px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;border:2px solid #fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:94vw}#toast button{background:#fff;color:#111}</style>
+<dialog id="dlg"><form id="frm" method="dialog"><h2 id="dT">Añadir pieza</h2>
+<label>Tipo<select id="pT"></select></label>
+<label>Texto<textarea id="pX" rows="5"></textarea></label>
+<label class="f" id="pVl" style="font-weight:400"><input type="checkbox" id="pV" style="width:22px;min-height:22px;margin:0">Son varias: separar donde haya una línea en blanco</label>
+<label id="pIl">Foto<input type="file" id="pI" accept="image/*"></label>
+<div class="t2"><label>Autor<input id="pA"></label><label>Obra, disco o fuente<input id="pF"></label><label>Página o minuto<input id="pP"></label><label>Enlace<input id="pU" type="url" placeholder="https://"></label></div>
+<label>Nota propia<textarea id="pN" rows="2"></textarea></label>
+<div><b style="font-size:14px">Temas</b><div class="f" id="gT" style="margin-top:6px"></div></div>
+<details id="oD"><summary>Texto original de Keep</summary><p id="oT" style="white-space:pre-wrap"></p></details>
+<p class="s" id="dE" role="alert" style="margin:0"></p>
+<div class="f"><button class="p" type="submit" id="dG">Guardar</button><button type="button" id="dM" hidden>Dictar</button><button type="button" id="dC">Cancelar</button><button type="button" id="dB" style="margin-left:auto">Eliminar</button></div></form></dialog>
+<div id="toast" hidden role="status"><span></span><button>Deshacer</button></div>
+<script src="datos.js"></script><script src="nucleo.js"></script><script src="app.js"></script>
+</body></html>

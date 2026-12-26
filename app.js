@@ -1,0 +1,316 @@
+{
+const $ = i => document.getElementById(i), N = window.Nucleo;
+const el = (t, p = {}, ...h) => { const e = Object.assign(document.createElement(t), p); e.append(...h.filter(x => x != null)); return e; };
+const COL = { 'frase hecha': '#ff9a1f', 'frase': '#ff8fe0', 'chiste': '#ffe81f', 'fragmento': '#62c8e0', 'palabra': '#f1f1f1', 'película': '#ff7a63', 'libro': '#9fd0ff', 'música': '#8ff0d0', 'foto': '#dcdcdc', 'blog y pódcast': '#b9a8f5', 'otro': '#e6d3b8' };
+const EST = ['semilla', 'en marcha', 'terminada'], FOR = ['sin decidir', 'texto', 'locución', 'pódcast', 'foto', 'vídeo', 'red social'];
+const alea = a => a[Math.floor(Math.random() * a.length)];
+const mezcla = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const ls = { g: k => { try { return localStorage.getItem(k) } catch { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch { } } };
+let db = null, assets = null, dic = null, desc = null;
+let lotes = {}, sueltas = {}, todas = [], P = new Map(), ix = N.indice([]), ideas = [], tabs = {}, listo = { l: 0, p: 0 };
+
+/* ---------- avisos ---------- */
+let tt; const toast = (m, f) => { const t = $('toast'); t.hidden = false; t.firstElementChild.textContent = m; const b = t.lastElementChild; b.hidden = !f; b.onclick = () => { t.hidden = true; f(); }; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 7000); };
+const fallo = e => toast(e && e.code === 'quota_exceeded' ? 'La base de datos está llena: no se ha guardado.' : 'No se ha podido guardar. Inténtelo de nuevo.');
+const guardar = async f => { if (!db) { toast('Sin conexión con la base de datos: no se ha guardado.'); return false; } try { await f(); return true; } catch (e) { fallo(e); return false; } };
+
+/* ---------- datos ---------- */
+function rehacer() {
+  P = new Map();
+  for (const [l, d] of Object.entries(lotes)) for (const [id, p] of Object.entries(d.items || {})) if (!p.del) P.set(id, { ...p, id, l });
+  for (const [id, p] of Object.entries(sueltas)) P.set(id, { ...p, id });
+  todas = [...P.values()]; ix = N.indice(todas); $('aviso').hidden = todas.length > 0;
+  if (listo.l && listo.p && !todas.length) $('aviso').textContent = 'La colección está vacía. Pulse «Añadir pieza» para empezar.';
+  pintar();
+}
+const limpia = p => { const { id, l, ...r } = p; return JSON.parse(JSON.stringify(r)); };
+const ponPieza = p => guardar(() => p.l ? db.doc('lotes/' + p.l).update({ items: { [p.id]: { x: '', a: '', f: '', pg: '', u: '', n: '', g: [], s: 0, ...limpia(p), del: false } } }) : db.doc('piezas/' + p.id).set(limpia(p)));
+async function quitaPieza(p) { if (await guardar(() => p.l ? db.doc('lotes/' + p.l).update({ items: { [p.id]: { del: true } } }) : db.doc('piezas/' + p.id).delete())) toast('Pieza eliminada.', () => ponPieza(p)); }
+const guardaIdea = i => { const { id, ...r } = i; return guardar(() => db.doc('ideas/' + id).set(JSON.parse(JSON.stringify(r)))); };
+async function nuevaIdea(x, p, via) { if (!x.trim() && !p.length) { toast('Escriba algo o elija alguna pieza.'); return false; } const ok = await guardaIdea({ id: nid(), x: x.trim(), p, via, e: 'semilla', fo: 'sin decidir', c: hoy() }); if (ok) toast('Idea guardada en «Ideas».'); return ok; }
+
+/* ---------- recortes ---------- */
+const imagen = p => { const i = el('img', { alt: p.x || 'Foto' }); window.ponFoto(i, p.img); return i; };
+const pie = p => [p.a, p.f, p.pg && 'p. ' + p.pg].filter(Boolean).join(' · ');
+function resalta(nodo, texto, comunes) {
+  if (!comunes || !comunes.length) { nodo.textContent = texto; return; }
+  for (const t of texto.split(/([\p{L}\p{N}]+)/u)) nodo.append(t && comunes.includes(N.raizDe(N.norm(t))) ? el('mark', { textContent: t }) : t);
+}
+function recorte(p, op = {}) {
+  const d = el('article', { className: 'r' + ((p.x || '').length > 420 ? ' l' : '') }); d.style.setProperty('--c', COL[p.t] || COL.otro);
+  if (p.img) d.append(imagen(p));
+  const t = el('p'); resalta(t, p.x || '', op.comunes); d.append(t);
+  if (p.t === 'palabra' && p.n) d.append(el('div', { className: 'k', textContent: p.n }));
+  const k = el('div', { className: 'k', textContent: [p.t, pie(p)].filter(Boolean).join(' · ') });
+  if (/^https:\/\//.test(p.u || '')) k.append(' · ', el('a', { href: p.u, target: '_blank', rel: 'noopener', textContent: 'abrir' }));
+  d.append(k);
+  const por = op.por || (op.temas && op.temas.length ? 'Tema común: ' + op.temas.join(', ') : ''); if (por) d.append(el('div', { className: 'k', textContent: por }));
+  const m = el('div', { className: 'm' }), b = (n, f, on) => { const q = el('button', { type: 'button', textContent: n, className: on ? 'on' : '' }); q.onclick = () => f(q); m.append(q); };
+  if (d.classList.contains('l')) b('Leer entero', q => { q.textContent = t.classList.toggle('ab') ? 'Recoger' : 'Leer entero'; });
+  if (op.elegir) b(op.elegida ? 'Unida' : 'Unir', op.elegir, op.elegida);
+  if (op.fijar) b(op.fija ? 'Fijada' : 'Fijar', op.fijar, op.fija);
+  if (p.t !== 'palabra') b('Afines', () => { hilo = p.id; if (vista() === 'soltar') pintaSoltar(); else location.hash = 'soltar'; $('afT').scrollIntoView({ block: 'start' }); });
+  b('Al tablero', () => alTablero([p.id]));
+  if (!op.corto) { b('Favorita', () => ponPieza({ ...p, fav: !p.fav }), p.fav); b('Editar', () => abrir(p)); }
+  d.append(m); return d;
+}
+
+/* ---------- soltar una idea ---------- */
+let unidas = new Set(), inicio = null, hilo = null;
+$('idea').value = ls.g('insp-borrador') || '';
+function pintaSoltar() {
+  const q = $('idea').value, af = $('af'); let r = [];
+  if (hilo && P.has(hilo)) { const h = P.get(hilo); r = [{ p: h }, ...N.afines(ix, h.x + ' ' + (h.n || ''), { fuera: [hilo], temas: h.g && h.g.length ? h.g : undefined, max: 40 }).filter(x => x.p.t !== 'palabra').slice(0, 14)]; $('afT').textContent = 'En la línea de esta pieza'; }
+  else if (q.trim().length > 2) { const c = {}; r = N.afines(ix, q, { max: 120 }).filter(x => (c[x.p.t] = (c[x.p.t] || 0) + 1) <= (x.p.t === 'palabra' ? 3 : 6)).slice(0, 18); $('afT').textContent = r.length ? 'Se parecen a su idea' : 'Nada se le parece todavía: pruebe con otra palabra'; }
+  else { if (!inicio && todas.length) inicio = mezcla(todas.filter(p => !p.s && p.t !== 'palabra')).slice(0, 9).map(p => p.id); r = (inicio || []).filter(i => P.has(i)).map(i => ({ p: P.get(i) })); $('afT').textContent = 'Piezas para empezar'; }
+  const vis = new Set(r.map(x => x.p.id)), fijas = [...unidas].filter(i => P.has(i) && !vis.has(i)).map(i => ({ p: P.get(i) }));
+  af.replaceChildren(...[...fijas, ...r].map(x => recorte(x.p, { comunes: x.comunes, temas: x.temas, por: x.por, elegida: unidas.has(x.p.id), elegir: () => { unidas.has(x.p.id) ? unidas.delete(x.p.id) : unidas.add(x.p.id); pintaSoltar(); } })));
+  $('idG').textContent = unidas.size ? `Guardar idea con ${unidas.size} ${unidas.size > 1 ? 'piezas' : 'pieza'}` : 'Guardar idea';
+}
+let ti; $('idea').oninput = () => { ls.s('insp-borrador', $('idea').value); hilo = null; clearTimeout(ti); ti = setTimeout(pintaSoltar, 220); };
+const vaciar = () => { $('idea').value = ''; ls.s('insp-borrador', ''); unidas.clear(); inicio = hilo = null; $('idE').textContent = ''; pintaSoltar(); };
+$('idL').onclick = vaciar;
+$('idG').onclick = async () => { if (await nuevaIdea($('idea').value, [...unidas], 'soltar')) vaciar(); };
+$('idC').onclick = async () => {
+  const q = $('idea').value.trim(); if (!q) { $('idE').textContent = 'Escriba antes la idea.'; return; }
+  const lista = N.afines(ix, q, { max: 40 }).map(r => r.p).concat(mezcla(todas.filter(p => p.t !== 'palabra' && !p.s)).slice(0, 80)).filter((p, i, a) => p.t !== 'palabra' && a.findIndex(x => x.id === p.id) === i);
+  const t = 'Ayúdame a encontrar conexiones inesperadas entre mi idea y mi colección de textos. Elige entre 6 y 9 piezas y di por qué en una frase cada una. Prefiere la relación de fondo (imagen, conflicto, tono, ironía) a la coincidencia de palabras. Después propón tres formas de empezar.\n\nMI IDEA:\n' + q + '\n\nMI COLECCIÓN:\n' + lista.map(p => '- [' + p.t + '] ' + (p.x || '').replace(/\s+/g, ' ').slice(0, 220)).join('\n');
+  try { await navigator.clipboard.writeText(t); $('idE').textContent = 'Copiado, con ' + lista.length + ' piezas. Péguelo en la IA que prefiera, desde una cuenta personal.'; } catch { $('idE').textContent = 'El navegador no ha dejado copiar.'; }
+};
+
+/* ---------- juegos ---------- */
+const CONS = ['Escriba diez líneas sin levantar la mano', 'Cuéntelo en un minuto de locución', 'Conviértalo en un diálogo entre dos personas que no se escuchan', 'Busque o haga una foto que lo diga sin palabras', 'Escriba solo la primera frase de una novela', 'Escríbalo como una carta que no se enviará', 'Hágalo un microrrelato de 50 palabras', 'Cuéntelo como si fuera una noticia del pueblo', 'Escriba la escena de antes y no la que cuenta', 'Prepare el arranque de un episodio de pódcast', 'Escríbalo para el pie de una foto propia', 'Hágalo monólogo de alguien que espera el autobús'];
+const TRAB = ['sin usar adjetivos', 'en segunda persona', 'sin nombrar el tema', 'con un olor y un ruido', 'en presente', 'con una pregunta al final', 'sin la letra «q»', 'con un personaje de más de 80 años', 'en un solo lugar cerrado', 'con un objeto que se repite'];
+const GIRO = ['Defienda justo lo contrario', '¿Quién la diría en su lecho de muerte?', 'Póngala en boca de un niño', '¿Qué pasó un minuto antes?', 'Tómesela al pie de la letra', '¿Y si fuera mentira?', 'Llévela a otro siglo', 'Cámbiele el final', 'Cuéntela desde un objeto de la escena'];
+const VOZ = [['un narrador de documental', 'un vecino que cotillea', 'un villano elegante', 'una abuela que no se fía', 'un locutor de radio de madrugada', 'un vendedor de feria', 'alguien que acaba de llorar', 'un profesor harto'], ['susurrando', 'aguantando la risa', 'con prisa', 'con pausas largas', 'como si fuera un secreto', 'muy cerca del micrófono', 'de menos a más'], ['Grabe tres tomas y quédese con la peor', 'Marque antes las respiraciones', 'Cambie la intención en la última frase', 'Diga una versión neutra y otra exagerada']];
+const CARTA = ['Empiece por lo que le da vergüenza contar', 'Quite la primera frase y vea si hace falta', 'Haga la versión mala a propósito', 'Cambie de cuarto y siga', '¿Qué diría esto si tuviera la mitad de palabras?', 'Trabaje diez minutos y pare aunque vaya bien', 'Léalo en voz alta y corrija donde tropiece', 'Cuénteselo a alguien que no lee', 'Deje el hueco y siga', 'Copie el ritmo, no las palabras', '¿Qué está evitando decir?', 'Escriba el final ahora', 'Use lo primero que vea a su izquierda', 'Conserve el error', 'Ponga nombre y apellidos a lo que es general', 'Baje el volumen', 'Hágalo para una sola persona', 'Repítalo tres veces y cambie la tercera', 'Mire una foto suya de hace diez años', 'Que lo cuente quien pierde', 'Salga de la escena antes de que termine', 'Cambie el lugar por La Puebla en agosto', 'Escuche una canción entera sin hacer nada más', 'Deje una pregunta sin responder'];
+const SCA = [['Sustituir', '¿Y si cambia quién, dónde o cuándo?'], ['Combinar', '¿Con qué otra pieza se mezclaría?'], ['Adaptar', '¿Cómo sería en otro género o formato?'], ['Modificar', '¿Qué pasa si lo exagera o lo reduce al mínimo?'], ['Dar otro uso', '¿Sirve como título, como escena, como audio, como pie de foto?'], ['Eliminar', '¿Qué parte sobra?'], ['Invertir', '¿Y si empieza por el final o habla el otro?']];
+const JUE = {
+  paseo: ['Paseo', 'De una en una, empezando por las que hace más tiempo que no ve.', () => 1, () => '¿Le dice algo hoy?'],
+  cruce: ['Cruce', 'Tres piezas que no se conocen. ¿Qué las une?', () => 3, () => alea(['¿Qué historia las junta a las tres?', '¿Quién podría decir las tres el mismo día?', 'Una es el principio, otra el conflicto y otra el final', 'Quédese con una palabra de cada una', '¿Qué título tendrían juntas?'])],
+  reto: ['Reto', 'Una pieza, un encargo y una traba.', () => 1, () => alea(CONS) + ', ' + alea(TRAB) + '.'],
+  giro: ['Dar la vuelta', 'Una frase conocida, mirada desde otro lado.', () => 1, () => alea(GIRO)],
+  palabras: ['Tres palabras', 'Tres palabras de su vocabulario que deben caber en el mismo texto.', () => 3, () => 'Úselas las tres en menos de ' + alea([40, 60, 80, 100]) + ' palabras.'],
+  cadena: ['Cadena', 'Cada pieza llama a la siguiente por afinidad. Pulse «Otra tirada» para añadir un eslabón.', () => 1, () => 'Siga el hilo. ¿Adónde lleva?'],
+  siete: ['Siete preguntas', 'Una pieza y siete maneras de transformarla.', () => 1, () => ''],
+  carta: ['Desbloqueo', 'Una carta para cuando se atasque. Haga caso o deje que le lleve a otro sitio.', () => 0, () => alea(CARTA)],
+  voz: ['Voz', 'Un texto para locutar, con personaje e intención.', () => 1, () => 'Dígalo como ' + alea(VOZ[0]) + ', ' + alea(VOZ[1]) + '. ' + alea(VOZ[2]) + '.'],
+  tema: ['Un tema', 'Varias miradas sobre un mismo asunto.', () => 4, () => '']
+};
+let vistas = {}, tv, modo = 'cruce', mesa = [], fijas = new Set(), t0 = 0;
+$('fuerte').checked = ls.g('insp-fuerte') === '1';
+const bolsa = () => todas.filter(p => ($('fuerte').checked || !p.s) && (modo === 'palabras' ? p.t === 'palabra' : modo === 'giro' ? /frase/.test(p.t) : modo === 'voz' ? ['frase', 'chiste', 'fragmento', 'blog y pódcast'].includes(p.t) && (p.x || '').length > 60 : p.t !== 'palabra'));
+function tirar(nuevo) {
+  if (nuevo) { mesa = []; fijas.clear(); }
+  const b = bolsa(), n = JUE[modo][2](); let c = JUE[modo][3]();
+  if (modo === 'carta') { while (c === $('cons').textContent) c = alea(CARTA); mesa = []; }
+  else if (modo === 'paseo') {
+    const o = mezcla(b).sort((x, y) => (vistas[x.id] || 0) - (vistas[y.id] || 0)), s = o.find(p => p.id !== mesa[0]);
+    if (s) { mesa = [s.id]; vistas[s.id] = Math.floor(Date.now() / 1000); clearTimeout(tv); tv = setTimeout(() => db && db.doc('ajustes/paseo').set({ v: vistas }).catch(() => {}), 1500); }
+  } else if (modo === 'cadena' && mesa.length) {
+    const u = P.get(mesa[mesa.length - 1]), si = new Set(b.map(p => p.id)); const a = u ? N.afines(ix, u.x, { fuera: mesa, max: 40 }).filter(r => si.has(r.p.id)).slice(0, 5) : [];
+    const s = a.length ? alea(a).p : alea(b.filter(p => !mesa.includes(p.id))); if (s) mesa.push(s.id);
+  } else if (modo === 'tema') {
+    const g = alea(N.TEMAS.filter(t => b.filter(p => (p.g || []).includes(t)).length >= 4)); c = g || 'Añada más piezas con tema'; mesa = mezcla(b.filter(p => (p.g || []).includes(g))).slice(0, n).map(p => p.id);
+  } else {
+    const q = mesa.filter(i => fijas.has(i)), us = new Set(q.map(i => P.get(i)?.t));
+    for (const p of [...mezcla(b).filter(p => !q.includes(p.id))].sort((x, y) => 0)) { if (q.length >= n) break; if (modo === 'cruce' && us.has(p.t) && us.size < new Set(b.map(z => z.t)).size) continue; if (q.includes(p.id)) continue; q.push(p.id); us.add(p.t); }
+    mesa = q;
+  }
+  $('cons').textContent = c; t0 = Date.now(); pintaJuego();
+}
+function pintaJuego() {
+  $('juT').textContent = JUE[modo][0]; $('juD').innerHTML = ''; $('juD').append(el('span', { textContent: JUE[modo][1], style: 'background:var(--bg)' }));
+  $('modos').replaceChildren(...Object.entries(JUE).map(([k, j]) => { const b = el('button', { type: 'button', textContent: j[0], className: k === modo ? 'p' : '' }); b.onclick = () => { modo = k; tirar(true); }; return b; }));
+  if (!mesa.length && bolsa().length && modo !== 'carta') return tirar();
+  if (modo === 'carta' && !$('cons').textContent) return tirar();
+  $('sie').hidden = modo !== 'siete'; $('sie').replaceChildren(...SCA.map(([a, b]) => el('li', {}, el('b', { textContent: a + '. ' }), b)));
+  $('mesa').replaceChildren(...mesa.filter(i => P.has(i)).map(i => recorte(P.get(i), { corto: 1, fija: fijas.has(i), fijar: ['cadena', 'tema', 'paseo'].includes(modo) ? null : () => { fijas.has(i) ? fijas.delete(i) : fijas.add(i); pintaJuego(); } })));
+}
+$('juR').onclick = () => tirar(); $('fuerte').onchange = () => { ls.s('insp-fuerte', $('fuerte').checked ? '1' : '0'); tirar(true); };
+$('juN').value = ls.g('insp-juego') || ''; $('juN').oninput = () => ls.s('insp-juego', $('juN').value);
+$('juG').onclick = async () => { const c = $('cons').textContent; if (await nuevaIdea($('juN').value.trim() || c, [...mesa], JUE[modo][0] + (c ? ': ' + c : ''))) { $('juN').value = ''; ls.s('insp-juego', ''); } };
+$('juB').onclick = () => { if (mesa.length) return alTablero(mesa); if (!tab()) nuevoTab(); tab().it[nid()] = { x: $('cons').textContent, ...sitio() }; guardaTab(); toast('Añadida al tablero.'); };
+setInterval(() => { if (!$('v-jugar').hidden && t0) { const s = Math.floor((Date.now() - t0) / 1000); $('crono').textContent = 'Tiempo con esta tirada: ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, 1000);
+
+/* ---------- tablero ---------- */
+let zo = +ls.g('insp-zoom') || 1, tb = ls.g('insp-tablero'), sel = null, enl = false, cola = Promise.resolve(), tg = {};
+const tab = () => tabs[tb];
+function guardaTab(id = tb) { clearTimeout(tg[id]); tg[id] = setTimeout(() => { delete tg[id]; const d = JSON.parse(JSON.stringify(tabs[id])); cola = cola.then(() => guardar(() => db.doc('tableros/' + id).set(d))); }, 500); }
+function nuevoTab(n) { tb = nid(); tabs[tb] = { n: n || 'Tablero ' + (Object.keys(tabs).length + 1), it: {}, en: [], c: Date.now() }; ls.s('insp-tablero', tb); sel = null; }
+function sitio() { const z = $('lz'), k = Object.keys(tab().it).length, a = Math.max(1, Math.floor((z.clientWidth || 700) / zo / 240)); return { l: Math.min(2360, (z.scrollLeft || 0) / zo + 16 + (k % a) * 236), t: Math.min(1590, (z.scrollTop || 0) / zo + 16 + (Math.floor(k / a) % 7) * 212) }; }
+function alTablero(ids, callado) { if (!db) return toast('Sin conexión con la base de datos.'); if (!tab()) nuevoTab(); let n = 0; for (const i of ids) if (!Object.values(tab().it).some(o => o.p === i)) { tab().it[nid()] = { p: i, ...sitio() }; n++; } guardaTab(); if (!callado) toast(n ? 'Añadido a «' + tab().n + '».' : 'Ya estaba en el tablero.'); if (!$('v-tablero').hidden) pintaTab(); }
+function lineas() { const s = $('pl').querySelector('svg'); if (!s) return; s.replaceChildren(...(tab()?.en || []).map(e => { const [a, b] = [e.a, e.b].map(i => $('n-' + i)); if (!a || !b) return ''; const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); for (const [k, v] of Object.entries({ x1: a.offsetLeft + a.offsetWidth / 2, y1: a.offsetTop + a.offsetHeight / 2, x2: b.offsetLeft + b.offsetWidth / 2, y2: b.offsetTop + b.offsetHeight / 2 })) l.setAttribute(k, v); return l; }).filter(Boolean)); }
+function pintaTab() {
+  if (!tab()) tb = Object.keys(tabs).sort((a, b) => (tabs[b].c || 0) - (tabs[a].c || 0))[0] || null;
+  $('tbS').replaceChildren(...(Object.keys(tabs).length ? Object.entries(tabs).map(([i, t]) => el('option', { value: i, textContent: t.n, selected: i === tb })) : [el('option', { textContent: 'Sin tableros' })]));
+  const pl = $('pl'); pl.replaceChildren(document.createElementNS('http://www.w3.org/2000/svg', 'svg')); if (!tab()) return;
+  for (const [k, o] of Object.entries(tab().it)) {
+    const p = o.p ? P.get(o.p) : null, d = el('div', { className: 'n' + (k === sel ? ' on' : ''), id: 'n-' + k, tabIndex: 0 }); d.style.cssText = `left:${+o.l || 0}px;top:${+o.t || 0}px;--c:${p ? COL[p.t] || COL.otro : '#fff'}`;
+    if (p && p.img) d.append(imagen(p)); d.append(el('div', { textContent: p ? p.x || 'Foto' : o.p ? 'Pieza eliminada' : o.x }));
+    let ini = null;
+    d.onpointerdown = e => { ini = { x: e.clientX, y: e.clientY, l: d.offsetLeft, t: d.offsetTop, m: 0 }; d.setPointerCapture(e.pointerId); };
+    d.onpointermove = e => { if (!ini) return; const dx = e.clientX - ini.x, dy = e.clientY - ini.y; if (!ini.m && Math.hypot(dx, dy) < 6) return; ini.m = 1; d.style.left = Math.max(0, Math.min(2380, ini.l + dx / zo)) + 'px'; d.style.top = Math.max(0, Math.min(1700, ini.t + dy / zo)) + 'px'; lineas(); };
+    d.onpointerup = () => { if (!ini) return; const m = ini.m; ini = null; if (m) { const it = tab().it[k]; if (it) { it.l = d.offsetLeft; it.t = d.offsetTop; guardaTab(); } } else elige(k); };
+    d.onpointercancel = () => { ini = null; };
+    d.onkeydown = e => { const v = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key]; if (e.key === 'Enter') elige(k); else if (v) { e.preventDefault(); const it = tab().it[k]; it.l = Math.max(0, it.l + v[0]); it.t = Math.max(0, it.t + v[1]); d.style.left = it.l + 'px'; d.style.top = it.t + 'px'; lineas(); guardaTab(); } };
+    pl.append(d);
+  }
+  lineas();
+}
+const dica = t => $('tbH').textContent = t;
+function elige(k) {
+  if (enl && sel && sel !== k) { const en = tab().en, i = en.findIndex(e => (e.a === sel && e.b === k) || (e.a === k && e.b === sel)); i < 0 ? en.push({ a: sel, b: k }) : en.splice(i, 1); enl = false; dica(i < 0 ? 'Enlazados.' : 'Enlace quitado.'); guardaTab(); }
+  sel = k; pintaTab();
+}
+$('tbS').onchange = e => { tb = e.target.value; ls.s('insp-tablero', tb); sel = null; pintaTab(); };
+/* Pequeño formulario en la propia página: prompt() no funciona dentro del marco. */
+function pide(t, f, area) { const d = el('dialog'), i = el(area ? 'textarea' : 'input', { rows: 4 }), g = el('button', { className: 'p', textContent: 'Guardar' }), c = el('button', { type: 'button', textContent: 'Cancelar' }), fo = el('form', { method: 'dialog' }, el('label', {}, t, i), el('div', { className: 'f' }, g, c)); fo.onsubmit = () => { if (i.value.trim()) f(i.value.trim()); }; c.onclick = () => d.close(); d.onclose = () => d.remove(); d.append(fo); document.body.append(d); d.showModal(); }
+const zoom = z => { zo = Math.max(.4, Math.min(1.4, z)); $('pl').style.transform = 'scale(' + zo + ')'; ls.s('insp-zoom', zo); }; zoom(zo);
+$('zM').onclick = () => zoom(+(zo - .2).toFixed(1)); $('zP').onclick = () => zoom(+(zo + .2).toFixed(1));
+const PLA = { 'Tres actos': ['Principio: qué se rompe', 'Medio: qué lo complica', 'Final: qué cambia'], 'Personaje': ['Qué quiere', 'Qué le da miedo', 'Cómo habla', 'Qué oculta'], 'Episodio de pódcast': ['Gancho, 20 segundos', 'De qué va y por qué ahora', 'Tres momentos', 'Cierre y pregunta'], 'Publicación con foto': ['La foto', 'La frase', 'La historia de detrás', 'Dónde y cuándo'] };
+$('tbL').replaceChildren(el('option', { value: '', textContent: 'Plantilla…' }), ...Object.keys(PLA).map(k => el('option', { value: k, textContent: k })));
+$('tbL').onchange = e => { const k = e.target.value; e.target.value = ''; if (!k) return; if (!db) return toast('Sin conexión con la base de datos.'); nuevoTab(k); PLA[k].forEach((x, i) => { tab().it[nid()] = { x, l: 16 + i * 250, t: 16 }; }); guardaTab(); pintaTab(); dica('Tablero nuevo con la plantilla. Coloque piezas debajo de cada columna.'); };
+$('tbN').onclick = () => pide('Nombre del tablero', n => { nuevoTab(n); guardaTab(); pintaTab(); });
+$('tbT').onclick = () => pide('Nota', x => { if (!tab()) nuevoTab(); tab().it[nid()] = { x, ...sitio() }; guardaTab(); pintaTab(); }, true);
+$('tbA').onclick = () => alTablero(mezcla(todas.filter(p => !p.s && p.t !== 'palabra' && !Object.values(tab()?.it || {}).some(o => o.p === p.id))).slice(0, 3).map(p => p.id), true);
+$('tbP').onclick = () => { const o = tab()?.it[sel]; if (!o) return dica('Elija antes un recorte.'); const x = o.p ? P.get(o.p)?.x : o.x, ya = Object.values(tab().it).map(z => z.p).filter(Boolean), a = N.afines(ix, x || '', { fuera: ya, max: 30 }).filter(r => !r.p.s && r.p.t !== 'palabra').slice(0, 3); if (!a.length) return dica('No hay piezas afines a esta.'); alTablero(a.map(r => r.p.id), true); dica('Añadidas ' + a.length + ' piezas afines.'); };
+$('tbE').onclick = () => { if (!sel) return dica('Elija antes un recorte.'); enl = true; dica('Toque el recorte con el que quiere enlazarlo. Si ya lo están, se quita el enlace.'); };
+$('tbQ').onclick = () => { if (!sel || !tab()?.it[sel]) return dica('Elija antes un recorte.'); const id = tb, v = JSON.parse(JSON.stringify(tab())); delete tab().it[sel]; tab().en = tab().en.filter(e => e.a !== sel && e.b !== sel); sel = null; guardaTab(); pintaTab(); toast('Quitado del tablero.', () => { tabs[id] = v; guardaTab(id); pintaTab(); }); };
+$('tbI').onclick = () => { const t = tab(); if (!t) return dica('El tablero está vacío.'); const o = Object.values(t.it); nuevaIdea([t.n, ...o.filter(i => i.x).map(i => i.x)].join('\n'), o.map(i => i.p).filter(Boolean), 'tablero'); };
+
+/* ---------- radar ---------- */
+let radar = [];
+const CLA = ['efeméride', 'tendencia', 'conversación', 'meme'], fecha = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+const faltan = s => Math.round((fecha(s) - fecha(hoy())) / 864e5), corta = s => fecha(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+selec($('raK'), [['', 'Todo'], ...CLA.map(c => [c, c])]); $('raK').onchange = () => pintaRadar();
+const guardaRadar = r => { const { id, ...d } = r; return guardar(() => db.doc('radar/' + id).set(JSON.parse(JSON.stringify(d)))); };
+function pintaRadar() {
+  const v = radar.filter(r => !r.x && faltan(r.h || r.d || hoy()) >= 0 && (!$('raK').value || r.k === $('raK').value));
+  const con = v.filter(r => r.d).sort((a, b) => a.d.localeCompare(b.d)), sin = v.filter(r => !r.d).sort((a, b) => (a.p || 3) - (b.p || 3));
+  const fila = r => {
+    const n = r.d ? faltan(r.d) : null, bt = (t, f) => { const b = el('button', { type: 'button', textContent: t }); b.onclick = f; return b; };
+    const af = () => N.afines(ix, (r.b || '') + ' ' + r.t, { max: 40 }).filter(x => !x.p.s && x.p.t !== 'palabra').slice(0, 4).map(x => x.p.id);
+    const pie = el('p', { className: 's', textContent: [r.k, r.fo && 'forma: ' + r.fo, r.v, r.o].filter(Boolean).join(' · ') }); if (/^https:\/\//.test(r.u || '')) pie.append(' · ', el('a', { href: r.u, target: '_blank', rel: 'noopener', textContent: 'fuente', style: 'color:inherit' }));
+    return el('article', { className: 'ra' }, el('div', {}, el('time', { textContent: r.d ? corta(r.d) : 'Ahora' }), el('div', { className: 's', textContent: n === null ? (r.h ? 'revisar antes del ' + corta(r.h) : 'sin fecha') : n > 1 ? 'faltan ' + n + ' días' : n === 1 ? 'mañana' : n === 0 ? 'hoy' : 'en curso' })),
+      el('div', {}, el('h3', { textContent: r.t }), r.p === 1 ? el('span', { className: 'alta', textContent: 'Prioridad alta' }) : null, el('p', { textContent: r.q || '' }), r.e ? el('p', {}, el('b', { textContent: 'Con lo suyo: ' }), r.e) : null, pie,
+        el('div', { className: 'f' }, bt('Preparar idea', async () => { const i = { id: nid(), x: r.t + (r.d ? ' (' + corta(r.d) + ')' : '') + '\n' + (r.e || r.q || ''), p: af(), via: 'radar', e: 'semilla', fo: FOR.includes(r.fo) ? r.fo : 'sin decidir', c: hoy() }; if (await guardaIdea(i)) toast('Idea guardada en «Ideas», con piezas afines.'); }),
+          bt('Ver piezas afines', () => { $('idea').value = r.t + '. ' + (r.b || ''); ls.s('insp-borrador', $('idea').value); hilo = null; unidas.clear(); location.hash = 'soltar'; }),
+          bt('Descartar', async () => { if (await guardaRadar({ ...r, x: 1 })) toast('Oportunidad descartada.', () => guardaRadar(r)); }))));
+  };
+  $('ral').replaceChildren(...(v.length ? [...(sin.length ? [el('h3', { textContent: 'En el aire', style: 'margin-bottom:12px' }), ...sin.map(fila)] : []), ...(con.length ? [el('h3', { textContent: 'Con fecha', style: 'margin:26px 0 12px' }), ...con.map(fila)] : [])] : [el('p', { textContent: 'No hay oportunidades vigentes. Añada una o busque novedades.' })]));
+}
+$('raN').onclick = () => { const d = el('dialog'), t = el('input', { id: 'rnT' }), f = el('input', { type: 'date', id: 'rnF' }), k = el('select', { id: 'rnK' }), q = el('textarea', { rows: 3, id: 'rnQ' }); selec(k, CLA.map(c => [c, c]), 'efeméride'); const c = el('button', { type: 'button', textContent: 'Cancelar' }), fo = el('form', { method: 'dialog' }, el('h2', { textContent: 'Añadir oportunidad' }), el('label', {}, 'Título', t), el('label', {}, 'Fecha, si la tiene', f), el('label', {}, 'Clase', k), el('label', {}, 'Por qué interesa', q), el('div', { className: 'f' }, el('button', { className: 'p', textContent: 'Guardar' }), c)); c.onclick = () => d.close(); d.onclose = () => d.remove(); fo.onsubmit = () => { if (t.value.trim()) guardaRadar({ id: nid(), t: t.value.trim(), d: f.value, k: k.value, q: q.value.trim(), p: 2, o: 'añadida a mano' }); }; d.append(fo); document.body.append(d); d.showModal(); };
+/* Informe semanal: lo genera GitHub cada lunes y se publica junto a la página. */
+let informe = null;
+const INFORME = 'https://raw.githubusercontent.com/salvagzpr/inspiracion-app/main/radar/ultimo.json'; // GitHub Pages no se republica con los cambios de una Action
+const IDI = { en: 'inglés', es: 'español', pt: 'portugués', fr: 'francés', de: 'alemán', it: 'italiano' }, PAIS = { ES: 'España', US: 'Estados Unidos', GB: 'Reino Unido', BR: 'Brasil', PT: 'Portugal', FR: 'Francia', DE: 'Alemania', IT: 'Italia', MX: 'México', AR: 'Argentina' };
+$('raI').onclick = async () => {
+  if (!$('inf').hidden) { $('inf').hidden = true; $('raI').className = ''; return; }
+  if (!informe) try { const r = await fetch(INFORME, { cache: 'no-cache' }); if (!r.ok) throw 0; informe = await r.json(); } catch { $('raE').textContent = 'El informe no está disponible ahora.'; return; }
+  const I = informe, sec = (t, l) => l.length ? [el('h3', { textContent: t, style: 'margin:22px 0 8px' }), el('ul', { style: 'padding-left:20px;margin:0' }, ...l)] : [], enl = (t, u) => /^https:\/\//.test(u || '') ? el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t, style: 'color:inherit' }) : t;
+  const mas = r => { const b = el('button', { type: 'button', textContent: 'Al Radar', style: 'min-height:36px;padding:2px 10px;font-size:14px;margin-left:8px' }); b.onclick = async () => { if (await guardaRadar({ id: nid(), p: 2, o: 'informe del ' + I.fecha, ...r })) { b.disabled = true; b.textContent = 'Añadido'; } }; return b; };
+  const mios = todas.filter(p => p.t === 'blog y pódcast').map(p => ' ' + N.palabras([p.x, p.a, p.f, p.n].join(' ')).join(' ') + ' ');
+  const mio = t => { const w = N.palabras(t.replace(/\(.*\)/, '')), u = w.slice(-2); return w.length > 1 ? mios.some(b => b.includes(' ' + w.join(' ') + ' ') || (u.join('').length > 7 && b.includes(' ' + u.join(' ') + ' '))) : (w[0] || '').length > 5 && mios.some(b => b.includes(' ' + w[0] + ' ')); };
+  const gente = d => (d.match(/\p{Lu}[\p{L}.]+(?: \p{Lu}[\p{L}.]+)+/gu) || []).filter(x => !/Unidos|Unido|Nobel/.test(x));
+  const an = (I.aniversarios || []).filter(o => faltan(o.d) >= 0).map(o => ({ ...o, suyo: [o.t, ...gente(o.des || '')].some(mio) })), f = o => el('li', { style: 'margin-bottom:6px' }, corta(o.d) + ': ' + o.a + ' años, ', enl(o.t, 'https://www.wikidata.org/wiki/' + o.q), ' (' + o.que + '). ' + (o.des || ''), mas({ t: o.a + ' años: ' + o.t, d: o.d, k: 'efeméride', q: o.que + '. ' + (o.des || ''), b: o.t, u: 'https://www.wikidata.org/wiki/' + o.q, v: 'Fecha de Wikidata, por comprobar' }));
+  const en21 = new Date(Date.now() + 21 * 864e5), cad = en21.getFullYear() + '-' + String(en21.getMonth() + 1).padStart(2, '0') + '-' + String(en21.getDate()).padStart(2, '0');
+  $('inf').replaceChildren(el('h2', { textContent: 'Informe del ' + corta(I.fecha) }),
+    ...sec('Enlaza con algo que ya escribió', an.filter(o => o.suyo).map(f)),
+    ...sec('TikTok: etiquetas en alza', Object.entries(I.tiktok || {}).filter(x => x[1].length).map(([g, l]) => el('li', {}, (PAIS[g] || g) + ': ' + l.map(x => '#' + x.t + (x.v ? ' (' + x.v + ' visualizaciones)' : '')).join(', ')))),
+    ...sec('Lo que la prensa cuenta de TikTok e Instagram', Object.entries(I.redes || {}).flatMap(([g, l]) => l.slice(0, 4).map(x => el('li', { style: 'margin-bottom:6px' }, (PAIS[g] || g) + ': ', enl(x.t, x.u), mas({ t: x.t.slice(0, 160), h: cad, k: 'tendencia', q: 'En redes, ' + (PAIS[g] || g), b: x.t.slice(0, 120), u: x.u, v: 'Titular de prensa, por leer' }))))),
+    ...sec('Se lee en varios idiomas a la vez', (I.leido || []).filter(o => o.k > 1).map(o => el('li', { style: 'margin-bottom:6px' }, o.t + (o.des ? ', ' + o.des : '') + ' (' + Object.keys(o.en).map(l => IDI[l]).join(', ') + ')', mas({ t: o.t, h: cad, k: 'conversación', q: o.des || '', b: o.t + ' ' + (o.des || ''), u: 'https://www.wikidata.org/wiki/' + o.q, v: 'Muy leído en Wikipedia; falta el motivo' })))),
+    ...sec('Lo más buscado por país', Object.entries(I.busquedas || {}).filter(x => x[1].length).map(([g, l]) => el('li', {}, (PAIS[g] || g) + ': ' + l.slice(0, 6).map(x => x.t).join(', ')))),
+    ...sec('Aniversarios próximos', [...an].filter(o => !o.suyo).sort((a, b) => b.pts - a.pts).slice(0, 25).sort((a, b) => a.d.localeCompare(b.d)).map(f)));
+  $('inf').hidden = false; $('raI').className = 'p';
+};
+
+/* ---------- colección ---------- */
+let tope = 60, soloF = false;
+function selec(s, l, v) { const a = v ?? s.value; s.replaceChildren(...l.map(([k, t]) => el('option', { value: k, textContent: t }))); s.value = l.some(o => o[0] === a) ? a : l[0][0]; }
+function pintaCol() {
+  const c = f => todas.reduce((m, p) => { for (const k of f(p)) m[k] = (m[k] || 0) + 1; return m; }, {}), ct = c(p => [p.t]), cg = c(p => p.g || []);
+  selec($('fT'), [['', 'Todos los tipos'], ...Object.keys(COL).filter(t => ct[t]).map(t => [t, `${t} (${ct[t]})`])]); selec($('fG'), [['', 'Todos los temas'], ...Object.keys(cg).sort((a, b) => a.localeCompare(b)).map(t => [t, `${t} (${cg[t]})`])]);
+  const t = $('fT').value, g = $('fG').value, q = $('bus').value, r = todas.filter(p => (t ? p.t === t : q || p.t !== 'palabra') && (!g || (p.g || []).includes(g)) && (!soloF || p.fav) && (!q || N.casa(p, q))).sort((a, b) => (b.c || '').localeCompare(a.c || ''));
+  $('cn').textContent = r.length + (r.length === 1 ? ' pieza' : ' piezas') + (!t && !q && ct.palabra ? ', sin contar las palabras del vocabulario' : ''); $('col').replaceChildren(...r.slice(0, tope).map(p => recorte(p))); $('vm').hidden = r.length <= tope;
+}
+$('bus').oninput = () => { tope = 60; clearTimeout(ti); ti = setTimeout(pintaCol, 180); }; $('fT').onchange = $('fG').onchange = () => { tope = 60; pintaCol(); }; $('vm').onclick = () => { tope += 60; pintaCol(); };
+$('fF').onclick = () => { soloF = !soloF; $('fF').setAttribute('aria-pressed', soloF); $('fF').className = soloF ? 'p' : ''; pintaCol(); };
+$('cop').onclick = async () => { if (!desc) return toast('Las descargas no están disponibles aquí.'); try { await desc.save({ filename: 'inspiracion-' + hoy() + '.json', data: JSON.stringify({ fecha: hoy(), piezas: todas, ideas, radar, tableros: tabs }, null, 1) }); } catch { toast('No se ha guardado la copia.'); } };
+
+/* ---------- ideas ---------- */
+selec($('iE'), [['', 'Todos los estados'], ...EST.map(e => [e, e])]); selec($('iF'), [['', 'Todas las formas'], ...FOR.map(e => [e, e])]); $('iE').onchange = $('iF').onchange = () => pintaIdeas(1);
+function pintaIdeas(fz) {
+  if (!fz && $('ids').contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA') return;
+  const r = ideas.filter(i => (!$('iE').value || i.e === $('iE').value) && (!$('iF').value || i.fo === $('iF').value)).sort((a, b) => (b.c || '').localeCompare(a.c || '') || (b.id > a.id ? 1 : -1));
+  $('ids').replaceChildren(...(r.length ? r.map(i => {
+    const t = el('textarea', { id: 'i-' + i.id, value: i.x || '', rows: Math.min(14, 2 + Math.ceil((i.x || '').length / 90) + (i.x || '').split('\n').length) }); t.setAttribute('aria-label', 'Texto de la idea'); t.onchange = () => { i.x = t.value; guardaIdea(i); };
+    const s = (l, k, n) => { const q = el('select'); q.setAttribute('aria-label', n); selec(q, l.map(e => [e, e]), i[k]); q.onchange = () => { i[k] = q.value; guardaIdea(i); }; return q; };
+    const b = el('button', { type: 'button', textContent: 'Eliminar' }); b.onclick = async () => { if (await guardar(() => db.doc('ideas/' + i.id).delete())) toast('Idea eliminada.', () => guardaIdea(i)); };
+    const v = el('button', { type: 'button', textContent: 'Buscar afines' }); v.onclick = () => { $('idea').value = t.value; ls.s('insp-borrador', t.value); unidas = new Set(i.p || []); hilo = null; location.hash = 'soltar'; };
+    const tt = el('button', { type: 'button', textContent: 'Al tablero' }); tt.onclick = () => { if (!tab()) nuevoTab(); tab().it[nid()] = { x: t.value, ...sitio() }; alTablero(i.p || [], true); toast('Añadida al tablero.'); };
+    return el('article', { className: 'id' }, el('p', { className: 's', textContent: [i.c, i.via].filter(Boolean).join(' · '), style: 'margin:0 0 6px' }), t, el('div', { className: 'f' }, ...(i.p || []).filter(x => P.has(x)).map(x => { const m = el('span', { className: 'mini', textContent: P.get(x).x || 'Foto', title: P.get(x).x || '' }); m.style.setProperty('--c', COL[P.get(x).t] || COL.otro); return m; })), el('div', { className: 'f' }, s(EST, 'e', 'Estado'), s(FOR, 'fo', 'Forma'), v, tt, b));
+  }) : [el('p', { textContent: 'Aquí se guardan las ideas que salgan de Soltar, de los juegos y del tablero.' })]));
+}
+
+/* ---------- añadir y editar ---------- */
+let ed = null, gs = new Set(), gToc = false;
+const pintaG = () => $('gT').replaceChildren(...N.TEMAS.map(t => { const b = el('button', { type: 'button', textContent: t, className: gs.has(t) ? 'on' : '' }); b.onclick = () => { gToc = true; gs.has(t) ? gs.delete(t) : gs.add(t); pintaG(); }; return b; }));
+function campos() { $('pIl').hidden = $('pT').value !== 'foto' || !assets || !!ed; $('pVl').hidden = !!ed || $('pT').value === 'foto'; }
+function abrir(p) {
+  ed = p || null; gToc = !!p; gs = new Set(p?.g || []); selec($('pT'), Object.keys(COL).map(t => [t, t]), p?.t || ls.g('insp-tipo') || 'frase'); $('dT').textContent = p ? 'Editar pieza' : 'Añadir pieza';
+  for (const [i, k] of [['pX', 'x'], ['pA', 'a'], ['pF', 'f'], ['pP', 'pg'], ['pU', 'u'], ['pN', 'n']]) $(i).value = p?.[k] || ''; $('pV').checked = false; $('pI').value = ''; $('dE').textContent = ''; $('dB').hidden = !p; $('oD').hidden = !p?.o; $('oT').textContent = p?.o || ''; campos(); pintaG(); $('dlg').showModal(); if (!p) $('pX').focus();
+}
+$('mas').onclick = () => abrir(); $('pT').onchange = campos; $('dC').onclick = () => $('dlg').close(); $('dB').onclick = () => { $('dlg').close(); quitaPieza(ed); };
+$('pX').oninput = () => { if (!gToc) { gs = new Set(N.temasDe($('pX').value)); pintaG(); } };
+async function reduce(f) { const b = await createImageBitmap(f), k = Math.min(1, 1200 / Math.max(b.width, b.height)), c = el('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) }); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/jpeg', .72)); }
+$('frm').onsubmit = async e => {
+  e.preventDefault(); const t = $('pT').value, x = $('pX').value.trim(), foto = $('pI').files[0], u = $('pU').value.trim();
+  if (!x && !(t === 'foto' && (foto || ed?.img))) { $('dE').textContent = 'Falta el texto.'; return; }
+  if (u && !/^https:\/\//.test(u)) { $('dE').textContent = 'El enlace debe empezar por https://'; return; }
+  const base = { t, a: $('pA').value.trim(), f: $('pF').value.trim(), pg: $('pP').value.trim(), u, n: $('pN').value.trim() }; $('dG').disabled = true; let ok = true;
+  try {
+    if (ed) ok = await ponPieza({ ...ed, ...base, x, g: [...gs], s: N.esFuerte(x) && ['chiste', 'frase hecha'].includes(t) ? 1 : 0 });
+    else {
+      let img; if (t === 'foto' && foto) img = (await assets.upload(await reduce(foto))).id;
+      const var_ = $('pV').checked && t !== 'foto' ? x.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : [x];
+      for (const s of var_) { const d = { id: nid(), ...base, x: s, g: var_.length > 1 ? N.temasDe(s) : [...gs], c: hoy() }; if (img) d.img = img; if (N.esFuerte(s) && ['chiste', 'frase hecha'].includes(t)) d.s = 1; for (const k in d) if (d[k] === '') delete d[k]; if (!(ok = await ponPieza(d))) break; }
+      ls.s('insp-tipo', t);
+    }
+    if (ok) { $('dlg').close(); toast(ed ? 'Cambios guardados.' : 'Añadida a la colección.'); }
+  } catch { $('dE').textContent = 'No se ha podido subir la foto. Pruebe con un JPG o PNG.'; }
+  $('dG').disabled = false;
+};
+
+/* ---------- dictado ---------- */
+let dest = null, oye = false;
+function dictar(b, ta) { b.onclick = () => { if (oye) return dic.stop(); dest = ta; const p = dic.start(); b.textContent = 'Parar'; p.catch(e => { b.textContent = 'Dictar'; if (e.code === 'not_granted') { $('idM').hidden = $('dM').hidden = true; } }); }; }
+
+/* ---------- vistas ---------- */
+const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, ideas: () => pintaIdeas() };
+const vista = () => VIS[location.hash.slice(1)] ? location.hash.slice(1) : 'soltar';
+function pintar() { VIS[vista()](); }
+function ir() { const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; pintar(); }
+addEventListener('hashchange', ir); ir();
+
+/* ---------- arranque ---------- */
+(async () => {
+  const C = window.claude, use = n => C?.use ? C.use(n).catch(() => null) : Promise.resolve(null);
+  use('assets').then(a => assets = a); use('downloads').then(d => desc = d); 
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  use('dictation').then(d => { if (!d) return; dic = d; $('idM').hidden = $('dM').hidden = false; dictar($('idM'), $('idea')); dictar($('dM'), $('pX')); d.onFinal(({ text }) => { if (dest) { dest.value += (dest.value && !/\s$/.test(dest.value) ? ' ' : '') + text.trim(); dest.dispatchEvent(new Event('input')); } }); d.onState(({ state }) => { oye = state === 'listening'; if (state === 'idle') $('idM').textContent = $('dM').textContent = 'Dictar'; }); });
+  addEventListener('insp-estado', e => { $('est').textContent = e.detail; $('est').hidden = !e.detail; });
+  db = await use('db'); if (!db) { $('aviso').hidden = false; $('aviso').textContent = 'Esta página no contiene datos. Abra en este dispositivo su enlace personal, que está en el menú «Inspiración» de la hoja de cálculo.'; return; }
+  const lento = setTimeout(() => { if (!todas.length) $('aviso').textContent = 'La colección tarda en llegar. Se mostrará en cuanto haya conexión.'; }, 10000);
+  const err = () => { $('aviso').hidden = false; $('aviso').textContent = 'Se ha perdido la conexión con la base de datos. Vuelva a abrir la página.'; };
+  const lee = (c, f) => db.collection(c).onSnapshot(s => { if (!s.metadata.fromCache) clearTimeout(lento); f(Object.fromEntries(s.docs.map(d => [d.id, d.data()])), s); }, err);
+  lee('lotes', (o, s) => { lotes = o; listo.l = !s.metadata.fromCache; rehacer(); }); lee('piezas', (o, s) => { sueltas = o; listo.p = !s.metadata.fromCache; rehacer(); });
+  db.doc('ajustes/paseo').get().then(d => { if (d.exists) vistas = { ...(d.data().v || {}), ...vistas }; }).catch(() => {});
+  lee('ideas', o => { ideas = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'ideas') pintaIdeas(); });
+  fetch(INFORME, { cache: 'no-cache' }).then(r => r.json()).then(j => { informe = j; $('raU').textContent = 'Último informe automático: ' + corta(j.fecha) + '.'; }).catch(() => {});
+  lee('radar', o => { radar = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'radar') pintaRadar(); });
+  lee('tableros', o => { const n = {}; for (const [k, d] of Object.entries(o)) n[k] = tg[k] ? tabs[k] : JSON.parse(JSON.stringify(d)); for (const k in tg) if (tabs[k]) n[k] = tabs[k]; const igual = JSON.stringify(n) === JSON.stringify(tabs); tabs = n; if (!igual && vista() === 'tablero' && !tg[tb]) pintaTab(); });
+})();
+}
