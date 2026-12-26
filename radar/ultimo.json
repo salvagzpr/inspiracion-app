@@ -2601,14 +2601,14 @@
    {
     "t": "aston villa - leeds",
     "n": "2000+",
-    "noti": "Aston Villa vs Leeds United: Premier League preview, team news, stats & head-to-head",
-    "u": "https://www.bbc.com/sport/football/live/cwkggn2xvxzxt"
+    "noti": "Aston Villa v Leeds United: Premier League – live",
+    "u": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live"
    },
    {
     "t": "electricidad",
     "n": "1000+",
     "noti": "Las renovables pierden peso en la producción eléctrica de Canarias en 2026",
-    "u": "https://gomeraverde.es/art/110223/las-renovables-pierden-peso-en-la-produccion-electrica-de-canarias-en-2026"
+    "u": "https://www.canarias7.es/economia/renovables-pierden-peso-produccion-electrica-canarias-2026-20261226121722-nt.html"
    },
    {
     "t": "josé mourinho",
@@ -2643,22 +2643,10 @@
   ],
   "US": [
    {
-    "t": "the debut reviews",
-    "n": "1000+",
-    "noti": "Julianne Moore stars as a superb super in Jesse Eisenberg’s ‘The Debut’",
-    "u": "https://www.bostonglobe.com/2026/12/21/arts/julianne-moore-jesse-eisenberg-the-debut/"
-   },
-   {
     "t": "aston villa",
     "n": "500+",
     "noti": "Unai Emery explains Alysson absence against Leeds in Aston Villa blow",
     "u": "https://www.the-independent.com/sport/football/alysson-injury-aston-villa-leeds-b3108592.html"
-   },
-   {
-    "t": "chase brown",
-    "n": "500+",
-    "noti": "Chase Brown (ankle) upgrades to full, questionable",
-    "u": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-24/chase-brown-ankle-upgrades-to-full-questionable"
    },
    {
     "t": "sheffield united vs middlesbrough",
@@ -2679,10 +2667,22 @@
     "u": "https://www.wsj.com/business/autos/ford-advises-drivers-of-recalled-suvs-to-seek-medical-help-if-feeling-faint-57800561"
    },
    {
-    "t": "fox & friends",
-    "n": "200+",
-    "noti": "Santa Claus says he delivered to 700 million children in 400 million households",
-    "u": "https://www.foxnews.com/video/6410190258112"
+    "t": "isabel may",
+    "n": "100+",
+    "noti": "'Mr. Irrelevant' star Isabel May says she found a mentor in Jennifer Lopez",
+    "u": "https://www.yahoo.com/entertainment/celebrity/interviews/article/mr-irrelevant-star-isabel-may-says-she-found-a-mentor-in-jennifer-lopez-123000542.html"
+   },
+   {
+    "t": "eenadu",
+    "n": "100+",
+    "noti": "",
+    "u": ""
+   },
+   {
+    "t": "the debut reviews",
+    "n": "100+",
+    "noti": "Julianne Moore stars as a superb super in Jesse Eisenberg’s ‘The Debut’",
+    "u": "https://www.bostonglobe.com/2026/12/21/arts/julianne-moore-jesse-eisenberg-the-debut/"
    },
    {
     "t": "un",
@@ -2699,46 +2699,46 @@
     "u": "https://www.bbc.co.uk/sport/football/live/cm200679g4e5t"
    },
    {
+    "t": "manzambi",
+    "n": "500+",
+    "noti": "Aston Villa's Johan Manzambi has made a strong start to life in the Premier League",
+    "u": "https://www.skysports.com/football/news/13616075/johan-manzambi-brings-more-than-assists-to-aston-villa-he-is-one-of-the-most-fun-players-to-watch-in-the-premier-league"
+   },
+   {
+    "t": "racing results",
+    "n": "500+",
+    "noti": "Limerick Racing Results Saturday, 26th December 2026",
+    "u": "https://www.horseracing.net/results/limerick/26-12-26"
+   },
+   {
     "t": "david strelec",
     "n": "500+",
     "noti": "Middlesbrough forward closing in on January exit after permanent transfer bid",
     "u": "https://www.thenorthernecho.co.uk/sport/26847763.middlesbroughs-david-strelec-closing-permanent-transfer/"
    },
    {
-    "t": "aldershot town vs woking",
-    "n": "500+",
-    "noti": "Aldershot Town vs Woking: National League stats & head-to-head",
-    "u": "https://www.bbc.co.uk/sport/football/live/crjee32801p8t"
+    "t": "stv news",
+    "n": "200+",
+    "noti": "Body found in search for man missing for more than a week",
+    "u": "https://news.stv.tv/west-central/body-found-in-search-for-man-missing-from-renfrew-for-more-than-a-week"
    },
    {
-    "t": "heart of midlothian f.c.",
+    "t": "rugby today",
     "n": "200+",
-    "noti": "Rangers dismantle Hearts to return to Scottish Premiership summit",
-    "u": "https://www.bbc.co.uk/sport/football/live/cr930zwgj5ext"
+    "noti": "Boxing Day derbies for Chiefs and Tangerines",
+    "u": "https://www.aroundwellington.co.uk/boxing-day-derbies-for-chiefs-and-tangerines/"
    },
    {
-    "t": "dustin hoffman",
+    "t": "club brugge vs charleroi",
     "n": "200+",
-    "noti": "\"I'd like to say something about diarrhea\": how Dustin Hoffman's speech at a black-tie gala explains why this Santa Monica theater has a bathroom right off the stage",
-    "u": "https://secretlosangeles.com/stuff-happens-dustin-hoffman-diarrhea-speech-black-tie-santa-monica/"
+    "noti": "Club Brugge vs Sporting Charleroi: Belgian Pro League stats & head-to-head",
+    "u": "https://www.bbc.co.uk/sport/football/live/cxddd47v097nt"
    },
    {
-    "t": "paul newman",
+    "t": "ross barkley",
     "n": "200+",
-    "noti": "Robert Redford Skipped ‘The Sting’ For 30 Years, But The Prank He Pulled On Paul Newman After It Was Never Forgotten",
-    "u": "https://www.newsbreak.com/doyouremember--500253/5090770422015-robert-redford-skipped-the-sting-for-30-years-but-the-prank-he-pulled-on-paul-newman-after-it-was-never-forgotten"
-   },
-   {
-    "t": "simon levy",
-    "n": "200+",
-    "noti": "Double killer Simon Levy a suspect in nine other incidents on public transport, police say",
-    "u": "https://news.sky.com/story/double-killer-simon-levy-a-suspect-in-nine-other-incidents-on-public-transport-police-say-13627436"
-   },
-   {
-    "t": "man utd news",
-    "n": "200+",
-    "noti": "Lewis Hall to Man Utd from Newcastle update has just dropped",
-    "u": "https://www.teamtalk.com/manchester-united/newcastle-man-utd-lewis-hall-2027-update"
+    "noti": "Premier League transfer news: What every club plans to do in 2027 January window",
+    "u": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window"
    }
   ],
   "BR": [
@@ -2749,22 +2749,28 @@
     "u": ""
    },
    {
+    "t": "aston villa",
+    "n": "1000+",
+    "noti": "Premier League: 10 things to look out for this weekend",
+    "u": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
+   },
+   {
     "t": "club brugge x charleroi",
     "n": "500+",
     "noti": "Club Brugge x Sporting Charleroi ao vivo hoje: onde assistir na TV e pelo streaming?",
     "u": "https://www.goal.com/br/not%C3%ADcias/club-brugge-x-sporting-charleroi-ao-vivo-hoje-onde-assistir-na-tv-e-pelo-streaming/blt54dc19278d309f0b"
    },
    {
-    "t": "sheffield united x middlesbrough",
-    "n": "200+",
-    "noti": "Sheffield United x Middlesbrough ao vivo hoje: quem transmite o jogo na TV e por streaming?",
-    "u": "https://www.goal.com/br/not%C3%ADcias/sheffield-united-x-middlesbrough-ao-vivo-hoje-quem-transmite-o-jogo-na-tv-e-por-streaming/bltd39152541b8d79ee"
-   },
-   {
     "t": "yuri alberto flamengo",
     "n": "200+",
     "noti": "Do Azerbaijão à Rússia: onde estão os atletas envolvidos na compra de Yuri Alberto pelo Corinthians",
     "u": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/24/do-azerbaijao-a-russia-onde-estao-os-atletas-envolvidos-na-compra-de-yuri-alberto-pelo-corinthians.ghtml"
+   },
+   {
+    "t": "sheffield united x middlesbrough",
+    "n": "200+",
+    "noti": "Sheffield United x Middlesbrough ao vivo hoje: quem transmite o jogo na TV e por streaming?",
+    "u": "https://www.goal.com/br/not%C3%ADcias/sheffield-united-x-middlesbrough-ao-vivo-hoje-quem-transmite-o-jogo-na-tv-e-por-streaming/bltd39152541b8d79ee"
    },
    {
     "t": "roque santeiro - edição especial",
@@ -2783,12 +2789,6 @@
     "n": "200+",
     "noti": "Rei da Pornochanchada lembra fim da parceria com Vera Fischer após lançá-la no cinema: 'Cachê elevado'",
     "u": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/26/rei-da-pornochanchada-lembra-fim-da-parceria-com-vera-fischer-apos-lanca-la-no-cinema-cache-elevado.ghtml"
-   },
-   {
-    "t": "agressão",
-    "n": "200+",
-    "noti": "Homem é esfaqueado ao tentar defender mulher de agressão do próprio companheiro em MG",
-    "u": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/12/24/homem-e-esfaqueado-ao-tentar-defender-mulher-de-agressao-do-proprio-companheiro-em-mg.ghtml"
    }
   ],
   "PT": [
@@ -2799,16 +2799,16 @@
     "u": "https://www.abola.pt/noticias/salah-publicou-uma-fotografia-que-todos-os-anos-enfurece-boa-parte-do-mundo-2026122513224279003"
    },
    {
-    "t": "marco silva",
-    "n": "1000+",
-    "noti": "Benfica: ataque forte ao mercado de janeiro",
-    "u": "https://www.abola.pt/noticias/benfica-ataque-forte-ao-mercado-de-janeiro-2026122519274186856"
-   },
-   {
     "t": "polícia judiciária",
     "n": "500+",
     "noti": "Polícia Judiciária abre 150 vagas em novo concurso para inspetores",
     "u": "https://www.dn.pt/sociedade/polcia-judiciria-abre-150-vagas-em-novo-concurso-para-inspetores"
+   },
+   {
+    "t": "aston villa - leeds",
+    "n": "500+",
+    "noti": "Aston Villa vs Leeds United: Premier League preview, team news, stats & head-to-head",
+    "u": "https://www.bbc.com/sport/football/live/cwkggn2xvxzxt"
    },
    {
     "t": "tvi",
@@ -2817,52 +2817,40 @@
     "u": "https://dioguinho.com/bastidores-da-tvi-a-descoberto-no-big-brother-all-stars-concorrentes-revelam-caso-de-colega-retirada-para-o-camarim/"
    },
    {
-    "t": "coinbase",
-    "n": "500+",
-    "noti": "Bug de depósito da Coinbase drena caixa corporativo; roubo estimado em US$ 85,6 milhões",
-    "u": "https://www.cryptopolitan.com/pt/coinbase-deposit-bug-drains-corporate-cash-with-theft-estimated-at-85-6m/"
+    "t": "cuba",
+    "n": "200+",
+    "noti": "Estados Unidos posicionam navio de guerra ao largo de Cuba, visto por cruzeiro turístico",
+    "u": "https://pt.euronews.com/2026/12/26/estados-unidos-posiciona-navio-de-guerra-ao-largo-de-cuba-visto-por-cruzeiro-turistico"
    },
    {
-    "t": "aston villa - leeds",
+    "t": "lotaria do natal",
     "n": "200+",
-    "noti": "Premier League: 10 things to look out for this weekend",
-    "u": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
+    "noti": "Pai de Lamine Yamal ganha 60 mil euros na Lotaria de Natal",
+    "u": "https://sapo.pt/artigo/pai-de-lamine-yamal-ganha-60-mil-euros-na-lotaria-de-natal-6b2c01dd4ecad1b7e53ef333"
    },
    {
     "t": "michael douglas",
     "n": "200+",
-    "noti": "Michael Douglas, sobre abrir mão da poligamia: \"Quando Catherine me pediu monogamia, tive que ligar para cinco mulheres\"",
-    "u": "https://www.adorocinema.com/noticias/filmes/noticia-1000231276/"
+    "noti": "Inside Michael Douglas’s 190-Acre Mallorca Estate Which Offers a ‘Serene View and Privacy’",
+    "u": "https://www.instyle.com/michael-douglas-mallorca-estate-details-12386046"
    },
    {
     "t": "boxing day",
     "n": "200+",
-    "noti": "Boxing Day buildup, Roberto Fernández hints at Premier League move – matchday live",
-    "u": "https://www.theguardian.com/football/live/2026/dec/26/boxing-day-buildup-to-premier-league-championship-and-more-matchday-live"
+    "noti": "Best Boxing Day sales you can already shop in Canada: lululemon, Amazon, Walmart, Adidas, Best Buy and more",
+    "u": "https://ca.style.yahoo.com/best-boxing-day-sales-you-can-already-shop-in-canada-lululemon-amazon-walmart-adidas-best-buy-and-more-220000502.html"
    }
   ],
   "FR": [
    {
-    "t": "aston villa – leeds united",
-    "n": "5000+",
-    "noti": "Aston Villa v Leeds United: Premier League – live",
-    "u": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live"
-   },
-   {
-    "t": "pêche",
-    "n": "2000+",
-    "noti": "Cartes de pêche 2027 dans l’Aude : quels sont les tarifs et comment faire des économies ?",
-    "u": "https://www.lindependant.fr/2026/12/26/cartes-de-peche-2027-dans-laude-quels-sont-les-tarifs-et-comment-faire-des-economies-13720516.php"
-   },
-   {
-    "t": "retraite complémentaire agirc arrco",
-    "n": "1000+",
-    "noti": "Agirc-Arrco : votre pension de janvier n'arrivera pas le 1er, la date du virement et le calendrier complet de 2027",
-    "u": "https://www.capital.fr/votre-retraite/agirc-arrco-votre-pension-de-janvier-n-arrivera-pas-le-1er-la-date-du-virement-et-le-calendrier-complet-de-2027-1532898"
+    "t": "maison",
+    "n": "10000+",
+    "noti": "Au Brésil, au moins 14 morts dans l’incendie d’une maison de retraite",
+    "u": "https://www.lemonde.fr/international/article/2026/12/26/au-bresil-au-moins-14-morts-dans-l-incendie-d-une-maison-de-retraite_6825478_3210.html"
    },
    {
     "t": "bradley barcola",
-    "n": "500+",
+    "n": "1000+",
     "noti": "La grande promesse de José Mourinho à Yan Diomandé, les coulisses du début de saison mitigé de Bradley Barcola",
     "u": "https://www.footmercato.net/a8184854067932214021-la-grande-promesse-de-jose-mourinho-a-yan-diomande-les-coulisses-du-debut-de-saison-mitige-de-bradley-barcola"
    },
@@ -2879,6 +2867,12 @@
     "u": ""
    },
    {
+    "t": "ingrid alexandra de norvège",
+    "n": "200+",
+    "noti": "Mette-Marit absente de la messe de Noël, sa fille Ingrid Alexandra marche dans ses pas en tenue traditionnelle",
+    "u": "https://www.parismatch.com/mette-marit-absente-messe-noel-sa-fille-ingrid-alexandra-marche-dans-ses-pas-en-tenue-traditionnelle-5CTAfPhXxOo9OIBfECdVS7"
+   },
+   {
     "t": "trappes",
     "n": "200+",
     "noti": "Après l’attentat de Trappes, le poison du racisme à Lisieux",
@@ -2889,14 +2883,20 @@
     "n": "200+",
     "noti": "ASSE - Le propriétaire des Verts, Larry Tanenbaum, pourrait faire partie du rachat d'un autre club",
     "u": "https://madeinfoot.ouest-france.fr/infos/article-asse-le-proprietaire-des-verts-larry-tanenbaum-pourrait-faire-partie-du-rachat-d-un-autre-club-550215.html"
+   },
+   {
+    "t": "mercato",
+    "n": "200+",
+    "noti": "Arsenal pourrait réactiver la piste Vinicius Jr en janvier",
+    "u": "https://www.eurosport.fr/football/transferts/2026-2027/premier-league-i-liga-i-arsenal-pourrait-reactiver-la-piste-vinicius-en-janvier_sto23367488/story.shtml"
    }
   ],
   "DE": [
    {
-    "t": "flughafen",
-    "n": "2000+",
-    "noti": "Asyl: Mutter und Tochter offenbar nach Syrien abgeschoben",
-    "u": "https://www.zeit.de/gesellschaft/zeitgeschehen/2026-12/flughafen-muenchen-syrien-transit-abschiebung-syrian-airlines-gxe"
+    "t": "neapel",
+    "n": "1000+",
+    "noti": "Druck im Untergrund: Über 127 Beben nahe Neapel, Boden hebt sich schneller",
+    "u": "https://de.euronews.com/2026/12/26/druck-untergrund-127-beben-nahe-neapel-phlegreische-felder"
    },
    {
     "t": "el niño",
@@ -2929,16 +2929,16 @@
     "u": "https://www.tvmovie.de/tv/immer-dieser-michel-michel-in-der-suppenschuessel-epg-240717160"
    },
    {
+    "t": "kevin costner",
+    "n": "500+",
+    "noti": "Netflix Officially Says Goodbye to Kevin Costner’s Near-Perfect Fantasy",
+    "u": "https://collider.com/kevin-costner-field-of-dreams-leaving-netflix-december-2026/"
+   },
+   {
     "t": "léonie perry",
     "n": "500+",
     "noti": "Athletin gegen ihren Willen in Klinik: „Konnte es allein nicht schaffen“",
     "u": "https://www.sport1.de/news/wintersport/skilanglauf/2026/12/leonie-perry-spricht-ueber-krankheit-team-hilft"
-   },
-   {
-    "t": "taskleiste",
-    "n": "200+",
-    "noti": "Enormer Boost: Windows-Projekt baut Startmenü & Co. in Rust nach",
-    "u": "https://winfuture.de/news,163527.html"
    }
   ],
   "IT": [
@@ -2955,10 +2955,22 @@
     "u": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live"
    },
    {
+    "t": "russia ucraina",
+    "n": "1000+",
+    "noti": "Guerra Ucraina ultime notizie. Esplosioni a Kiev dopo la fine della tregua: mezza capitale senz’acqua",
+    "u": "https://www.ilsole24ore.com/art/guerra-ucraina-ultime-notizie-esplosioni-kiev-poco-la-fine-tregua-mezza-capitale-senz-acqua-AJOFuKxC"
+   },
+   {
     "t": "club brugge - charleroi",
     "n": "1000+",
     "noti": "Club Brugge KV vs Charleroi – Prediction, Where to Watch, Kick-off Time and Lineups 26-12",
     "u": "https://oddsscanner.com/predictions/football/club-brugge-kv-x-charleroi-26-12-2026"
+   },
+   {
+    "t": "walter mazzarri",
+    "n": "500+",
+    "noti": "Mazzarri esonerato dall'Iraklis Salonicco, fatali le tre sconfitte di fila in campionato",
+    "u": "https://www.gazzetta.it/Calcio/Estero/26-12-2026/walter-mazzarri-esonerato-iraklis-salonicco.shtml"
    },
    {
     "t": "oroscopo 2027 capricorno",
@@ -2969,26 +2981,14 @@
    {
     "t": "aumento stipendio docenti gennaio 2027",
     "n": "500+",
-    "noti": "",
-    "u": ""
+    "noti": "Aumenti stipendi docenti gennaio 2027: ultima tranche prevista dal contratto scuola, ecco a quanto ammontano",
+    "u": "https://www.tecnicadellascuola.it/aumenti-stipendi-docenti-gennaio-2027-ultima-tranche-prevista-dal-contratto-scuola-ecco-a-quanto-ammontano"
    },
    {
-    "t": "l'unione monregalese",
-    "n": "500+",
-    "noti": "Incidente a Montegrosso d’Asti nel giorno di Natale, grave un bimbo di 4 anni",
-    "u": "https://www.lastampa.it/asti/2026/12/25/news/incidente_a_montechiaro_d_asti_grave_un_bimbo_di_4_anni-15836573/"
-   },
-   {
-    "t": "mazzarri",
-    "n": "500+",
-    "noti": "Mazzarri esonerato dall'Iraklis Salonicco, fatali le tre sconfitte di fila in campionato",
-    "u": "https://www.gazzetta.it/Calcio/Estero/26-12-2026/walter-mazzarri-esonerato-iraklis-salonicco.shtml"
-   },
-   {
-    "t": "danilo petrucci",
+    "t": "economia",
     "n": "200+",
-    "noti": "Danilo Petrucci ammette di aver voluto ritirarsi, firma un contratto con Yamaha MotoAmerica",
-    "u": "https://motorcyclesports.net/it/danilo-petrucci-ammette-di-aver-voluto-ritirarsi-firma-un-contratto-con-yamaha-motoamerica/"
+    "noti": "L'economia delle Marche: cala la manifattura, crescono i servizi alle imprese",
+    "u": "https://www.rainews.it/tgr/marche/articoli/2026/12/leconomia-delle-marche-cala-la-manifattura-crescono-i-servizi-alle-imprese-4fa11664-0e03-41cc-87c8-b75e3f699aa0.html"
    }
   ],
   "MX": [
@@ -3055,34 +3055,34 @@
     "u": "https://www.lagaceta.com.ar/nota/1168551/sociedad/tucuman-continua-bajo-alerta-roja-fuertes-lluvias-rafagas-viento-golpean-provincia.html"
    },
    {
+    "t": "clorinda",
+    "n": "500+",
+    "noti": "Drama en Formosa: el río Paraguay superó su crecida histórica en Clorinda",
+    "u": "https://www.cba24n.com.ar/argentina/drama-en-formosa--el-rio-paraguay-supero-su-crecida-historica-en-clorinda_a6b2e7539dfedaf15ab1e7ad3"
+   },
+   {
+    "t": "carlos presti",
+    "n": "500+",
+    "noti": "Carlos Presti: “Es la primera vez que veo acciones concretas para defender la soberanía de las Islas Malvinas”",
+    "u": "https://www.infobae.com/politica/2026/12/26/carlos-presti-es-la-primera-vez-que-veo-acciones-concretas-para-defender-la-soberania-de-las-islas-malvinas/"
+   },
+   {
     "t": "estado de inundación cerca de río gualeguay",
     "n": "500+",
     "noti": "",
     "u": ""
    },
    {
-    "t": "clorinda",
+    "t": "empleado",
     "n": "200+",
-    "noti": "Drama en Formosa: el río Paraguay superó su crecida histórica en Clorinda",
-    "u": "https://www.cba24n.com.ar/argentina/drama-en-formosa--el-rio-paraguay-supero-su-crecida-historica-en-clorinda_a6b2e7539dfedaf15ab1e7ad3"
-   },
-   {
-    "t": "carlos presti",
-    "n": "200+",
-    "noti": "Carlos Presti: “Es la primera vez que veo acciones concretas para defender la soberanía de las Islas Malvinas”",
-    "u": "https://www.infobae.com/politica/2026/12/26/carlos-presti-es-la-primera-vez-que-veo-acciones-concretas-para-defender-la-soberania-de-las-islas-malvinas/"
+    "noti": "La \"ansiedad invisible\" que impulsa la comunicación entre los empleados que trabajan a distancia",
+    "u": "https://www.infobae.com/harvard-business-review/2026/12/26/la-ansiedad-invisible-que-impulsa-la-comunicacion-entre-los-empleados-que-trabajan-a-distancia/"
    },
    {
     "t": "juan pablo vojvoda",
     "n": "200+",
     "noti": "Volvió para ascenderlo, fue definido como \"el mayor entrenador de la historia\" del club y continuará en el cargo",
     "u": "https://www.tycsports.com/futbol-de-brasil/volvio-para-ascenderlo-fue-definido-como-el-mayor-entrenador-de-la-historia-del-club-y-continuara-en-el-cargo-id776379.html"
-   },
-   {
-    "t": "perfil",
-    "n": "200+",
-    "noti": "Más mentiroso no se puede",
-    "u": "https://www.pagina12.com.ar/2026/12/26/mas-mentiroso-no-se-puede/"
    },
    {
     "t": "festival",
@@ -3092,20 +3092,10 @@
    }
   ]
  },
- "tiktok": {
-  "ES": [],
-  "US": [],
-  "GB": [],
-  "BR": [],
-  "FR": [],
-  "DE": [],
-  "IT": [],
-  "MX": []
- },
  "redes": {
   "ES": [
    {
-    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente obsesión de la Generación Z por los pepinillos encurtidos, decidieron lanzar una marca propia, con un nombre un tanto insinuante: “Hot Girl Pickles” (“Pepinillos de la chicas picantes”) 🥒 👧🏻 ♨️.\n\n📷 Servicio Mundial de la BBC / Good Girl Snacks\n\n#Mujeres #GeneraciónZ #Pepinos #HotGirlPickles #BBCMundo - Facebook",
+    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente…",
     "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcUplTjNPd3dTMHpEMVVHWTUzeUJBYkxDbV9oMnB4ME00OVpiS21xcTdQWlRWYkFsRmNmbHNONzVwalJaaU9zTlMtN3Y3Y2xlM2RfeDItWV90S2otcDRmOHZDUlNHR3NPX1VrXzh2UGRWWmhKU1NVZllPMFd5X3RLeEpmeVZabDF0WllyQjhUaW1ra3RDU3hUb0JzUHZtdDM3OEp4UXBrVUpRNmlGanE5NVRJcTdsdGVEa1BZdUk1OXZqbEVHSmpjYlpUWVFsTXg4b0k0MFdmWXozZw?oc=5"
    },
    {
@@ -3135,7 +3125,7 @@
   ],
   "MX": [
    {
-    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente obsesión de la Generación Z por los pepinillos encurtidos, decidieron lanzar una marca propia, con un nombre un tanto insinuante: “Hot Girl Pickles” (“Pepinillos de la chicas picantes”) 🥒 👧🏻 ♨️.\n\n📷 Servicio Mundial de la BBC / Good Girl Snacks\n\n#Mujeres #GeneraciónZ #Pepinos #HotGirlPickles #BBCMundo - Facebook",
+    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente…",
     "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcUplTjNPd3dTMHpEMVVHWTUzeUJBYkxDbV9oMnB4ME00OVpiS21xcTdQWlRWYkFsRmNmbHNONzVwalJaaU9zTlMtN3Y3Y2xlM2RfeDItWV90S2otcDRmOHZDUlNHR3NPX1VrXzh2UGRWWmhKU1NVZllPMFd5X3RLeEpmeVZabDF0WllyQjhUaW1ra3RDU3hUb0JzUHZtdDM3OEp4UXBrVUpRNmlGanE5NVRJcTdsdGVEa1BZdUk1OXZqbEVHSmpjYlpUWVFsTXg4b0k0MFdmWXozZw?oc=5"
    },
    {
@@ -3237,12 +3227,12 @@
     "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPN242REpOOW0xYzkxaGhQWkswVFRBZ2h1eGwycnFBSmJjcTZwTDcxU3UxR0doeG1kN3hCMTcydUhtMjR6THM5cG5PalhqMGFNaXZkV0ZSQldHRHdEUktwcGc3X2JsUm5hTHdUZU9lWkswSDFiUElyXzAyc2NtcVpudlBYdzg3MnlBcGpjZWRsa0tLTkhyQnlVbnVkMVdtbXdESUlqaTlCelpYQlBzTjh30gG0AUFVX3lxTFB0WHEtUmJtX2s3Z1Q2eFpXSTVlMUJnblRuUFBCMTVIM0FkeE5fRUJfMjE3eHpVUDNFRWJQUDdleW5vT0d5V3NTbThaOWZYeXJSNVlvVlg0dGY4QWlWTDRKQk5UWk9ONEkwUHZYbmFCb3ZYSW5QTUdPTVNNdjBBMkVmUzQ2ejNTZnJLZlJEdTk1MFJOVUZHSXhCdWZwcVR2dVVULTg1NE56RnNZaHVfRDYzYmpPdA?oc=5"
    },
    {
-    "t": "Salto e conjunto roxo de moletom: Maria Braz usa cor trend em aerolook com bolsa de quase 20 mil - FFW",
-    "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOOFBuaFQzXzg1OVBtTFNOeFVhemJ5S0lkNHZTaXYydWFjUDlRUFNoWlN3Z1dWQW5OV0ljaFdwR0hLcXJXZVBjVFl0eDUtSTZzM1B1WkIyN0t1c3M0ZmxnMG53cGI4cTMtRE5oelFCRXZsMnlSazVPYl83WUdjVmpyMU90VHRDOG80dWs2aTdza1Q3bTd1d3Q1aE82ZEZtNXFHTk8xWjRDM2pBWGFWVzNBV00tQ3FYVEZzTS1HV1dEV3RKUWszUU1IMg?oc=5"
+    "t": "Soso Careca explicou por que deixou de seguir o namorado, MC Paiva, no Instagram. Em conversa com os seguidores nesta segunda-feira (21), a influenciadora revelou a…",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xSHpzd1dfQVZLNFZBcXluYTNIa21pNmFlSUZaU1haWmRMN2xFbTRXWWsybkRlZGlTRFFjdy1OZGRfTThCOEt5ano2NTZsX0JNYUE?oc=5"
    },
    {
-    "t": "Soso Careca explicou por que deixou de seguir o namorado, MC Paiva, no Instagram. Em conversa com os seguidores nesta segunda-feira (21), a influenciadora revelou a reação do funkeiro ao block e também comentou um dos vários rumores de término d - Instagram",
-    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xSHpzd1dfQVZLNFZBcXluYTNIa21pNmFlSUZaU1haWmRMN2xFbTRXWWsybkRlZGlTRFFjdy1OZGRfTThCOEt5ano2NTZsX0JNYUE?oc=5"
+    "t": "Trend do verão: Marina Ruy Barbosa resgata a estampa favorita dos anos 60 em look com babados - FFW",
+    "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa3IyNjFBdGlxR1c2ckY2RkVwSHMxR29xRU9iX1BmdW1OWFFMQm05QlZVU2NBUDhGZ2VZdV9TQnF4YzllUDNPY3g4QTNyVzVVcGNHcHJEbnVrajdlMmpxM3RuZXhRNkZfZGFtbWhkbXZJSDRvVEl6Z1FEb3FPQzlFek82WW1MYXJhVFBOa015TFF0ZW13NkhmMGkxNzhWUGNPV3IzUTZlaUI2bmIzZEdGeWNpeEZia2RGTXpVZHNCclBzTnhx?oc=5"
    },
    {
     "t": "Você anda mais rápido que todo mundo na rua? Esse hábito virou tendência no TikTok - Exame",
@@ -3344,14 +3334,5 @@
    }
   ]
  },
- "avisos": [
-  "TikTok ES: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok US: sin etiquetas. La página dice: Top Ads Trends Creative Tools Influencer marketing EN Log in Browse what's trending now in The United States Find what p",
-  "TikTok GB: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok BR: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok FR: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok DE: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok IT: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload",
-  "TikTok MX: sin etiquetas. La página dice: Access to ads.tiktok.com was denied You don't have authorization to view this page. HTTP ERROR 403 Reload"
- ]
+ "avisos": []
 }
