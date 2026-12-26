@@ -24,8 +24,8 @@ header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px
 nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:4px}nav a.on{background:#ffe81f;color:#111}
 header .f{flex-wrap:nowrap}@media(max-width:760px){header{justify-content:space-between;gap:10px 8px}h1{font-size:28px}nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:9px 8px;flex:none}}
 </style>
-<header><h1>Inspiración</h1><nav id="nav"><a href="#soltar">Soltar</a><a href="#radar">Radar</a><a href="#jugar">Jugar</a><a href="#tablero">Tablero</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a></nav><span class="f"><button id="ay" aria-label="Ver el recorrido por la aplicación" title="Ver el recorrido">?</button><button class="p" id="mas">Añadir pieza</button></span></header>
-<p id="est" class="s" role="status" style="margin:0;padding:6px max(4vw,16px)" hidden></p>
+<header><h1>Inspiración</h1><nav id="nav"><a href="#soltar">Soltar</a><a href="#radar">Radar</a><a href="#jugar">Jugar</a><a href="#tablero">Tablero</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a><a href="#textos">Textos</a></nav><span class="f"><button id="ay" aria-label="Ver el recorrido por la aplicación" title="Ver el recorrido">?</button><button class="p" id="mas">Añadir pieza</button></span></header>
+<p id="est" class="s" role="status" style="position:fixed;left:0;bottom:0;z-index:8;max-width:100vw;margin:0;padding:5px 12px;background:var(--bg);border:2px solid var(--l);border-width:2px 2px 0 0;pointer-events:none" hidden></p>
 <p id="aviso" class="b s" role="status" style="padding-block:10px;margin:0">Abriendo la colección…</p>
 <style>
 .g{columns:270px;column-gap:14px}.r{break-inside:avoid;margin:0 0 14px;padding:14px;color:#111;background:var(--c,#eee);position:relative;overflow-wrap:anywhere}
@@ -63,9 +63,22 @@ header .f{flex-wrap:nowrap}@media(max-width:760px){header{justify-content:space-
 
 <style>.id{border:2px solid var(--l);border-radius:4px;padding:16px;margin-bottom:16px}.id .f{margin-top:10px}.mini{font-size:14px;background:var(--c);color:#111;padding:5px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
 <section id="v-ideas" hidden><div class="b cua"><div><h2>Ideas</h2><div class="f" style="margin-top:12px"><select id="iE" aria-label="Estado"></select><select id="iF" aria-label="Forma"></select></div></div></div><div class="b"><div id="ids"></div></div></section>
+
+<style>
+.tx{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}@media(max-width:900px){.tx{grid-template-columns:minmax(0,1fr)}}
+#txT{width:100%;font:800 26px/1.15 Gabarito,sans-serif;padding:10px 14px}#txX{min-height:55vh;font-size:19px;line-height:1.65;padding:14px;margin-top:10px}
+#txP .r{margin-bottom:12px}#txK details{border:2px solid var(--l);border-radius:4px;margin-bottom:12px}#txK summary{padding:12px 14px;font-weight:600;cursor:pointer}#txK details>div{padding:0 14px 14px;display:grid;gap:12px}
+.pr{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0;border-top:2px solid var(--l);align-items:baseline}.pr b{min-width:120px}
+</style>
+<section id="v-textos" hidden>
+<div id="txL"><div class="b cua"><div><h2>Textos</h2><p style="margin:6px 0 12px"><span style="background:var(--bg)">Donde una idea se convierte en un texto terminado y listo para publicar.</span></p><div class="f"><button class="p" id="txN">Nuevo texto</button><select id="txE" aria-label="Estado"></select></div></div></div><div class="b"><div id="txU"></div><div id="txs"></div></div></div>
+<div id="txO" hidden><div class="b"><div class="f" style="margin-bottom:14px"><button id="txV">Todos los textos</button><select id="txF" aria-label="Estado del texto"></select><button id="txG">Guardar versión</button><button id="txH">Versiones</button><button id="txC">Copiar texto</button><button id="txB" style="margin-left:auto">Eliminar</button></div>
+<div class="tx"><div><input id="txT" aria-label="Título" placeholder="Título"><textarea id="txX" aria-label="Texto" maxlength="45000" placeholder="Empiece por donde quiera. Se guarda solo."></textarea><p class="s" id="txS" role="status" style="margin:8px 0 0"></p>
+<h3 style="margin:30px 0 6px;font-size:22px">Publicar</h3><p class="s" style="margin:0 0 12px">Cada canal guarda su propia versión. La IA propone; usted corrige, copia y publica.</p><div id="txK"></div></div>
+<aside><div id="txI"></div><h3 style="margin-bottom:10px">Piezas unidas</h3><div id="txP"></div><button id="txA">Buscar piezas que encajen</button><p class="s" id="txQ" role="status" style="margin:8px 0"></p><div id="txR"></div></aside></div></div></div></section>
 </main>
 <style>dialog{border:2px solid var(--l);background:var(--bg);color:var(--ink);width:min(620px,94vw);max-height:92vh;padding:20px;border-radius:4px}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}.t2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#gT button{font-size:14px;padding:4px 10px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;border:2px solid #fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:94vw}#toast button{background:#fff;color:#111}</style>
+#toast{position:fixed;left:50%;bottom:46px;transform:translateX(-50%);background:#111;color:#fff;border:2px solid #fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:94vw}#toast button{background:#fff;color:#111}</style>
 <style>
 #rec{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}#rec::backdrop{background:none}
 #recA{position:absolute;border-radius:6px;outline:4px solid var(--ac);box-shadow:0 0 0 200vmax #000b;pointer-events:none;transition:all .2s}

@@ -4,7 +4,7 @@
 const G = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, P = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const m = location.hash.match(/^#enlace=(.+)$/);
 if (m) { const [u, k] = decodeURIComponent(m[1]).split('|'); if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u) && k) { P('insp-enlace', { u, k }); localStorage.removeItem('insp-cache'); } history.replaceState(null, '', location.pathname); }
-const E = G('insp-enlace'), COLS = ['piezas', 'ideas', 'radar', 'tableros', 'ajustes'];
+const E = G('insp-enlace'), COLS = ['piezas', 'ideas', 'radar', 'tableros', 'ajustes', 'textos', 'versiones', 'canales'];
 let S = G('insp-cache') || {}, cola = G('insp-cola') || [], oyen = [], visto = !!G('insp-cache'), fresco = false, enviando = false, ult = 0;
 COLS.forEach(c => S[c] = S[c] || {}); S.lotes = {};
 const copia = x => JSON.parse(JSON.stringify(x)), estado = t => dispatchEvent(new CustomEvent('insp-estado', { detail: t }));
