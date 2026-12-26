@@ -44,7 +44,7 @@ window.ponFoto = async (img, id) => { try { if (!fotos[id]) fotos[id] = pide({ o
 const downloads = { save: async ({ filename, data }) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data], { type: 'application/json' })), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } };
 const R = window.SpeechRecognition || window.webkitSpeechRecognition;
 const dictation = R && (() => { let r = null, fin = () => { }, est = () => { }; return { start: () => new Promise((s, n) => { r = new R(); r.lang = 'es-ES'; r.continuous = true; r.onstart = () => { est({ state: 'listening' }); s(); }; r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) fin({ text: e.results[i][0].transcript }); }; r.onerror = e => n({ code: e.error === 'not-allowed' ? 'not_granted' : 'dismissed' }); r.onend = () => est({ state: 'idle' }); r.start(); }), stop: async () => r && r.stop(), onFinal: f => fin = f, onState: f => est = f }; })();
-window.pideIA = (t, b) => E ? pide({ op: 'ia', t, b }) : Promise.reject(new Error('sin enlace'));
+window.pideIA = (t, b) => E ? pide({ op: 'ia', t, b }).then(r => r.t) : Promise.reject(new Error('sin enlace'));
 window.claude = { use: async n => E ? ({ db, assets, downloads, dictation })[n] || null : null };
 if (E) { trae(); envia(); addEventListener('online', () => { envia(); trae(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ult > 60000) trae(); }); setInterval(() => { if (!document.hidden && Date.now() - ult > 300000) trae(); }, 60000); }
 }
