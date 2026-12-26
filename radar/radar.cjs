@@ -70,15 +70,25 @@ async function busquedas() {
 
 /* ---- 4. Redes sociales ---- */
 // TikTok: solo lo que Creative Center enseña sin iniciar sesión (las tres primeras etiquetas de cada país).
-const { execFileSync } = require('child_process');
+const { spawn } = require('child_process');
+// Abre una página en Chrome y devuelve su texto cuando aparece lo esperado, o lo que haya a los 25 segundos.
+async function texto(url, espera_) {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'radar-')), ch = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--lang=en-US', '--window-size=1280,2000', '--remote-debugging-port=0', '--user-data-dir=' + dir, url], { stdio: 'ignore' });
+  let ws, t = ''; ch.on('error', () => { });
+  try {
+    for (let i = 0; i < 20 && !ws; i++) { await espera(500); try { const p = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0], l = await (await fetch(`http://127.0.0.1:${p}/json`)).json(), q = l.find(x => x.type === 'page' && x.url.startsWith('https')); if (q) { ws = new WebSocket(q.webSocketDebuggerUrl); await new Promise((s, n) => { ws.onopen = s; ws.onerror = n; }); } } catch { ws = null; } }
+    if (!ws) throw new Error('el navegador no ha arrancado');
+    for (let i = 1; i <= 25 && !espera_.test(t); i++) { await espera(1000); t = await new Promise(s => { const f = setTimeout(() => s(t), 5000); ws.onmessage = m => { const r = JSON.parse(m.data); if (r.id === i) { clearTimeout(f); s(String(r.result?.result?.value || '')); } }; ws.send(JSON.stringify({ id: i, method: 'Runtime.evaluate', params: { expression: 'document.body ? document.body.innerText : ""', returnByValue: true } })); }); }
+    return t.replace(/[ \t\u00a0]*\n\s*/g, '\n');
+  } finally { try { ws?.close(); } catch { } ch.kill('SIGKILL'); await espera(300); try { fs.rmSync(dir, { recursive: true, force: true }); } catch { } }
+}
 async function tiktok() {
   const s = {}; let v = '';
   for (const g of ['ES', 'US', 'GB', 'BR', 'FR', 'DE', 'IT', 'MX']) s[g] = await intenta('TikTok ' + g, async () => {
     if (Date.now() - T0 > TOPE) throw new Error('sin tiempo');
-    const h = execFileSync(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--lang=en-US', '--virtual-time-budget=20000', '--dump-dom', `https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=${g}&period=7`], { timeout: 60000, maxBuffer: 3e7, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-    const t = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ').replace(/\s*\n\s*/g, '\n');
+    const t = await texto(`https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=${g}&period=7`, /\nViews/);
     const l = [...t.matchAll(/#\s*([\p{L}\p{N}_]+)\n([\s\S]{0,160}?)([\d.]+[KMB]?)\nPosts\n([\d.]+[KMB]?)\nViews/gu)].map(m => ({ t: m[1], n: m[3], v: m[4] })).filter((x, i, a) => a.findIndex(y => y.t === x.t) === i && !FUERA.test(x.t)).slice(0, 5);
-    if (!l.length) throw new Error('la página no ha mostrado etiquetas'); return l;
+    if (!l.length) throw new Error('sin etiquetas. La página dice: ' + (t.replace(/\s+/g, ' ').slice(0, 120) || 'nada')); return l;
   }, []);
   // Si todos los países salen iguales, la página no ha aplicado el filtro: no se presenta como dato por país.
   const c = Object.entries(s).filter(x => x[1].length); if (c.length > 2 && new Set(c.map(x => x[1].map(y => y.t).join())).size === 1) { avisos.push('TikTok: misma lista en todos los países, se deja solo la primera'); return { [c[0][0]]: c[0][1] }; }
