@@ -391,6 +391,53 @@ function pintar() { VIS[vista()](); }
 function ir() { const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; pintar(); }
 addEventListener('hashchange', ir); ir();
 
+/* ---------- recorrido guiado ---------- */
+/* Cada paso: vista, elemento señalado (sin él, tarjeta centrada), título y texto o lista. */
+const PASOS = [
+  ['soltar', '', 'Inspiración, en dos minutos', 'Aquí reúne lo que le inspira, lo mezcla y lo convierte en ideas para escribir, locutar o fotografiar. Puede salir cuando quiera y repetir este recorrido con el botón «?».'],
+  ['soltar', '#idea', 'Suelte una idea', 'Escriba una imagen, una frase o algo que haya oído. Mientras escribe, debajo aparecen las piezas de su colección que se le parecen.'],
+  ['soltar', '#af .r', 'Cada recorte es una pieza', ['«Unir» la engancha a la idea que está escribiendo.', '«Afines» busca otras parecidas.', '«Al tablero» la lleva a su corcho.', '«Editar» la corrige, le cambia los temas o la elimina.']],
+  ['soltar', '#idS', 'Buscar conexiones', 'La IA lee la colección y propone entre 6 y 9 piezas, con el motivo de cada una. Sirve para relaciones que no comparten palabras.'],
+  ['soltar', '#idG', 'Guardar la idea', 'Se guarda con las piezas que haya unido y pasa a «Ideas». Si cierra sin guardar, el borrador sigue aquí, en este dispositivo.'],
+  ['soltar', '#mas', 'Añadir pieza', ['Escribir, dictar o pegar una pieza, o varias a la vez.', '«Foto de un libro»: copia lo que haya subrayado en papel.', '«Importar de Kobo»: trae los subrayados del lector, desde el ordenador.', 'Tipo «foto»: guarda una imagen suya.']],
+  ['radar', '#ral .ra', 'Radar', 'Efemérides, tendencias y conversaciones que puede aprovechar, con su fecha y una propuesta. De cada una puede sacar una idea o ver qué piezas suyas encajan. También puede descartarla.'],
+  ['radar', '#raC', 'Novedades', 'Cada lunes GitHub reúne datos de varios países. La primera vez que abra la aplicación después, la IA elige algunos y los redacta. Con este botón pide más. Compruebe las fechas antes de publicar.'],
+  ['jugar', '#modos', 'Jugar', 'Diez formas de cruzar piezas cuando no sale nada: cruces, retos, cadenas, paseos y ejercicios de voz. Pulse una y después «Otra tirada».'],
+  ['jugar', '#juN', 'Lo que salga del juego', 'Escríbalo aquí mismo. Después puede guardarlo como idea o llevar las piezas al tablero.'],
+  ['tablero', '#v-tablero .f', 'Tablero', 'Su corcho: mueva recortes, añada notas, enlace unos con otros y use plantillas. «Convertir en idea» recoge lo que haya. Funciona mejor en el ordenador.'],
+  ['coleccion', '#bus', 'Colección', 'Todo lo guardado. Busque por palabra o filtre por tipo, tema o favoritas.'],
+  ['coleccion', '#cop', 'Copia de seguridad', 'Descarga todo en un archivo. Además, sus datos están siempre en su hoja de Google, donde también puede escribir.'],
+  ['ideas', '#iE', 'Ideas', 'Lo que ha ido guardando. Marque cada idea como semilla, en marcha o terminada, y decida su forma: texto, locución, pódcast, foto, vídeo o red social.'],
+  ['ideas', '', 'Lo que no hace', ['No publica en ninguna red: eso lo hace usted.', 'No graba ni edita audio.', 'No lee TikTok ni Instagram: solo enlaces y titulares de prensa.', 'Sin cobertura puede anotar, pero no usar la IA.', 'La IA se equivoca a veces: revise lo que proponga.']]
+];
+let paso = 0, volver = '';
+function colocaPaso() {
+  if (!$('rec').open) return; const q = PASOS[paso][1], t = q && document.querySelector(q), c = $('recC'), a = $('recA'), W = innerWidth, H = innerHeight, m = 12;
+  let r = t && t.getClientRects().length ? t.getBoundingClientRect() : null;
+  if (r) { const y0 = Math.max(4, r.top - 6), y1 = Math.min(H - 4, r.bottom + 6), x0 = Math.max(4, r.left - 6), x1 = Math.min(W - 4, r.right + 6); if (y1 - y0 < 10) r = null; else r = { x0, x1, y0, y1: Math.min(y1, y0 + Math.max(90, H * .42)) }; }
+  Object.assign(a.style, r ? { left: r.x0 + 'px', top: r.y0 + 'px', width: r.x1 - r.x0 + 'px', height: r.y1 - r.y0 + 'px', outlineColor: '' } : { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0, outlineColor: '#0000' });
+  c.style.maxHeight = ''; const w = c.offsetWidth, h = c.offsetHeight; let x = (W - w) / 2, y = (H - h) / 2;
+  if (r) { const bajo = H - r.y1, x2 = r.x1 + 16; x = Math.min(Math.max(m, r.x0), W - w - m); y = bajo > h + m + 8 ? r.y1 + 16 : r.y0 > h + m + 8 ? r.y0 - h - 16 : bajo >= r.y0 ? H - h - m : m; if (bajo <= h + m + 8 && r.y0 <= h + m + 8 && x2 + w + m < W) { x = x2; y = Math.max(m, Math.min(r.y0, H - h - m)); } }
+  c.style.left = Math.max(m, x) + 'px'; c.style.top = Math.max(m, y) + 'px';
+}
+async function pintaPaso() {
+  const [v, q, t, x] = PASOS[paso], yo = paso; if (vista() !== v) location.hash = v;
+  $('recN').textContent = 'Paso ' + (paso + 1) + ' de ' + PASOS.length; $('recT').textContent = t; $('recX').replaceChildren(Array.isArray(x) ? el('ul', {}, ...x.map(l => el('li', { textContent: l }))) : el('p', { textContent: x }));
+  $('recB').hidden = !paso; $('recS').textContent = paso === PASOS.length - 1 ? 'Empezar' : 'Siguiente'; $('recF').hidden = paso === PASOS.length - 1;
+  await new Promise(r => setTimeout(r, 80)); if (yo !== paso || !$('rec').open) return;
+  const d = q && document.querySelector(q); if (d) { const alto = d.getBoundingClientRect().height > innerHeight * .4; d.scrollIntoView({ block: alto || innerWidth < 700 ? 'start' : 'center' }); if (alto || innerWidth < 700) scrollBy(0, -20); } else scrollTo(0, 0);
+  colocaPaso(); $('recT').focus({ preventScroll: true });
+}
+function recorrido() { if (document.querySelector('dialog[open]')) return; paso = 0; volver = location.hash; $('recO').checked = ls.g('insp-recorrido') === 'no'; $('rec').showModal(); pintaPaso(); }
+const mueve = n => { paso = Math.max(0, paso + n); if (paso >= PASOS.length) { paso = PASOS.length - 1; $('rec').close(); } else pintaPaso(); };
+$('recS').onclick = () => mueve(1); $('recB').onclick = () => mueve(-1); $('recF').onclick = () => $('rec').close(); $('ay').onclick = recorrido;
+$('rec').onkeydown = e => { if (e.target.type === 'checkbox') return; if (e.key === 'ArrowRight') mueve(1); if (e.key === 'ArrowLeft' && paso) mueve(-1); };
+/* La casilla vale para todos sus dispositivos: se guarda en la hoja y también aquí. */
+$('rec').onclose = () => { const no = $('recO').checked, antes = ls.g('insp-recorrido') === 'no'; ls.s('insp-recorrido', no ? 'no' : 'si'); if (no !== antes && db) guardar(() => db.doc('ajustes/recorrido').set({ off: no ? 1 : 0 })); location.hash = paso === PASOS.length - 1 ? 'soltar' : volver || 'soltar'; };
+addEventListener('resize', colocaPaso);
+let recVisto = false;
+function recorridoSolo(o) { if (o) ls.s('insp-recorrido', o.off ? 'no' : 'si'); if (recVisto) return; recVisto = true; if (ls.g('insp-recorrido') !== 'no') setTimeout(recorrido, 600); }
+
 /* ---------- arranque ---------- */
 (async () => {
   const C = window.claude, use = n => C?.use ? C.use(n).catch(() => null) : Promise.resolve(null);
@@ -406,7 +453,7 @@ addEventListener('hashchange', ir); ir();
   db.doc('ajustes/paseo').get().then(d => { if (d.exists) vistas = { ...(d.data().v || {}), ...vistas }; }).catch(() => {});
   lee('ideas', o => { ideas = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'ideas') pintaIdeas(); });
   fetch(INFORME, { cache: 'no-cache' }).then(r => r.json()).then(j => { informe = j; $('raU').textContent = 'Último informe automático: ' + corta(j.fecha) + '.'; novedadesSolas(); }).catch(() => {});
-  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (!s.metadata.fromCache) { radarListo = true; setTimeout(novedadesSolas, 1500); } });
+  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
   lee('radar', o => { radar = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'radar') pintaRadar(); });
   lee('tableros', o => { const n = {}; for (const [k, d] of Object.entries(o)) n[k] = tg[k] ? tabs[k] : JSON.parse(JSON.stringify(d)); for (const k in tg) if (tabs[k]) n[k] = tabs[k]; const igual = JSON.stringify(n) === JSON.stringify(tabs); tabs = n; if (!igual && vista() === 'tablero' && !tg[tb]) pintaTab(); });
 })();

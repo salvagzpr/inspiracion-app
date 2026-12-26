@@ -22,9 +22,9 @@ textarea{width:100%;resize:vertical;line-height:1.5}label{display:block;font-wei
 <style>
 header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px max(4vw,16px);border-bottom:2px solid var(--l)}
 nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:4px}nav a.on{background:#ffe81f;color:#111}
-@media(max-width:760px){header{justify-content:space-between}nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:9px 8px;flex:none}}
+header .f{flex-wrap:nowrap}@media(max-width:760px){header{justify-content:space-between;gap:10px 8px}h1{font-size:28px}nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:9px 8px;flex:none}}
 </style>
-<header><h1>Inspiración</h1><nav id="nav"><a href="#soltar">Soltar</a><a href="#radar">Radar</a><a href="#jugar">Jugar</a><a href="#tablero">Tablero</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a></nav><button class="p" id="mas">Añadir pieza</button></header>
+<header><h1>Inspiración</h1><nav id="nav"><a href="#soltar">Soltar</a><a href="#radar">Radar</a><a href="#jugar">Jugar</a><a href="#tablero">Tablero</a><a href="#coleccion">Colección</a><a href="#ideas">Ideas</a></nav><span class="f"><button id="ay" aria-label="Ver el recorrido por la aplicación" title="Ver el recorrido">?</button><button class="p" id="mas">Añadir pieza</button></span></header>
 <p id="est" class="s" role="status" style="margin:0;padding:6px max(4vw,16px)" hidden></p>
 <p id="aviso" class="b s" role="status" style="padding-block:10px;margin:0">Abriendo la colección…</p>
 <style>
@@ -66,6 +66,15 @@ nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decorati
 </main>
 <style>dialog{border:2px solid var(--l);background:var(--bg);color:var(--ink);width:min(620px,94vw);max-height:92vh;padding:20px;border-radius:4px}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}.t2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#gT button{font-size:14px;padding:4px 10px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;border:2px solid #fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:94vw}#toast button{background:#fff;color:#111}</style>
+<style>
+#rec{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}#rec::backdrop{background:none}
+#recA{position:absolute;border-radius:6px;outline:4px solid var(--ac);box-shadow:0 0 0 200vmax #000b;pointer-events:none;transition:all .2s}
+#recC{position:absolute;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--l);border-radius:4px;padding:18px}
+#recC h2{font-size:23px;outline:0}#recC p{margin:8px 0 0}#recC ul{margin:8px 0 0;padding-left:20px}#recC li{margin-bottom:4px}#recC .f{margin-top:14px}
+</style>
+<dialog id="rec" aria-labelledby="recT" aria-describedby="recX"><div id="recA"></div><div id="recC"><p class="s" id="recN" style="margin:0 0 6px"></p><h2 id="recT" tabindex="-1"></h2><div id="recX" aria-live="polite"></div>
+<label class="f" style="font-weight:400"><input type="checkbox" id="recO" style="width:22px;min-height:22px;margin:0;flex:none">No volver a mostrarlo al abrir</label>
+<div class="f"><button class="p" type="button" id="recS">Siguiente</button><button type="button" id="recB">Anterior</button><button type="button" id="recF" style="margin-left:auto">Salir</button></div></div></dialog>
 <dialog id="dlg"><form id="frm" method="dialog"><h2 id="dT">Añadir pieza</h2>
 <div class="f" id="pLK"><button type="button" id="pL">Foto de un libro</button><button type="button" id="pK">Importar de Kobo</button></div>
 <label>Tipo<select id="pT"></select></label>
