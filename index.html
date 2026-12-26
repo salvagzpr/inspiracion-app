@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>Inspiración</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml"><meta name="theme-color" content="#ffe81f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
 <style>
@@ -38,12 +38,12 @@ nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decorati
 <section id="v-soltar" hidden><div class="b cua" id="sol"><div><h2>Suelte una idea</h2>
 <p style="margin:6px 0 10px"><span style="background:var(--bg)">Mientras escribe aparecen debajo las piezas que se le parecen.</span></p>
 <textarea id="idea" aria-label="Su idea" placeholder="Una imagen, una escena, algo que ha oído en la calle…"></textarea>
-<div class="f" style="margin-top:10px"><button class="p" id="idG">Guardar idea</button><button id="idM" hidden>Dictar</button><button id="idC">Copiar para una IA</button><button id="idL">Vaciar</button></div>
+<div class="f" style="margin-top:10px"><button class="p" id="idG">Guardar idea</button><button id="idM" hidden>Dictar</button><button id="idS">Buscar conexiones</button><button id="idC">Copiar para una IA</button><button id="idL">Vaciar</button></div>
 <p class="s" id="idE" role="status" style="margin:8px 0 0"></p></div></div>
 <div class="b"><h3 id="afT" style="margin-bottom:12px">Piezas para empezar</h3><div class="g" id="af"></div></div></section>
 
 <style>.ra{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 20px;padding:18px 0;border-top:2px solid var(--l)}.ra time{font:800 22px/1.1 Gabarito,sans-serif}.ra h3{font-size:21px}.ra p{margin:6px 0 0;max-width:70ch}.ra .f{margin-top:12px}.ra .alta{background:#ffe81f;color:#111;padding:1px 7px;font-size:13px;font-weight:600}@media(max-width:600px){.ra{grid-template-columns:minmax(0,1fr)}}</style>
-<section id="v-radar" hidden><div class="b cua"><div><h2>Radar</h2><p style="margin:6px 0 12px"><span style="background:var(--bg)">Fechas, tendencias y conversaciones de todo el mundo que puede aprovechar con lo que ya tiene.</span></p><div class="f"><select id="raK" aria-label="Clase"></select><button id="raN">Añadir oportunidad</button><button id="raI">Informe de la semana</button></div><p class="s" id="raU" style="margin:8px 0 0"></p><p class="s" id="raE" role="status" style="margin:8px 0 0"></p></div></div><div class="b"><div id="inf" hidden style="margin-bottom:30px"></div><div id="ral"></div></div></section>
+<section id="v-radar" hidden><div class="b cua"><div><h2>Radar</h2><p style="margin:6px 0 12px"><span style="background:var(--bg)">Fechas, tendencias y conversaciones de todo el mundo que puede aprovechar con lo que ya tiene.</span></p><div class="f"><select id="raK" aria-label="Clase"></select><button id="raC">Buscar novedades</button><button id="raN">Añadir oportunidad</button><button id="raI">Informe completo</button></div><p class="s" id="raU" style="margin:8px 0 0"></p><p class="s" id="raE" role="status" style="margin:8px 0 0"></p></div></div><div class="b"><div id="inf" hidden style="margin-bottom:30px"></div><div id="ral"></div></div></section>
 
 <section id="v-jugar" hidden><div class="b cua"><div><h2 id="juT"></h2><p id="juD" style="margin:6px 0 12px"></p><div class="f" id="modos"></div></div></div>
 <div class="b"><div class="f" style="margin-bottom:14px"><button class="p" id="juR">Otra tirada</button><label class="f" style="font-weight:400"><input type="checkbox" id="fuerte" style="width:22px;min-height:22px;margin:0">Incluir humor subido de tono</label></div>
@@ -67,6 +67,7 @@ nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a{color:inherit;text-decorati
 <style>dialog{border:2px solid var(--l);background:var(--bg);color:var(--ink);width:min(620px,94vw);max-height:92vh;padding:20px;border-radius:4px}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}.t2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#gT button{font-size:14px;padding:4px 10px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;border:2px solid #fff;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:94vw}#toast button{background:#fff;color:#111}</style>
 <dialog id="dlg"><form id="frm" method="dialog"><h2 id="dT">Añadir pieza</h2>
+<div class="f" id="pLK"><button type="button" id="pL">Foto de un libro</button><button type="button" id="pK">Importar de Kobo</button></div>
 <label>Tipo<select id="pT"></select></label>
 <label>Texto<textarea id="pX" rows="5"></textarea></label>
 <label class="f" id="pVl" style="font-weight:400"><input type="checkbox" id="pV" style="width:22px;min-height:22px;margin:0">Son varias: separar donde haya una línea en blanco</label>

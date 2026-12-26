@@ -9,7 +9,7 @@ let S = G('insp-cache') || {}, cola = G('insp-cola') || [], oyen = [], visto = !
 COLS.forEach(c => S[c] = S[c] || {}); S.lotes = {};
 const copia = x => JSON.parse(JSON.stringify(x)), estado = t => dispatchEvent(new CustomEvent('insp-estado', { detail: t }));
 async function pide(q) {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 150000);
   try { const r = await fetch(E.u, { method: 'POST', body: JSON.stringify({ k: E.k, ...q }), signal: c.signal }), j = await r.json(); if (!j.ok) throw Object.assign(new Error(j.error), { propio: true }); return j.r; } finally { clearTimeout(t); }
 }
 const foto = c => ({ docs: Object.entries(S[c]).map(([id, d]) => ({ id, exists: true, data: () => copia(d) })), metadata: { fromCache: !fresco } });
@@ -21,6 +21,7 @@ function cambia(c, i, d) {
   cola = cola.filter(x => !(x.h === c && x.id === i && !x.va)); cola.push({ h: c, id: i, d: d === null ? null : copia(d) });
   if (!P('insp-cola', cola)) throw new Error('sin espacio en el dispositivo'); P('insp-cache', S); setTimeout(() => avisa(c)); envia();
 }
+function cambiaVarios(c, o) { for (const i in o) { S[c][i] = copia(o[i]); cola.push({ h: c, id: i, d: copia(o[i]) }); } if (!P('insp-cola', cola)) throw new Error('sin espacio en el dispositivo'); P('insp-cache', S); setTimeout(() => avisa(c)); envia(); }
 async function envia() {
   cuenta(); if (enviando || !cola.length) return; enviando = true; const l = cola.slice(0, 20); l.forEach(x => x.va = 1);
   try { await pide({ op: 'lote', c: l.map(({ va, ...x }) => x) }); cola = cola.filter(x => !l.includes(x)); P('insp-cola', cola); enviando = false; cuenta(); if (cola.length) envia(); }
@@ -32,6 +33,7 @@ async function trae() {
   catch (e) { estado(e.message === 'clave' ? 'La clave ya no es válida: abra de nuevo su enlace personal.' : visto ? 'Sin conexión con la hoja: se muestra la última copia de este dispositivo.' : 'No se puede leer la hoja. ' + (e.propio ? e.message : 'Compruebe la conexión.')); }
 }
 const db = {
+  varios: async (c, o) => cambiaVarios(c, o),
   doc: r => { const [c, i] = r.split('/'); return { get: async () => uno(c, i), set: async d => cambia(c, i, d), update: async d => cambia(c, i, { ...S[c][i], ...d }), delete: async () => cambia(c, i, null), onSnapshot: f => { oyen.push({ c, i, f }); setTimeout(() => f(uno(c, i))); } }; },
   collection: c => ({ onSnapshot: f => { oyen.push({ c, f }); if (visto) setTimeout(() => f(foto(c))); } })
 };
@@ -42,6 +44,7 @@ window.ponFoto = async (img, id) => { try { if (!fotos[id]) fotos[id] = pide({ o
 const downloads = { save: async ({ filename, data }) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data], { type: 'application/json' })), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } };
 const R = window.SpeechRecognition || window.webkitSpeechRecognition;
 const dictation = R && (() => { let r = null, fin = () => { }, est = () => { }; return { start: () => new Promise((s, n) => { r = new R(); r.lang = 'es-ES'; r.continuous = true; r.onstart = () => { est({ state: 'listening' }); s(); }; r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) fin({ text: e.results[i][0].transcript }); }; r.onerror = e => n({ code: e.error === 'not-allowed' ? 'not_granted' : 'dismissed' }); r.onend = () => est({ state: 'idle' }); r.start(); }), stop: async () => r && r.stop(), onFinal: f => fin = f, onState: f => est = f }; })();
+window.pideIA = (t, b) => E ? pide({ op: 'ia', t, b }) : Promise.reject(new Error('sin enlace'));
 window.claude = { use: async n => E ? ({ db, assets, downloads, dictation })[n] || null : null };
 if (E) { trae(); envia(); addEventListener('online', () => { envia(); trae(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ult > 60000) trae(); }); setInterval(() => { if (!document.hidden && Date.now() - ult > 300000) trae(); }, 60000); }
 }
