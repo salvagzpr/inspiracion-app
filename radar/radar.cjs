@@ -69,36 +69,12 @@ async function busquedas() {
 }
 
 /* ---- 4. Redes sociales ---- */
-// TikTok: solo lo que Creative Center enseña sin iniciar sesión (las tres primeras etiquetas de cada país).
-const { spawn } = require('child_process');
-// Abre una página en Chrome y devuelve su texto cuando aparece lo esperado, o lo que haya a los 25 segundos.
-async function texto(url, espera_) {
-  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'radar-')), ch = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--lang=en-US', '--window-size=1280,2000', '--remote-debugging-port=0', '--user-data-dir=' + dir, url], { stdio: 'ignore' });
-  let ws, t = ''; ch.on('error', () => { });
-  try {
-    for (let i = 0; i < 20 && !ws; i++) { await espera(500); try { const p = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0], l = await (await fetch(`http://127.0.0.1:${p}/json`)).json(), q = l.find(x => x.type === 'page' && x.url.startsWith('https')); if (q) { ws = new WebSocket(q.webSocketDebuggerUrl); await new Promise((s, n) => { ws.onopen = s; ws.onerror = n; }); } } catch { ws = null; } }
-    if (!ws) throw new Error('el navegador no ha arrancado');
-    for (let i = 1; i <= 25 && !espera_.test(t); i++) { await espera(1000); t = await new Promise(s => { const f = setTimeout(() => s(t), 5000); ws.onmessage = m => { const r = JSON.parse(m.data); if (r.id === i) { clearTimeout(f); s(String(r.result?.result?.value || '')); } }; ws.send(JSON.stringify({ id: i, method: 'Runtime.evaluate', params: { expression: 'document.body ? document.body.innerText : ""', returnByValue: true } })); }); }
-    return t.replace(/[ \t\u00a0]*\n\s*/g, '\n');
-  } finally { try { ws?.close(); } catch { } ch.kill('SIGKILL'); await espera(300); try { fs.rmSync(dir, { recursive: true, force: true }); } catch { } }
-}
-async function tiktok() {
-  const s = {}; let v = '';
-  for (const g of ['ES', 'US', 'GB', 'BR', 'FR', 'DE', 'IT', 'MX']) s[g] = await intenta('TikTok ' + g, async () => {
-    if (Date.now() - T0 > TOPE) throw new Error('sin tiempo');
-    const t = await texto(`https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=${g}&period=7`, /\nViews/);
-    const l = [...t.matchAll(/#\s*([\p{L}\p{N}_]+)\n([\s\S]{0,160}?)([\d.]+[KMB]?)\nPosts\n([\d.]+[KMB]?)\nViews/gu)].map(m => ({ t: m[1], n: m[3], v: m[4] })).filter((x, i, a) => a.findIndex(y => y.t === x.t) === i && !FUERA.test(x.t)).slice(0, 5);
-    if (!l.length) throw new Error('sin etiquetas. La página dice: ' + (t.replace(/\s+/g, ' ').slice(0, 120) || 'nada')); return l;
-  }, []);
-  // Si todos los países salen iguales, la página no ha aplicado el filtro: no se presenta como dato por país.
-  const c = Object.entries(s).filter(x => x[1].length); if (c.length > 2 && new Set(c.map(x => x[1].map(y => y.t).join())).size === 1) { avisos.push('TikTok: misma lista en todos los países, se deja solo la primera'); return { [c[0][0]]: c[0][1] }; }
-  return s;
-}
+// TikTok no se consulta: respondió 403 a los servidores de GitHub el 26/12/2026. La aplicación enlaza su página por país.
 // Instagram y TikTok vistos por la prensa: titulares de Google News de los últimos siete días.
 const PRENSA = { ES: ['es', 'ES:es', '(TikTok OR Instagram) (viral OR tendencia OR meme)'], MX: ['es-419', 'MX:es-419', '(TikTok OR Instagram) (viral OR tendencia OR meme)'], US: ['en-US', 'US:en', '(TikTok OR Instagram) (trend OR meme)'], GB: ['en-GB', 'GB:en', '(TikTok OR Instagram) (trend OR meme)'], BR: ['pt-BR', 'BR:pt-419', '(TikTok OR Instagram) (trend OR meme OR viraliza)'], FR: ['fr', 'FR:fr', '(TikTok OR Instagram) (tendance OR mème)'], DE: ['de', 'DE:de', '(TikTok OR Instagram) (Trend OR Meme)'], IT: ['it', 'IT:it', '(TikTok OR Instagram) (tendenza OR meme OR virale)'] };
 async function redes() {
   const s = {};
-  for (const [g, [hl, ce, q]] of Object.entries(PRENSA)) { const x = await intenta('Google News ' + g, () => pide(`https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=${hl}&gl=${g}&ceid=${ce}`, {}, 'text'), ''); s[g] = (x.match(/<item>[\s\S]*?<\/item>/g) || []).map(i => { const e = n => ent((i.match(new RegExp('<' + n + '[^>]*>([\\s\\S]*?)</' + n + '>')) || [])[1]); return { t: e('title'), u: e('link') }; }).filter(o => o.t && !FUERA.test(o.t) && !/muert|muere|fallec|dead|death|killed|morre|morto|décès|tué|\btot\b|gestorben|polic|arrest|detenid/i.test(o.t)).slice(0, 7); await espera(800); }
+  for (const [g, [hl, ce, q]] of Object.entries(PRENSA)) { const x = await intenta('Google News ' + g, () => pide(`https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=${hl}&gl=${g}&ceid=${ce}`, {}, 'text'), ''); s[g] = (x.match(/<item>[\s\S]*?<\/item>/g) || []).map(i => { const e = n => ent((i.match(new RegExp('<' + n + '[^>]*>([\\s\\S]*?)</' + n + '>')) || [])[1]); return { t: e('title'), u: e('link') }; }).map(o => ({ ...o, t: o.t.length > 170 ? o.t.slice(0, 167).replace(/\s+\S*$/, '') + '…' : o.t })).filter(o => o.t && !FUERA.test(o.t) && !/muert|muere|fallec|dead|death|killed|morre|morto|décès|tué|\btot\b|gestorben|polic|arrest|detenid/i.test(o.t)).slice(0, 7); await espera(800); }
   return s;
 }
 
@@ -112,14 +88,14 @@ const md = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/[{}]/g, '').re
   const previo = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'ultimo.json'))); } catch { return null; } })();
   const antes = new Set((previo?.aniversarios || []).map(o => o.q + o.que));
   const paso = async (n, f) => { const t = Date.now(), r = await f(); console.log(n, Math.round((Date.now() - t) / 1000) + ' s'); return r; };
-  const bu = await paso('búsquedas', busquedas), ti = await paso('tiktok', tiktok), re = await paso('prensa', redes), le = await paso('leído', leido); let an = await paso('aniversarios', aniversarios);
+  const bu = await paso('búsquedas', busquedas), re = await paso('prensa', redes), le = await paso('leído', leido); let an = await paso('aniversarios', aniversarios);
   an = an.map(o => { return { ...o, temas: temas(o), nuevo: !!previo && !antes.has(o.q + o.que), pts: o.n + (o.a % 100 === 0 ? 50 : o.a === 50 ? 25 : 0) + (/españ|andalu|sevill|brasil|portugu/i.test(o.des) ? 25 : 0) }; });
   const mejores = [...an].sort((a, b) => b.pts - a.pts).slice(0, 45).sort((a, b) => a.d.localeCompare(b.d));
   if (!an.length && !le.length && !Object.values(bu).some(x => x.length)) { console.error(avisos.join('\n')); process.exit(1); }
   const f = iso(hoy), L = [];
   L.push(`# Radar mundial, ${dia(f)}`, '', `Generado sin IA a partir de fuentes públicas. Es materia prima: la lista no juzga si un tema le conviene. Los datos de Wikidata los edita la comunidad: compruebe la fecha antes de publicar.`, '');
   L.push(`## Aniversarios de los próximos ${DIAS} días`, '', '| Fecha | Años | Qué | Temas |', '|---|---|---|---|', ...mejores.map(o => `| ${dia(o.d)}${o.nuevo ? ' (nuevo)' : ''} | ${o.a} | [${md(o.t)}](https://www.wikidata.org/wiki/${o.q}): ${o.que}. ${md(o.des)} | ${o.temas.join(', ')} |`), '');
-  L.push('## TikTok: etiquetas en alza', '', 'Las que TikTok muestra sin iniciar sesión, últimos siete días.', '', ...Object.entries(ti).filter(x => x[1].length).map(([g, l]) => `- **${PAIS[g]}:** ${l.map(x => '\\#' + md(x.t) + ' (' + x.v + ' visualizaciones)').join(', ')}.`), '');
+  L.push('## TikTok por país', '', ...['ES', 'US', 'GB', 'BR', 'FR', 'DE', 'IT', 'MX'].map(g => `- [${PAIS[g]}](https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=${g}&period=7)`), '');
   L.push('## Lo que la prensa cuenta de TikTok e Instagram', '', ...Object.entries(re).filter(x => x[1].length).flatMap(([g, l]) => [`**${PAIS[g]}**`, '', ...l.map(x => web(x.u) ? `- [${md(x.t)}](${web(x.u)})` : '- ' + md(x.t)), '']));
   L.push('## De qué se habla en varios idiomas a la vez', '', 'Artículos entre los más leídos de Wikipedia durante la última semana disponible.', '', ...le.filter(o => o.k > 1).map(o => `- **${md(o.t)}**${o.des ? ', ' + md(o.des) : ''}. En ${Object.keys(o.en).map(l => IDI[l]).join(', ')}.`), '');
   L.push('## Solo en un idioma', '', ...Object.keys(IDI).map(l => `- **${IDI[l][0].toUpperCase() + IDI[l].slice(1)}:** ${le.filter(o => o.k === 1 && o.en[l]).map(o => md(o.t)).join('; ') || 'sin datos'}.`), '');
@@ -127,8 +103,8 @@ const md = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/[{}]/g, '').re
   if (avisos.length) L.push('## Fuentes que han fallado', '', ...avisos.map(a => '- ' + md(a)), '');
   const inf = L.join('\n'); fs.mkdirSync(path.join(__dirname, 'historial'), { recursive: true });
   fs.writeFileSync(path.join(__dirname, 'ULTIMO.md'), inf); fs.writeFileSync(path.join(__dirname, 'historial', f + '.md'), inf);
-  fs.writeFileSync(path.join(__dirname, 'ultimo.json'), JSON.stringify({ fecha: f, aniversarios: an, leido: le, busquedas: bu, tiktok: ti, redes: re, avisos }, null, 1));
+  fs.writeFileSync(path.join(__dirname, 'ultimo.json'), JSON.stringify({ fecha: f, aniversarios: an, leido: le, busquedas: bu, redes: re, avisos }, null, 1));
   const prox = [...mejores].sort((a, b) => b.pts - a.pts).slice(0, 8).sort((a, b) => a.d.localeCompare(b.d));
-  fs.writeFileSync(path.join(__dirname, 'aviso.md'), ['Aniversarios que mirar primero:', '', ...prox.map(o => `- ${dia(o.d)}: ${o.a} años, ${md(o.t)} (${o.que})`), '', 'En varios idiomas a la vez: ' + (le.filter(o => o.k > 1).slice(0, 8).map(o => md(o.t)).join('; ') || 'sin datos') + '.', '', 'TikTok: ' + (Object.entries(ti).filter(x => x[1].length).map(([g, l]) => PAIS[g] + ' ' + l.slice(0, 3).map(x => '\\#' + md(x.t)).join(' ')).join('; ') || 'sin datos') + '.', '', '[Informe completo](https://github.com/salvagzpr/inspiracion-app/blob/main/radar/ULTIMO.md)'].join('\n'));
+  fs.writeFileSync(path.join(__dirname, 'aviso.md'), ['Aniversarios que mirar primero:', '', ...prox.map(o => `- ${dia(o.d)}: ${o.a} años, ${md(o.t)} (${o.que})`), '', 'En varios idiomas a la vez: ' + (le.filter(o => o.k > 1).slice(0, 8).map(o => md(o.t)).join('; ') || 'sin datos') + '.', '', '[Informe completo](https://github.com/salvagzpr/inspiracion-app/blob/main/radar/ULTIMO.md)'].join('\n'));
   console.log(`aniversarios ${an.length}, leídos ${le.length}, países ${Object.values(bu).filter(x => x.length).length}, fallos ${avisos.length}`); if (avisos.length) console.log(avisos.join('\n'));
 })();
