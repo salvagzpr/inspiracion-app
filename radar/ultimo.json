@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26",
+ "fecha": "2026-12-28",
  "aniversarios": [
   {
    "q": "Q55384",
@@ -171,10 +171,10 @@
    "a": 100,
    "que": "nacimiento",
    "d": "2027-02-24",
-   "n": 52,
+   "n": 53,
    "temas": [],
    "nuevo": false,
-   "pts": 102
+   "pts": 103
   },
   {
    "q": "Q214959",
@@ -198,10 +198,10 @@
    "a": 100,
    "que": "nacimiento",
    "d": "2027-03-06",
-   "n": 210,
+   "n": 211,
    "temas": [],
    "nuevo": false,
-   "pts": 260
+   "pts": 261
   },
   {
    "q": "Q152043",
@@ -255,6 +255,20 @@
    "temas": [],
    "nuevo": false,
    "pts": 106
+  },
+  {
+   "q": "Q230969",
+   "t": "Coretta Scott King",
+   "des": "escritora y activista estadounidense",
+   "a": 100,
+   "que": "nacimiento",
+   "d": "2027-04-27",
+   "n": 61,
+   "temas": [
+    "Poder y sociedad"
+   ],
+   "nuevo": true,
+   "pts": 111
   },
   {
    "q": "Q76483",
@@ -1360,18 +1374,20 @@
    "pts": 46
   },
   {
-   "q": "Q384397",
-   "t": "The African Queen",
-   "des": "película de 1951 dirigida por John Huston",
-   "a": 75,
+   "q": "Q232170",
+   "t": "Dos en la carretera",
+   "des": "película británica/estadounidense de 1967 dirigida por Stanley Donen",
+   "a": 60,
    "que": "estreno o publicación",
-   "d": "2026-12-26",
-   "n": 53,
+   "d": "2027-04-27",
+   "n": 33,
    "temas": [
+    "Libertad y camino",
+    "Poder y sociedad",
     "Arte y música"
    ],
-   "nuevo": false,
-   "pts": 53
+   "nuevo": true,
+   "pts": 33
   },
   {
    "q": "Q651982",
@@ -1481,32 +1497,32 @@
    "des": "actor y director de cine estadounidense",
    "en": {
     "en": {
-     "n": 5037118,
+     "n": 5681633,
      "puesto": 1,
      "t": "Clint Eastwood"
     },
     "es": {
-     "n": 522786,
+     "n": 624918,
      "puesto": 2,
      "t": "Clint Eastwood"
     },
     "pt": {
-     "n": 118318,
+     "n": 137942,
      "puesto": 1,
      "t": "Clint Eastwood"
     },
     "fr": {
-     "n": 784175,
+     "n": 946632,
      "puesto": 1,
      "t": "Clint Eastwood"
     },
     "de": {
-     "n": 618396,
+     "n": 710301,
      "puesto": 1,
      "t": "Clint Eastwood"
     },
     "it": {
-     "n": 432689,
+     "n": 491583,
      "puesto": 2,
      "t": "Clint Eastwood"
     }
@@ -1515,44 +1531,159 @@
    "pts": 5.414213562373096
   },
   {
+   "q": "Q117662601",
+   "t": "Harry Potter",
+   "l0": "en",
+   "des": "serie de televisión estadounidense de HBO de 2026",
+   "en": {
+    "en": {
+     "n": 1031571,
+     "puesto": 6,
+     "t": "Harry Potter (TV series)"
+    },
+    "es": {
+     "n": 43101,
+     "puesto": 19,
+     "t": "Harry Potter (serie de televisión)"
+    },
+    "pt": {
+     "n": 8029,
+     "puesto": 39,
+     "t": "Harry Potter (série de televisão)"
+    },
+    "fr": {
+     "n": 112585,
+     "puesto": 5,
+     "t": "Harry Potter (série télévisée)"
+    },
+    "de": {
+     "n": 96480,
+     "puesto": 7,
+     "t": "Harry Potter (Fernsehserie)"
+    },
+    "it": {
+     "n": 115664,
+     "puesto": 4,
+     "t": "Harry Potter (serie televisiva)"
+    }
+   },
+   "k": 6,
+   "pts": 2.122970246648697
+  },
+  {
+   "q": "Q130311",
+   "t": "George Michael",
+   "l0": "en",
+   "des": "cantante británico",
+   "en": {
+    "en": {
+     "n": 343394,
+     "puesto": 33,
+     "t": "George Michael"
+    },
+    "es": {
+     "n": 50982,
+     "puesto": 13,
+     "t": "George Michael"
+    },
+    "pt": {
+     "n": 9424,
+     "puesto": 34,
+     "t": "George Michael"
+    },
+    "fr": {
+     "n": 56676,
+     "puesto": 23,
+     "t": "George Michael"
+    },
+    "de": {
+     "n": 110688,
+     "puesto": 6,
+     "t": "George Michael"
+    },
+    "it": {
+     "n": 45660,
+     "puesto": 17,
+     "t": "George Michael"
+    }
+   },
+   "k": 6,
+   "pts": 1.482224668768092
+  },
+  {
    "q": "Q1320494",
    "t": "Scott Eastwood",
    "l0": "en",
    "des": "actor y modelo estadounidense",
    "en": {
     "en": {
-     "n": 480896,
-     "puesto": 17,
+     "n": 601933,
+     "puesto": 14,
      "t": "Scott Eastwood"
     },
     "es": {
-     "n": 55910,
-     "puesto": 8,
+     "n": 75369,
+     "puesto": 7,
      "t": "Scott Eastwood"
     },
     "pt": {
-     "n": 9887,
-     "puesto": 29,
+     "n": 11620,
+     "puesto": 25,
      "t": "Scott Eastwood"
     },
     "fr": {
-     "n": 51080,
-     "puesto": 23,
+     "n": 66679,
+     "puesto": 18,
      "t": "Scott Eastwood"
     },
     "de": {
      "n": 41169,
-     "puesto": 28,
+     "puesto": 35,
      "t": "Scott Eastwood"
     },
     "it": {
-     "n": 26061,
+     "n": 31462,
      "puesto": 29,
      "t": "Scott Eastwood"
     }
    },
    "k": 6,
-   "pts": 1.364976342545399
+   "pts": 1.4356541644399226
+  },
+  {
+   "q": "Q134236545",
+   "t": "Las aventuras de Cliff Booth",
+   "l0": "en",
+   "des": "película comedia en 2026 dirigida por David Fincher",
+   "en": {
+    "en": {
+     "n": 688204,
+     "puesto": 10,
+     "t": "The Further Mis-Adventures of Cliff Booth"
+    },
+    "es": {
+     "n": 26536,
+     "puesto": 41,
+     "t": "Las aventuras de Cliff Booth"
+    },
+    "fr": {
+     "n": 60468,
+     "puesto": 21,
+     "t": "Les Nouvelles Mésaventures de Cliff Booth"
+    },
+    "de": {
+     "n": 72677,
+     "puesto": 15,
+     "t": "The Further Mis-Adventures of Cliff Booth"
+    },
+    "it": {
+     "n": 58647,
+     "puesto": 9,
+     "t": "Le nuove disavventure di Cliff Booth"
+    }
+   },
+   "k": 5,
+   "pts": 1.2821516412219307
   },
   {
    "q": "Q465632",
@@ -1562,32 +1693,32 @@
    "en": {
     "en": {
      "n": 898721,
-     "puesto": 5,
+     "puesto": 8,
      "t": "Frankie Valli"
     },
     "es": {
      "n": 28278,
-     "puesto": 32,
+     "puesto": 38,
      "t": "Frankie Valli"
     },
     "pt": {
      "n": 8380,
-     "puesto": 39,
+     "puesto": 37,
      "t": "Frankie Valli"
     },
     "de": {
      "n": 40489,
-     "puesto": 29,
+     "puesto": 37,
      "t": "Frankie Valli"
     },
     "it": {
      "n": 24292,
-     "puesto": 36,
+     "puesto": 40,
      "t": "Frankie Valli"
     }
    },
    "k": 5,
-   "pts": 1.1364804494454006
+   "pts": 1.0026866693431697
   },
   {
    "q": "Q2543252",
@@ -1596,58 +1727,58 @@
    "des": "American actor and filmmaker (1930–2026)",
    "en": {
     "en": {
-     "n": 831460,
-     "puesto": 6,
+     "n": 991438,
+     "puesto": 7,
      "t": "Clint Eastwood filmography"
     },
     "pt": {
-     "n": 20255,
-     "puesto": 8,
+     "n": 24733,
+     "puesto": 4,
      "t": "Filmografia de Clint Eastwood"
     },
     "fr": {
-     "n": 249038,
-     "puesto": 4,
+     "n": 326523,
+     "puesto": 2,
      "t": "Filmographie de Clint Eastwood"
     },
     "it": {
-     "n": 135366,
+     "n": 163048,
      "puesto": 3,
      "t": "Filmografia di Clint Eastwood"
     }
    },
    "k": 4,
-   "pts": 1.8391519502467628
+   "pts": 2.1624215233854005
   },
   {
-   "q": "Q60834962",
-   "t": "Dune (2021 film)",
-   "l0": "en",
-   "des": "película de 2021 dirigida por Denis Villeneuve",
+   "q": "Q19809",
+   "t": "Navidad",
+   "l0": "es",
+   "des": "festividad del cristianismo que celebra el nacimiento de Jesús",
    "en": {
-    "en": {
-     "n": 510806,
-     "puesto": 15,
-     "t": "Dune (2021 film)"
+    "es": {
+     "n": 88602,
+     "puesto": 5,
+     "t": "Navidad"
     },
-    "fr": {
-     "n": 40005,
-     "puesto": 30,
-     "t": "Dune (film, 2021)"
+    "pt": {
+     "n": 24982,
+     "puesto": 3,
+     "t": "Natal"
     },
     "de": {
-     "n": 53047,
-     "puesto": 17,
-     "t": "Dune (2021)"
+     "n": 40289,
+     "puesto": 38,
+     "t": "Weihnachten"
     },
     "it": {
-     "n": 63380,
-     "puesto": 7,
-     "t": "Dune (film 2021)"
+     "n": 22144,
+     "puesto": 45,
+     "t": "Natale"
     }
    },
    "k": 4,
-   "pts": 1.0612731736277765
+   "pts": 1.3358564843203324
   },
   {
    "q": "Q284166",
@@ -1656,28 +1787,118 @@
    "des": "actriz estadounidense",
    "en": {
     "en": {
-     "n": 494714,
-     "puesto": 16,
+     "n": 559985,
+     "puesto": 15,
      "t": "Sondra Locke"
     },
     "es": {
-     "n": 34101,
-     "puesto": 22,
+     "n": 43588,
+     "puesto": 18,
      "t": "Sondra Locke"
     },
     "fr": {
-     "n": 75632,
-     "puesto": 14,
+     "n": 92818,
+     "puesto": 10,
      "t": "Sondra Locke"
     },
     "de": {
      "n": 52191,
-     "puesto": 18,
+     "puesto": 26,
      "t": "Sondra Locke"
     }
    },
    "k": 4,
-   "pts": 0.9661642186635507
+   "pts": 1.0062450512976988
+  },
+  {
+   "q": "Q103578",
+   "t": "Macaulay Culkin",
+   "l0": "en",
+   "des": "actor estadounidense",
+   "en": {
+    "en": {
+     "n": 501935,
+     "puesto": 20,
+     "t": "Macaulay Culkin"
+    },
+    "es": {
+     "n": 36016,
+     "puesto": 25,
+     "t": "Macaulay Culkin"
+    },
+    "pt": {
+     "n": 13237,
+     "puesto": 17,
+     "t": "Macaulay Culkin"
+    },
+    "de": {
+     "n": 87919,
+     "puesto": 12,
+     "t": "Macaulay Culkin"
+    }
+   },
+   "k": 4,
+   "pts": 0.9548175573811248
+  },
+  {
+   "q": "Q60834962",
+   "t": "Dune (2021 film)",
+   "l0": "en",
+   "des": "película de 2021 dirigida por Denis Villeneuve",
+   "en": {
+    "en": {
+     "n": 403306,
+     "puesto": 27,
+     "t": "Dune (2021 film)"
+    },
+    "fr": {
+     "n": 30688,
+     "puesto": 45,
+     "t": "Dune (film, 2021)"
+    },
+    "de": {
+     "n": 56694,
+     "puesto": 24,
+     "t": "Dune (2021)"
+    },
+    "it": {
+     "n": 63953,
+     "puesto": 6,
+     "t": "Dune (film 2021)"
+    }
+   },
+   "k": 4,
+   "pts": 0.953893723925656
+  },
+  {
+   "q": "Q5362676",
+   "t": "Elizabeth Debicki",
+   "l0": "en",
+   "des": "actriz australiana",
+   "en": {
+    "en": {
+     "n": 320064,
+     "puesto": 35,
+     "t": "Elizabeth Debicki"
+    },
+    "fr": {
+     "n": 36066,
+     "puesto": 35,
+     "t": "Elizabeth Debicki"
+    },
+    "de": {
+     "n": 37354,
+     "puesto": 45,
+     "t": "Elizabeth Debicki"
+    },
+    "it": {
+     "n": 26038,
+     "puesto": 34,
+     "t": "Elizabeth Debicki"
+    }
+   },
+   "k": 4,
+   "pts": 0.6586314855339014
   },
   {
    "q": "Q50600",
@@ -1686,7 +1907,7 @@
    "des": "futbolista y director técnico argentino",
    "en": {
     "es": {
-     "n": 123968,
+     "n": 118395,
      "puesto": 3,
      "t": "Carlos Tevez"
     },
@@ -1696,228 +1917,13 @@
      "t": "Carlos Tévez"
     },
     "it": {
-     "n": 54370,
-     "puesto": 9,
+     "n": 50765,
+     "puesto": 11,
      "t": "Carlos Tévez"
     }
    },
    "k": 3,
-   "pts": 1.3189318929868221
-  },
-  {
-   "q": "Q130311",
-   "t": "George Michael",
-   "l0": "fr",
-   "des": "cantante británico",
-   "en": {
-    "fr": {
-     "n": 33744,
-     "puesto": 35,
-     "t": "George Michael"
-    },
-    "de": {
-     "n": 75108,
-     "puesto": 8,
-     "t": "George Michael"
-    },
-    "it": {
-     "n": 21585,
-     "puesto": 42,
-     "t": "George Michael"
-    }
-   },
-   "k": 3,
-   "pts": 0.6768875915010689
-  },
-  {
-   "q": "Q312077",
-   "t": "Lance Henriksen",
-   "l0": "en",
-   "des": "actor estadounidense",
-   "en": {
-    "en": {
-     "n": 451158,
-     "puesto": 20,
-     "t": "Lance Henriksen"
-    },
-    "es": {
-     "n": 25361,
-     "puesto": 38,
-     "t": "Lance Henriksen"
-    },
-    "de": {
-     "n": 54926,
-     "puesto": 16,
-     "t": "Lance Henriksen"
-    }
-   },
-   "k": 3,
-   "pts": 0.6358282188807415
-  },
-  {
-   "q": "Q625458",
-   "t": "Carmel-by-the-Sea",
-   "l0": "es",
-   "des": "ciudad en el condado de Monterrey, estado de California, Estados Unidos",
-   "en": {
-    "es": {
-     "n": 30331,
-     "puesto": 28,
-     "t": "Carmel-by-the-Sea"
-    },
-    "de": {
-     "n": 41853,
-     "puesto": 27,
-     "t": "Carmel-by-the-Sea"
-    },
-    "it": {
-     "n": 33572,
-     "puesto": 19,
-     "t": "Carmel-by-the-Sea"
-    }
-   },
-   "k": 3,
-   "pts": 0.6108480601050505
-  },
-  {
-   "q": "Q40026",
-   "t": "Sylvester Stallone",
-   "l0": "en",
-   "des": "actor, guionista, director y productor de cine estadounidense",
-   "en": {
-    "en": {
-     "n": 380631,
-     "puesto": 27,
-     "t": "Sylvester Stallone"
-    },
-    "es": {
-     "n": 32501,
-     "puesto": 25,
-     "t": "Sylvester Stallone"
-    },
-    "fr": {
-     "n": 52486,
-     "puesto": 22,
-     "t": "Sylvester Stallone"
-    }
-   },
-   "k": 3,
-   "pts": 0.6056508060854857
-  },
-  {
-   "q": "Q976575",
-   "t": "Kyle Eastwood",
-   "l0": "en",
-   "des": "actor estadounidense",
-   "en": {
-    "en": {
-     "n": 266977,
-     "puesto": 41,
-     "t": "Kyle Eastwood"
-    },
-    "es": {
-     "n": 32783,
-     "puesto": 24,
-     "t": "Kyle Eastwood"
-    },
-    "fr": {
-     "n": 30259,
-     "puesto": 44,
-     "t": "Kyle Eastwood"
-    }
-   },
-   "k": 3,
-   "pts": 0.5110535794094194
-  },
-  {
-   "q": "Q134236545",
-   "t": "Las aventuras de Cliff Booth",
-   "l0": "en",
-   "des": "película comedia en 2026 dirigida por David Fincher",
-   "en": {
-    "en": {
-     "n": 324067,
-     "puesto": 32,
-     "t": "The Further Mis-Adventures of Cliff Booth"
-    },
-    "de": {
-     "n": 31734,
-     "puesto": 42,
-     "t": "The Further Mis-Adventures of Cliff Booth"
-    },
-    "it": {
-     "n": 24700,
-     "puesto": 32,
-     "t": "Le nuove disavventure di Cliff Booth"
-    }
-   },
-   "k": 3,
-   "pts": 0.5078567405553657
-  },
-  {
-   "q": "Q430178",
-   "t": "Doctor Doom",
-   "l0": "en",
-   "des": "personaje ficticio de Marvel Comics",
-   "en": {
-    "en": {
-     "n": 256544,
-     "puesto": 44,
-     "t": "Doctor Doom"
-    },
-    "es": {
-     "n": 23911,
-     "puesto": 41,
-     "t": "Doctor Doom"
-    },
-    "pt": {
-     "n": 10925,
-     "puesto": 27,
-     "t": "Doutor Destino"
-    }
-   },
-   "k": 3,
-   "pts": 0.4993795239073631
-  },
-  {
-   "q": "Q139379985",
-   "t": "Campeonato Mundial de Dardos de la PDC 2027",
-   "l0": "en",
-   "des": "torneo de dardos",
-   "en": {
-    "en": {
-     "n": 588277,
-     "puesto": 13,
-     "t": "2027 PDC World Darts Championship"
-    },
-    "de": {
-     "n": 147779,
-     "puesto": 3,
-     "t": "PDC World Darts Championship 2027"
-    }
-   },
-   "k": 2,
-   "pts": 0.8547003673022404
-  },
-  {
-   "q": "Q124714245",
-   "t": "Dune: Part Three",
-   "l0": "fr",
-   "des": "película de 2026 dirigida por Denis Villeneuve",
-   "en": {
-    "fr": {
-     "n": 50118,
-     "puesto": 24,
-     "t": "Dune, troisième partie"
-    },
-    "it": {
-     "n": 58910,
-     "puesto": 8,
-     "t": "Dune - Parte tre"
-    }
-   },
-   "k": 2,
-   "pts": 0.5576775358252053
+   "pts": 1.2871099042312526
   },
   {
    "q": "Q208436",
@@ -1927,57 +1933,167 @@
    "en": {
     "es": {
      "n": 44799,
-     "puesto": 10,
+     "puesto": 16,
+     "t": "Martín Palermo"
+    },
+    "pt": {
+     "n": 7206,
+     "puesto": 44,
      "t": "Martín Palermo"
     },
     "it": {
      "n": 35854,
-     "puesto": 18,
+     "puesto": 26,
      "t": "Martín Palermo"
     }
    },
-   "k": 2,
-   "pts": 0.5519300264123538
+   "k": 3,
+   "pts": 0.5968718074270658
   },
   {
-   "q": "Q477630",
-   "t": "The Outlaw Josey Wales",
-   "l0": "fr",
-   "des": "película de 1976 dirigida por Clint Eastwood",
-   "en": {
-    "fr": {
-     "n": 65138,
-     "puesto": 18,
-     "t": "Josey Wales hors-la-loi"
-    },
-    "de": {
-     "n": 58087,
-     "puesto": 14,
-     "t": "Der Texaner"
-    }
-   },
-   "k": 2,
-   "pts": 0.5029635023079403
-  },
-  {
-   "q": "Q19877770",
-   "t": "Timothée Chalamet",
+   "q": "Q312077",
+   "t": "Lance Henriksen",
    "l0": "en",
-   "des": "actor estadounidense-francés",
+   "des": "actor estadounidense",
    "en": {
     "en": {
-     "n": 303994,
-     "puesto": 36,
-     "t": "Timothée Chalamet"
+     "n": 451158,
+     "puesto": 24,
+     "t": "Lance Henriksen"
+    },
+    "es": {
+     "n": 25361,
+     "puesto": 44,
+     "t": "Lance Henriksen"
+    },
+    "de": {
+     "n": 54926,
+     "puesto": 25,
+     "t": "Lance Henriksen"
+    }
+   },
+   "k": 3,
+   "pts": 0.5548798175208134
+  },
+  {
+   "q": "Q40026",
+   "t": "Sylvester Stallone",
+   "l0": "en",
+   "des": "actor, guionista, director y productor de cine estadounidense",
+   "en": {
+    "en": {
+     "n": 310464,
+     "puesto": 37,
+     "t": "Sylvester Stallone"
+    },
+    "es": {
+     "n": 33466,
+     "puesto": 33,
+     "t": "Sylvester Stallone"
     },
     "fr": {
-     "n": 84401,
-     "puesto": 9,
-     "t": "Timothée Chalamet"
+     "n": 53651,
+     "puesto": 24,
+     "t": "Sylvester Stallone"
+    }
+   },
+   "k": 3,
+   "pts": 0.5426007884929867
+  },
+  {
+   "q": "Q625458",
+   "t": "Carmel-by-the-Sea",
+   "l0": "es",
+   "des": "ciudad en el condado de Monterrey, estado de California, Estados Unidos",
+   "en": {
+    "es": {
+     "n": 30331,
+     "puesto": 36,
+     "t": "Carmel-by-the-Sea"
+    },
+    "de": {
+     "n": 41853,
+     "puesto": 34,
+     "t": "Carmel-by-the-Sea"
+    },
+    "it": {
+     "n": 33572,
+     "puesto": 27,
+     "t": "Carmel-by-the-Sea"
+    }
+   },
+   "k": 3,
+   "pts": 0.5306153415390507
+  },
+  {
+   "q": "Q2831",
+   "t": "Michael Jackson",
+   "l0": "es",
+   "des": "cantante, compositor, productor discográfico y bailarín estadounidense (1958–2009)",
+   "en": {
+    "es": {
+     "n": 33628,
+     "puesto": 30,
+     "t": "Michael Jackson"
+    },
+    "fr": {
+     "n": 31833,
+     "puesto": 43,
+     "t": "Michael Jackson"
+    },
+    "it": {
+     "n": 28256,
+     "puesto": 31,
+     "t": "Michael Jackson"
+    }
+   },
+   "k": 3,
+   "pts": 0.5146780581944349
+  },
+  {
+   "q": "Q134593275",
+   "t": "Dominic McLaughlin",
+   "l0": "es",
+   "des": "actor escocés",
+   "en": {
+    "es": {
+     "n": 24540,
+     "puesto": 45,
+     "t": "Dominic McLaughlin"
+    },
+    "pt": {
+     "n": 10499,
+     "puesto": 28,
+     "t": "Dominic McLaughlin"
+    },
+    "it": {
+     "n": 22156,
+     "puesto": 44,
+     "t": "Dominic McLaughlin"
+    }
+   },
+   "k": 3,
+   "pts": 0.4888091072934814
+  },
+  {
+   "q": "Q139379985",
+   "t": "Campeonato Mundial de Dardos de la PDC 2027",
+   "l0": "en",
+   "des": "torneo de dardos",
+   "en": {
+    "en": {
+     "n": 430363,
+     "puesto": 26,
+     "t": "2027 PDC World Darts Championship"
+    },
+    "de": {
+     "n": 112154,
+     "puesto": 5,
+     "t": "PDC World Darts Championship 2027"
     }
    },
    "k": 2,
-   "pts": 0.5
+   "pts": 0.643329730638142
   },
   {
    "q": "Q41483",
@@ -1986,68 +2102,58 @@
    "des": "película de 1966 dirigida por Sergio Leone",
    "en": {
     "fr": {
-     "n": 60233,
-     "puesto": 19,
+     "n": 81718,
+     "puesto": 12,
      "t": "Le Bon, la Brute et le Truand"
     },
     "it": {
-     "n": 42480,
-     "puesto": 14,
+     "n": 46880,
+     "puesto": 15,
      "t": "Il buono, il brutto, il cattivo"
     }
    },
    "k": 2,
-   "pts": 0.49667697578298614
+   "pts": 0.5468740243419741
   },
   {
-   "q": "Q232845",
-   "t": "Geneviève Bujold",
-   "l0": "fr",
-   "des": "actriz canadiense",
+   "q": "Q24452252",
+   "t": "Cedric Doumbe",
+   "l0": "en",
+   "des": "kickboxer y artista marcial mixto francés de origen camerunés",
    "en": {
-    "fr": {
-     "n": 76750,
-     "puesto": 13,
-     "t": "Geneviève Bujold"
+    "en": {
+     "n": 470608,
+     "puesto": 22,
+     "t": "Cédric Doumbé"
     },
-    "de": {
-     "n": 46025,
-     "puesto": 24,
-     "t": "Geneviève Bujold"
+    "fr": {
+     "n": 83368,
+     "puesto": 11,
+     "t": "Cédric Doumbè"
     }
    },
    "k": 2,
-   "pts": 0.48147424334454614
+   "pts": 0.5147120609333741
   },
   {
-   "q": "Q141335984",
-   "t": "Bigg Boss (Hindi TV series) season 20",
-   "l0": "en",
-   "des": "Season of television series",
+   "q": "Q343534",
+   "t": "Riccardo Pizzuti",
+   "l0": "de",
+   "des": "actor italiano",
    "en": {
-    "en": {
-     "n": 793004,
-     "puesto": 7,
-     "t": "Bigg Boss (Hindi TV series) season 20"
+    "de": {
+     "n": 63415,
+     "puesto": 20,
+     "t": "Riccardo Pizzuti"
+    },
+    "it": {
+     "n": 48516,
+     "puesto": 13,
+     "t": "Riccardo Pizzuti"
     }
    },
-   "k": 1,
-   "pts": 0.3779644730092272
-  },
-  {
-   "q": "Q924355",
-   "t": "XXXX",
-   "l0": "en",
-   "des": "Australian brand of beer",
-   "en": {
-    "en": {
-     "n": 779699,
-     "puesto": 8,
-     "t": "XXXX (beer)"
-    }
-   },
-   "k": 1,
-   "pts": 0.35355339059327373
+   "k": 2,
+   "pts": 0.5009568958625935
   },
   {
    "q": "Q131178539",
@@ -2056,13 +2162,43 @@
    "des": "Indian film by Siddharth Anand",
    "en": {
     "en": {
-     "n": 764909,
-     "puesto": 9,
+     "n": 1884093,
+     "puesto": 3,
      "t": "King (2026 film)"
     }
    },
    "k": 1,
-   "pts": 0.3333333333333333
+   "pts": 0.5773502691896258
+  },
+  {
+   "q": "Q131853471",
+   "t": "Werwulf",
+   "l0": "en",
+   "des": "película de 2026 dirigida por Robert Eggers",
+   "en": {
+    "en": {
+     "n": 1122998,
+     "puesto": 4,
+     "t": "Werwulf"
+    }
+   },
+   "k": 1,
+   "pts": 0.5
+  },
+  {
+   "q": "Q141335984",
+   "t": "Bigg Boss (Hindi TV series) season 20",
+   "l0": "en",
+   "des": "Season of television series",
+   "en": {
+    "en": {
+     "n": 681958,
+     "puesto": 11,
+     "t": "Bigg Boss (Hindi TV series) season 20"
+    }
+   },
+   "k": 1,
+   "pts": 0.30151134457776363
   },
   {
    "q": "Q348533",
@@ -2071,13 +2207,28 @@
    "des": "rapero, actor y comediante estadounidense",
    "en": {
     "en": {
-     "n": 646188,
-     "puesto": 10,
+     "n": 666461,
+     "puesto": 12,
      "t": "Nick Cannon"
     }
    },
    "k": 1,
-   "pts": 0.31622776601683794
+   "pts": 0.2886751345948129
+  },
+  {
+   "q": "Q924355",
+   "t": "XXXX",
+   "l0": "en",
+   "des": "Australian brand of beer",
+   "en": {
+    "en": {
+     "n": 655965,
+     "puesto": 13,
+     "t": "XXXX (beer)"
+    }
+   },
+   "k": 1,
+   "pts": 0.2773500981126146
   },
   {
    "q": "Q60809",
@@ -2086,28 +2237,13 @@
    "des": "fotógrafo estadounidense (1902–1984)",
    "en": {
     "en": {
-     "n": 615097,
-     "puesto": 11,
+     "n": 524873,
+     "puesto": 16,
      "t": "Ansel Adams"
     }
    },
    "k": 1,
-   "pts": 0.30151134457776363
-  },
-  {
-   "q": "Q126722991",
-   "t": "Ray Gunn",
-   "l0": "en",
-   "des": "película animada de 2026 dirigida por Brad Bird",
-   "en": {
-    "en": {
-     "n": 531267,
-     "puesto": 14,
-     "t": "Ray Gunn"
-    }
-   },
-   "k": 1,
-   "pts": 0.2672612419124244
+   "pts": 0.25
   },
   {
    "q": "Q16297359",
@@ -2116,7 +2252,7 @@
    "des": "política, periodista y aristócrata española",
    "en": {
     "es": {
-     "n": 688997,
+     "n": 832479,
      "puesto": 1,
      "t": "Cayetana Álvarez de Toledo"
     }
@@ -2125,49 +2261,34 @@
    "pts": 1
   },
   {
-   "q": "Q5798154",
-   "t": "Daniel Betancourth",
-   "l0": "es",
-   "des": "cantautor ecuatoriano",
-   "en": {
-    "es": {
-     "n": 90186,
-     "puesto": 4,
-     "t": "Daniel Betancourth"
-    }
-   },
-   "k": 1,
-   "pts": 0.5
-  },
-  {
    "q": "Q6000078",
    "t": "Marquesado de Casa Fuerte",
    "l0": "es",
    "des": "título nobiliario español",
    "en": {
     "es": {
-     "n": 78473,
-     "puesto": 6,
+     "n": 98022,
+     "puesto": 4,
      "t": "Marquesado de Casa Fuerte"
     }
    },
    "k": 1,
-   "pts": 0.4082482904638631
+   "pts": 0.5
   },
   {
-   "q": "Q5487389",
-   "t": "Luis Landriscina",
+   "q": "Q5798154",
+   "t": "Daniel Betancourth",
    "l0": "es",
-   "des": "actor, cuentista y humorista argentino",
+   "des": "cantautor ecuatoriano",
    "en": {
     "es": {
-     "n": 71707,
-     "puesto": 7,
-     "t": "Luis Landriscina"
+     "n": 84642,
+     "puesto": 6,
+     "t": "Daniel Betancourth"
     }
    },
    "k": 1,
-   "pts": 0.3779644730092272
+   "pts": 0.4082482904638631
   },
   {
    "q": "Q118512523",
@@ -2176,13 +2297,13 @@
    "des": "política española de Vox y vicepresidenta primera del Congreso de los Diputados",
    "en": {
     "es": {
-     "n": 43997,
-     "puesto": 11,
+     "n": 55722,
+     "puesto": 9,
      "t": "Pepa Millán"
     }
    },
    "k": 1,
-   "pts": 0.30151134457776363
+   "pts": 0.3333333333333333
   },
   {
    "q": "Q3323973",
@@ -2191,9 +2312,24 @@
    "des": "actriz estadounidense",
    "en": {
     "es": {
-     "n": 42194,
-     "puesto": 12,
+     "n": 53088,
+     "puesto": 10,
      "t": "Morgan Eastwood"
+    }
+   },
+   "k": 1,
+   "pts": 0.31622776601683794
+  },
+  {
+   "q": "Q131565943",
+   "t": "Pedro Rosemblat",
+   "l0": "es",
+   "des": "periodista y streamer argentino",
+   "en": {
+    "es": {
+     "n": 51489,
+     "puesto": 12,
+     "t": "Pedro Rosemblat"
     }
    },
    "k": 1,
@@ -2206,7 +2342,7 @@
    "des": "Presentadora de noticias, filántropa",
    "en": {
     "es": {
-     "n": 40852,
+     "n": 50792,
      "puesto": 14,
      "t": "Dina Ruiz"
     }
@@ -2221,43 +2357,13 @@
    "des": "país de América del Sur",
    "en": {
     "pt": {
-     "n": 21687,
+     "n": 23167,
      "puesto": 5,
      "t": "Brasil"
     }
    },
    "k": 1,
    "pts": 0.4472135954999579
-  },
-  {
-   "q": "Q10312704",
-   "t": "Judite de Sousa",
-   "l0": "pt",
-   "des": "periodista portuguesa",
-   "en": {
-    "pt": {
-     "n": 20578,
-     "puesto": 7,
-     "t": "Judite Sousa"
-    }
-   },
-   "k": 1,
-   "pts": 0.3779644730092272
-  },
-  {
-   "q": "Q127701726",
-   "t": "Fatal Model",
-   "l0": "pt",
-   "des": "plataforma brasileira de anúncio de acompanhantes",
-   "en": {
-    "pt": {
-     "n": 17417,
-     "puesto": 10,
-     "t": "Fatal Model"
-    }
-   },
-   "k": 1,
-   "pts": 0.31622776601683794
   },
   {
    "q": "Q552076",
@@ -2267,12 +2373,12 @@
    "en": {
     "pt": {
      "n": 17091,
-     "puesto": 11,
+     "puesto": 9,
      "t": "Meine Ehre heißt Treue"
     }
    },
    "k": 1,
-   "pts": 0.30151134457776363
+   "pts": 0.3333333333333333
   },
   {
    "q": "Q104863992",
@@ -2281,28 +2387,43 @@
    "des": "biblioteca fantasma en línea",
    "en": {
     "pt": {
-     "n": 16981,
-     "puesto": 12,
+     "n": 16683,
+     "puesto": 10,
      "t": "Z-Library"
     }
    },
    "k": 1,
-   "pts": 0.2886751345948129
+   "pts": 0.31622776601683794
   },
   {
-   "q": "Q3093867",
-   "t": "Gabriel Medina",
+   "q": "Q11571",
+   "t": "Cristiano Ronaldo",
    "l0": "pt",
-   "des": "surfista brasileño",
+   "des": "futbolista portugués",
    "en": {
     "pt": {
-     "n": 16461,
+     "n": 15109,
      "puesto": 13,
-     "t": "Gabriel Medina"
+     "t": "Cristiano Ronaldo"
     }
    },
    "k": 1,
    "pts": 0.2773500981126146
+  },
+  {
+   "q": "Q866",
+   "t": "YouTube",
+   "l0": "pt",
+   "des": "plataforma estadounidense en línea de contenido audiovisual",
+   "en": {
+    "pt": {
+     "n": 14161,
+     "puesto": 15,
+     "t": "YouTube"
+    }
+   },
+   "k": 1,
+   "pts": 0.2581988897471611
   },
   {
    "q": "Q2377502",
@@ -2311,13 +2432,13 @@
    "des": "compositor francés",
    "en": {
     "fr": {
-     "n": 532896,
-     "puesto": 2,
+     "n": 124002,
+     "puesto": 4,
      "t": "William Sheller"
     }
    },
    "k": 1,
-   "pts": 0.7071067811865475
+   "pts": 0.5
   },
   {
    "q": "Q3018298",
@@ -2326,24 +2447,9 @@
    "des": "político francés",
    "en": {
     "fr": {
-     "n": 115102,
-     "puesto": 5,
-     "t": "David Lisnard"
-    }
-   },
-   "k": 1,
-   "pts": 0.4472135954999579
-  },
-  {
-   "q": "Q152482",
-   "t": "General Sherman",
-   "l0": "fr",
-   "des": "árbol singular estadounidense",
-   "en": {
-    "fr": {
-     "n": 111566,
+     "n": 105298,
      "puesto": 6,
-     "t": "General Sherman (arbre)"
+     "t": "David Lisnard"
     }
    },
    "k": 1,
@@ -2356,28 +2462,43 @@
    "des": "Magistrada francesa, funcionaria, autora y política",
    "en": {
     "fr": {
-     "n": 110643,
-     "puesto": 7,
+     "n": 100824,
+     "puesto": 8,
      "t": "Sarah Knafo"
     }
    },
    "k": 1,
-   "pts": 0.3779644730092272
+   "pts": 0.35355339059327373
   },
   {
    "q": "Q111050069",
    "t": "Sylvain Durif",
    "l0": "fr",
-   "des": "personnalité médiatique française née en 1969",
+   "des": "vidéaste web français",
    "en": {
     "fr": {
-     "n": 82949,
-     "puesto": 10,
+     "n": 94354,
+     "puesto": 9,
      "t": "Sylvain Durif"
     }
    },
    "k": 1,
-   "pts": 0.31622776601683794
+   "pts": 0.3333333333333333
+  },
+  {
+   "q": "Q19877770",
+   "t": "Timothée Chalamet",
+   "l0": "fr",
+   "des": "actor estadounidense-francés",
+   "en": {
+    "fr": {
+     "n": 79225,
+     "puesto": 13,
+     "t": "Timothée Chalamet"
+    }
+   },
+   "k": 1,
+   "pts": 0.2773500981126146
   },
   {
    "q": "Q3334141",
@@ -2386,99 +2507,99 @@
    "des": "jeu télévisé français créé en 2007",
    "en": {
     "fr": {
-     "n": 69390,
-     "puesto": 15,
+     "n": 74760,
+     "puesto": 14,
      "t": "N'oubliez pas les paroles !"
     }
    },
    "k": 1,
-   "pts": 0.2581988897471611
+   "pts": 0.2672612419124244
   },
   {
-   "q": "Q23815652",
-   "t": "Charité",
+   "q": "Q111031",
+   "t": "Judith Lefeber",
    "l0": "de",
-   "des": "serie de televisión",
+   "des": "cantante alemana",
    "en": {
     "de": {
-     "n": 96419,
+     "n": 269806,
+     "puesto": 2,
+     "t": "Judith Lefeber"
+    }
+   },
+   "k": 1,
+   "pts": 0.7071067811865475
+  },
+  {
+   "q": "Q236549",
+   "t": "Helene Fischer",
+   "l0": "de",
+   "des": "cantante alemana",
+   "en": {
+    "de": {
+     "n": 135100,
      "puesto": 4,
-     "t": "Charité (Fernsehserie)"
+     "t": "Helene Fischer"
     }
    },
    "k": 1,
    "pts": 0.5
   },
   {
-   "q": "Q87676",
-   "t": "Alexander Held",
+   "q": "Q150782",
+   "t": "Isabel de Baviera",
    "l0": "de",
-   "des": "actor alemán",
+   "des": "Emperatriz de Austria y reina consorte de Hungría",
    "en": {
     "de": {
-     "n": 85218,
-     "puesto": 5,
-     "t": "Alexander Held"
+     "n": 94986,
+     "puesto": 8,
+     "t": "Elisabeth von Österreich"
     }
    },
    "k": 1,
-   "pts": 0.4472135954999579
+   "pts": 0.35355339059327373
   },
   {
-   "q": "Q23565989",
-   "t": "Ulrich Siegmund",
+   "q": "Q140447",
+   "t": "La cenicienta y el príncipe",
    "l0": "de",
-   "des": "político alemán",
+   "des": "Film von Václav Vorlíček (1973)",
    "en": {
     "de": {
-     "n": 71531,
+     "n": 90941,
      "puesto": 9,
-     "t": "Ulrich Siegmund"
+     "t": "Drei Haselnüsse für Aschenbrödel"
     }
    },
    "k": 1,
    "pts": 0.3333333333333333
   },
   {
-   "q": "Q12090",
-   "t": "cólera",
+   "q": "Q254289",
+   "t": "Libuše Šafránková",
    "l0": "de",
-   "des": "enfermedad aguda diarreica provocada por la bacteria Vibrio cholerae",
+   "des": "actriz checa",
    "en": {
     "de": {
-     "n": 64885,
-     "puesto": 10,
-     "t": "Cholera"
+     "n": 89162,
+     "puesto": 11,
+     "t": "Libuše Šafránková"
     }
    },
    "k": 1,
-   "pts": 0.31622776601683794
+   "pts": 0.30151134457776363
   },
   {
-   "q": "Q164721",
-   "t": "Reinhard Mey",
+   "q": "Q142365328",
+   "t": "A Place Called Home",
    "l0": "de",
-   "des": "músico alemán",
+   "des": "Fernsehzweiteiler von Alexander Dierbach (2026)",
    "en": {
     "de": {
-     "n": 62943,
-     "puesto": 12,
-     "t": "Reinhard Mey"
-    }
-   },
-   "k": 1,
-   "pts": 0.2886751345948129
-  },
-  {
-   "q": "Q571167",
-   "t": "El pequeño Lord Fauntleroy",
-   "l0": "de",
-   "des": "telefilme de 1980",
-   "en": {
-    "de": {
-     "n": 61051,
+     "n": 84444,
      "puesto": 13,
-     "t": "Der kleine Lord (1980)"
+     "t": "Ein Ort, der sich Zuhause nennt"
     }
    },
    "k": 1,
@@ -2492,12 +2613,12 @@
    "en": {
     "it": {
      "n": 94486,
-     "puesto": 4,
+     "puesto": 5,
      "t": "Supercoppa italiana"
     }
    },
    "k": 1,
-   "pts": 0.5
+   "pts": 0.4472135954999579
   },
   {
    "q": "Q116980",
@@ -2506,43 +2627,58 @@
    "des": "futbolista y entrenador italiano",
    "en": {
     "it": {
-     "n": 64462,
-     "puesto": 6,
+     "n": 60649,
+     "puesto": 7,
      "t": "Gennaro Gattuso"
     }
    },
    "k": 1,
-   "pts": 0.4082482904638631
+   "pts": 0.3779644730092272
   },
   {
-   "q": "Q2609",
-   "t": "Società Sportiva Lazio",
+   "q": "Q136929236",
+   "t": "Harry Potter, temporada 1",
    "l0": "it",
-   "des": "club de fútbol de Roma, Italia",
+   "des": "primera temporada de la serie de televisión Harry Potter",
    "en": {
     "it": {
-     "n": 49993,
-     "puesto": 10,
-     "t": "Società Sportiva Lazio"
-    }
-   },
-   "k": 1,
-   "pts": 0.31622776601683794
-  },
-  {
-   "q": "Q47088449",
-   "t": "Christos Mandas",
-   "l0": "it",
-   "des": "futbolista griego",
-   "en": {
-    "it": {
-     "n": 46716,
+     "n": 49985,
      "puesto": 12,
-     "t": "Chrīstos Mandas"
+     "t": "Episodi di Harry Potter"
     }
    },
    "k": 1,
    "pts": 0.2886751345948129
+  },
+  {
+   "q": "Q504151",
+   "t": "Una poltrona per due",
+   "l0": "it",
+   "des": "Película de 1983 de John Landis",
+   "en": {
+    "it": {
+     "n": 48262,
+     "puesto": 14,
+     "t": "Una poltrona per due"
+    }
+   },
+   "k": 1,
+   "pts": 0.2672612419124244
+  },
+  {
+   "q": "Q3895804",
+   "t": "Parenti serpenti",
+   "l0": "it",
+   "des": "película de 1992 dirigida por Mario Monicelli",
+   "en": {
+    "it": {
+     "n": 45789,
+     "puesto": 16,
+     "t": "Parenti serpenti"
+    }
+   },
+   "k": 1,
+   "pts": 0.25
   },
   {
    "q": "Q70007561",
@@ -2552,556 +2688,533 @@
    "en": {
     "it": {
      "n": 44360,
-     "puesto": 13,
+     "puesto": 18,
      "t": "Gustav Isaksen"
     }
    },
    "k": 1,
-   "pts": 0.2773500981126146
+   "pts": 0.23570226039551587
   },
   {
-   "q": "Q124485988",
-   "t": "El tren de los niños",
+   "q": "Q47088449",
+   "t": "Christos Mandas",
    "l0": "it",
-   "des": "película de 2024",
+   "des": "futbolista griego",
    "en": {
     "it": {
-     "n": 42380,
-     "puesto": 15,
-     "t": "Il treno dei bambini (film)"
+     "n": 44014,
+     "puesto": 19,
+     "t": "Chrīstos Mandas"
     }
    },
    "k": 1,
-   "pts": 0.2581988897471611
-  },
-  {
-   "q": "Q184255",
-   "t": "Million Dollar Baby",
-   "l0": "it",
-   "des": "película de 2004 dirigida por Clint Eastwood",
-   "en": {
-    "it": {
-     "n": 42078,
-     "puesto": 16,
-     "t": "Million Dollar Baby"
-    }
-   },
-   "k": 1,
-   "pts": 0.25
+   "pts": 0.22941573387056174
   }
  ],
  "busquedas": {
   "ES": [
    {
-    "t": "daniel radcliffe",
-    "n": "2000+",
-    "noti": "Harry Potter fans and critics give their verdicts on new TV show",
-    "u": "https://www.bbc.com/news/articles/c6dj1vp210eeo"
-   },
-   {
-    "t": "aston villa - leeds",
-    "n": "2000+",
-    "noti": "Aston Villa v Leeds United: Premier League – live",
-    "u": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live"
-   },
-   {
-    "t": "electricidad",
+    "t": "público",
     "n": "1000+",
-    "noti": "Las renovables pierden peso en la producción eléctrica de Canarias en 2026",
-    "u": "https://www.canarias7.es/economia/renovables-pierden-peso-produccion-electrica-canarias-2026-20261226121722-nt.html"
+    "noti": "La delirante pregunta de un diputado de Vox sobre la paga extra de Navidad que ha desatado el pitorreo",
+    "u": "https://www.publico.es/tremending/delirante-pregunta-diputado-vox-sobre-paga-extra-navidad-desatado-pitorreo.html"
    },
    {
-    "t": "josé mourinho",
+    "t": "baltasar garzón",
     "n": "1000+",
-    "noti": "Mensaje de Alexander-Arnold a Mourinho y el Madrid",
-    "u": "https://www.sport.es/es/noticias/real-madrid/mensaje-alexander-arnold-mourinho-madrid-137834234"
+    "noti": "Nuevo portazo del Supremo a Baltasar Garzón: no revisará su condena a pesar del dictamen favorable de la ONU",
+    "u": "https://www.eldiario.es/politica/nuevo-portazo-supremo-baltasar-garzon-no-revisara-condena-pesar-dictamen-favorable-onu_1_13761072.html"
    },
    {
-    "t": "bruce willis",
+    "t": "plan editorial panini 2027",
     "n": "500+",
-    "noti": "Bruce Willis' wife Emma Heming Willis calls for US national dementia registry",
-    "u": "https://www.bbc.com/news/articles/cm4ggpd407ljo"
+    "noti": "Plan Editorial Panini Cómics – Marvel Comics 2027",
+    "u": "https://www.zonanegativa.com/plan-editorial-panini-comics-marvel-comics-2027/"
    },
    {
-    "t": "marc márquez i alentà",
-    "n": "500+",
-    "noti": "El mito de MotoGP que \"avisa\" con Bezzecchi: \"Ha sido más rápido que Márquez\"",
-    "u": "https://www.lasexta.com/noticias/deportes/motor/mito-motogp-que-avisa-bezzecchi-sido-mas-rapido-que-marquez_202612256b2e6513182d56027db879d4.html"
-   },
-   {
-    "t": "neymar",
+    "t": "investidura",
     "n": "200+",
-    "noti": "Neymar (34 años), sobre su patrimonio: 'Cuando gané tanto dinero con el fútbol que pude comprar una casa para mi familia realmente me di cuenta. Fue una sensación muy agradable'",
-    "u": "https://www.sport.es/es/noticias/futbol/neymar-34-anos-patrimonio-gane-137833503"
+    "noti": "Ronda de consultas del rey Felipe VI, en directo hoy | Vídeo",
+    "u": "https://www.rtve.es/noticias/20261228/ronda-consultas-rey-felipe-vi-directo-video-resumen/17375273.shtml"
    },
    {
-    "t": "incendi",
+    "t": "tribunal superior de justicia de cataluña",
     "n": "200+",
-    "noti": "Dos incendios en viviendas en Llanes y Sotrondio",
-    "u": "https://www.rtpa.es/noticias-sucesos/2026-12-26/Dos-incendios-en-viviendas-en-Llanes-y-Sotrondio_111798285632.html"
+    "noti": "El TSJC anula un convenio entre el Ayuntament de Sant Pol de Mar y el Consell de la República",
+    "u": "https://www.lavanguardia.com/local/maresme/20261228/11718046/tsjc-anula-convenio-ayuntament-sant-pol-mar-consell-republica.html"
+   },
+   {
+    "t": "vodafone",
+    "n": "200+",
+    "noti": "Vodafone says it was hit by cyberattack before Christmas",
+    "u": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
+   },
+   {
+    "t": "valle salvaje",
+    "n": "200+",
+    "noti": "Avance semanal de 'Valle Salvaje' del 28 de diciembre: Luisa se acerca peligrosamente a la verdad",
+    "u": "https://www.rtve.es/play/noticias/20261227/avance-semanal-valle-salvaje-del-28-diciembre-luisa-se-acerca-peligrosamente-a-verdad/17372854.shtml"
+   },
+   {
+    "t": "gerard deulofeu",
+    "n": "200+",
+    "noti": "Gerard Deulofeu está de vuelta",
+    "u": "https://www.marca.com/futbol/liga-italiana/2026/12/28/gerard-deulofeu-vuelta.html"
    }
   ],
   "US": [
    {
-    "t": "aston villa",
+    "t": "joe craddock",
     "n": "500+",
-    "noti": "Unai Emery explains Alysson absence against Leeds in Aston Villa blow",
-    "u": "https://www.the-independent.com/sport/football/alysson-injury-aston-villa-leeds-b3108592.html"
+    "noti": "Wake Forest targeting Florida's Joe Craddock as next OC",
+    "u": "https://sports.yahoo.com/college-football/articles/wake-forest-targeting-floridas-joe-140326594.html"
    },
    {
-    "t": "sheffield united vs middlesbrough",
+    "t": "seth rollins",
+    "n": "500+",
+    "noti": "\"You make it seem like they had full-blown s*x on TV” - WWE legend reacts to controversial moment",
+    "u": "https://www.sportskeeda.com/wwe/news-you-make-seem-like-full-blown-s-x-tv-wwe-legend-reacts-controversial-moment"
+   },
+   {
+    "t": "camryn manheim",
+    "n": "500+",
+    "noti": "Camryn Manheim Reveals 110-Pound Weight Loss via a GLP-1: ‘This Has Been a Miracle for Me’ (Exclusive)",
+    "u": "https://people.com/camryn-manheim-reveals-110-pound-weight-loss-with-glp1-12410124"
+   },
+   {
+    "t": "us cuban airspace closure",
+    "n": "500+",
+    "noti": "FAA bars U.S. commercial flights from Cuba airspace after attack",
+    "u": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html"
+   },
+   {
+    "t": "jeff ross",
+    "n": "500+",
+    "noti": "Exclusive | Comedian Jeff Ross got a life-changing surprise the day he also earned first Grammy nomination",
+    "u": "https://pagesix.com/2026/12/26/celebrity-news/comedian-jeff-ross-got-a-life-changing-surprise-the-day-he-also-earned-grammy-nomination/"
+   },
+   {
+    "t": "when does the stock market open",
     "n": "200+",
-    "noti": "Championship LIVE: Tteam news, match stats, score updates & live text commentary from across the Championship",
-    "u": "https://www.bbc.com/sport/football/live/cm4gnrnqjdr7t"
+    "noti": "Here's How the Christmas Holiday Will Affect Wall Street's 23/5 Trading Hours",
+    "u": "https://www.barchart.com/story/news/9412087/here-s-how-the-christmas-holiday-will-affect-wall-street-s-23-5-trading-hours"
    },
    {
-    "t": "x men",
+    "t": "gustavo petro",
     "n": "200+",
-    "noti": "This Forgotten X-Man Is Perfect for the Team, But the MCU Can Never Adapt Him",
-    "u": "https://comicbook.com/comics/feature/this-forgotten-x-man-is-perfect-for-the-team-but-the-mcu-can-never-adapt-him/"
+    "noti": "Pacto Histórico reacciona al ataque de EE. UU. contra Cuba y lanza cinco exigencias: hizo llamado al Gobierno De La Espriella",
+    "u": "https://www.semana.com/politica/articulo/pacto-historico-reacciona-al-ataque-de-ee-uu-contra-cuba-y-lanza-cinco-exigencias-hizo-llamado-al-gobierno-de-la-espriella/202631/"
    },
    {
-    "t": "ford",
+    "t": "2026",
     "n": "200+",
-    "noti": "Ford Advises Drivers of Recalled SUVs to Seek Medical Help if Feeling Faint",
-    "u": "https://www.wsj.com/business/autos/ford-advises-drivers-of-recalled-suvs-to-seek-medical-help-if-feeling-faint-57800561"
-   },
-   {
-    "t": "isabel may",
-    "n": "100+",
-    "noti": "'Mr. Irrelevant' star Isabel May says she found a mentor in Jennifer Lopez",
-    "u": "https://www.yahoo.com/entertainment/celebrity/interviews/article/mr-irrelevant-star-isabel-may-says-she-found-a-mentor-in-jennifer-lopez-123000542.html"
-   },
-   {
-    "t": "eenadu",
-    "n": "100+",
-    "noti": "",
-    "u": ""
-   },
-   {
-    "t": "the debut reviews",
-    "n": "100+",
-    "noti": "Julianne Moore stars as a superb super in Jesse Eisenberg’s ‘The Debut’",
-    "u": "https://www.bostonglobe.com/2026/12/21/arts/julianne-moore-jesse-eisenberg-the-debut/"
-   },
-   {
-    "t": "un",
-    "n": "100+",
-    "noti": "UN peacekeepers are leaving Lebanon after nearly half a century. What happens next?",
-    "u": "https://edition.cnn.com/2026/12/25/middleeast/lebanon-un-peacekeepers-withdrawal-intl"
+    "noti": "Big Deals Dominated 2026. Can 2027 Repeat That Success?",
+    "u": "https://www.nytimes.com/2026/12/28/business/dealbook/year-in-deals.html"
    }
   ],
   "GB": [
    {
-    "t": "sky bet",
-    "n": "1000+",
-    "noti": "Newcastle United vs Manchester City: Premier League preview, team news, stats & head-to-head",
-    "u": "https://www.bbc.co.uk/sport/football/live/cm200679g4e5t"
+    "t": "football transfer news man utd",
+    "n": "5000+",
+    "noti": "Marcus Rashford transfer news: Mauricio Pochettino says Man Utd exit 'not on the table' amid Bayern Munich interest",
+    "u": "https://www.skysports.com/football/news/13627931/marcus-rashford-transfer-news-mauricio-pochettino-says-man-utd-exit-not-on-the-table-amid-bayern-munich-interest"
    },
    {
-    "t": "manzambi",
+    "t": "andrew gilding",
+    "n": "2000+",
+    "noti": "Archie Self says 'I like getting compared to Luke Littler' ahead of third-round tie against Andrew Gilding at World Darts Championship",
+    "u": "https://www.skysports.com/darts/news/13627376/archie-self-says-i-like-getting-compared-to-luke-littler-ahead-of-third-round-tie-against-andrew-gilding-at-world-darts-championship"
+   },
+   {
+    "t": "horse racing results",
     "n": "500+",
-    "noti": "Aston Villa's Johan Manzambi has made a strong start to life in the Premier League",
-    "u": "https://www.skysports.com/football/news/13616075/johan-manzambi-brings-more-than-assists-to-aston-villa-he-is-one-of-the-most-fun-players-to-watch-in-the-premier-league"
+    "noti": "Horse Racing LIVE: Welsh Grand National & Savills Chase headline huge day",
+    "u": "https://www.racingpost.com/news/racing-post-festive-feast/horse-racing-live-welsh-grand-national-savills-chase-headline-huge-day-r6QIJ4A2U50w/"
    },
    {
-    "t": "racing results",
+    "t": "fast results",
     "n": "500+",
-    "noti": "Limerick Racing Results Saturday, 26th December 2026",
-    "u": "https://www.horseracing.net/results/limerick/26-12-26"
+    "noti": "Mold 3.1 High Speed Linker Now Supports macOS & Windows With Very Fast Results",
+    "u": "https://www.phoronix.com/news/Mold-3.1-Linker"
    },
    {
-    "t": "david strelec",
+    "t": "anna woolhouse",
     "n": "500+",
-    "noti": "Middlesbrough forward closing in on January exit after permanent transfer bid",
-    "u": "https://www.thenorthernecho.co.uk/sport/26847763.middlesbroughs-david-strelec-closing-permanent-transfer/"
+    "noti": "Sky host Anna Woolhouse delights darts fans with festive snaps before World Champs return",
+    "u": "https://www.dailystar.co.uk/sport/darts/sky-host-anna-woolhouse-delights-38014293"
    },
    {
-    "t": "stv news",
+    "t": "van dijk trabzonspor agreement",
     "n": "200+",
-    "noti": "Body found in search for man missing for more than a week",
-    "u": "https://news.stv.tv/west-central/body-found-in-search-for-man-missing-from-renfrew-for-more-than-a-week"
+    "noti": "Salah effect: Van Dijk agrees to Trabzonspor move",
+    "u": "https://www.goal.com/en/news/salah-effect-van-dijk-agrees-to-trabzonspor-move/blt5f6091a8ac1a4913"
    },
    {
-    "t": "rugby today",
+    "t": "gatwick flight evacuation before takeoff",
     "n": "200+",
-    "noti": "Boxing Day derbies for Chiefs and Tangerines",
-    "u": "https://www.aroundwellington.co.uk/boxing-day-derbies-for-chiefs-and-tangerines/"
+    "noti": "British Airways A321 to Tenerife evacuated at Gatwick as passengers ordered to leave everything behind",
+    "u": "https://airlive.net/emergency/2026/12/27/british-airways-a321-to-tenerife-evacuated-at-gatwick-as-passengers-ordered-to-leave-everything-behind/"
    },
    {
-    "t": "club brugge vs charleroi",
+    "t": "psg calls manchester united transfer",
     "n": "200+",
-    "noti": "Club Brugge vs Sporting Charleroi: Belgian Pro League stats & head-to-head",
-    "u": "https://www.bbc.co.uk/sport/football/live/cxddd47v097nt"
-   },
-   {
-    "t": "ross barkley",
-    "n": "200+",
-    "noti": "Premier League transfer news: What every club plans to do in 2027 January window",
-    "u": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window"
+    "noti": "Amad Diallo: Should Sunderland Bring Him Back to Wearside?",
+    "u": "https://rokerreport.sbnation.com/opinion/163492/amad-diallo-should-sunderland-bring-him-back-to-wearside"
    }
   ],
   "BR": [
    {
-    "t": "situação de inundação próxima ao rio santa maria",
+    "t": "morte",
     "n": "5000+",
-    "noti": "",
-    "u": ""
+    "noti": "Terceiro vídeo mostra homem carregando chamas entre mercadorias de loja do Méier que pegou fogo",
+    "u": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/28/terceiro-video-mostra-homem-carregando-chamas-entre-mercadorias-de-loja-do-meier-que-pegou-fogo.ghtml"
    },
    {
-    "t": "aston villa",
+    "t": "salario minimo 2027",
     "n": "1000+",
-    "noti": "Premier League: 10 things to look out for this weekend",
-    "u": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
+    "noti": "Salário mínimo de 2027 sobe para R$ 1.743 e eleva o BPC",
+    "u": "https://istoedinheiro.com.br/salario-minimo-2027-valor-inss-bpc-mei"
    },
    {
-    "t": "club brugge x charleroi",
+    "t": "wagner leonardo",
     "n": "500+",
-    "noti": "Club Brugge x Sporting Charleroi ao vivo hoje: onde assistir na TV e pelo streaming?",
-    "u": "https://www.goal.com/br/not%C3%ADcias/club-brugge-x-sporting-charleroi-ao-vivo-hoje-onde-assistir-na-tv-e-pelo-streaming/blt54dc19278d309f0b"
+    "noti": "Bahia anuncia contratação do zagueiro Wagner Leonardo, ex-Vitória",
+    "u": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/28/bahia-anuncia-contratacao-do-zagueiro-wagner-leonardo-ex-vitoria.ghtm"
    },
    {
-    "t": "yuri alberto flamengo",
-    "n": "200+",
-    "noti": "Do Azerbaijão à Rússia: onde estão os atletas envolvidos na compra de Yuri Alberto pelo Corinthians",
-    "u": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/24/do-azerbaijao-a-russia-onde-estao-os-atletas-envolvidos-na-compra-de-yuri-alberto-pelo-corinthians.ghtml"
+    "t": "taiwan",
+    "n": "500+",
+    "noti": "Trump recua e diz que não assinará lei que restringe chips à China",
+    "u": "https://g1.globo.com/mundo/noticia/2026/12/27/trump-anuncia-que-nao-assinara-lei-sobre-exportacao-de-chips-china.ghtml"
    },
    {
-    "t": "sheffield united x middlesbrough",
-    "n": "200+",
-    "noti": "Sheffield United x Middlesbrough ao vivo hoje: quem transmite o jogo na TV e por streaming?",
-    "u": "https://www.goal.com/br/not%C3%ADcias/sheffield-united-x-middlesbrough-ao-vivo-hoje-quem-transmite-o-jogo-na-tv-e-por-streaming/bltd39152541b8d79ee"
+    "t": "keny arroyo",
+    "n": "500+",
+    "noti": "Tem proposta? Arroyo responde sobre futuro no Cruzeiro",
+    "u": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/26/tem-proposta-arroyo-responde-sobre-futuro-no-cruzeiro.ghtml"
    },
    {
-    "t": "roque santeiro - edição especial",
-    "n": "200+",
-    "noti": "Resumo de Roque Santeiro: Próximo capítulo da novela, sábado, 26 de dezembro",
-    "u": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-roque-santeiro-proximo-capitulo-da-novela-sabado-26-de-dezembro-161007"
+    "t": "aeroporto do campo de marte",
+    "n": "500+",
+    "noti": "FAB busca tornar operações de Campo de Marte independentes das de Congonhas",
+    "u": "https://www1.folha.uol.com.br/cotidiano/2026/12/fab-busca-tornar-operacoes-de-campo-de-marte-independentes-das-de-congonhas.shtml"
    },
    {
-    "t": "boxing day",
+    "t": "volkswagen encerra",
     "n": "200+",
-    "noti": "Rafael Reis: Boxing Day: Dia mais cheio do ano na Inglaterra tem 111 jogos em 10 horas",
-    "u": "https://www.uol.com.br/esporte/futebol/colunas/rafael-reis/2026/12/26/boxing-day-dia-mais-cheio-do-ano-na-inglaterra-tem-111-jogos-em-10-horas.htm"
+    "noti": "Volkswagen encerra fabricação de carro após 24 anos",
+    "u": "https://www.portaltemponovo.com.br/volkswagen-encerra-fabricacao-de-carro-apos-24-anos/"
    },
    {
-    "t": "vera fischer",
+    "t": "engavetamento",
     "n": "200+",
-    "noti": "Rei da Pornochanchada lembra fim da parceria com Vera Fischer após lançá-la no cinema: 'Cachê elevado'",
-    "u": "https://oglobo.globo.com/retratos-da-vida/noticia/2026/12/26/rei-da-pornochanchada-lembra-fim-da-parceria-com-vera-fischer-apos-lanca-la-no-cinema-cache-elevado.ghtml"
+    "noti": "Motorista sobrevive a engavetamento, desce de van e morre atropelado na Freeway",
+    "u": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/28/acidente-quatro-veiculos-morto-freeway-gravatai.ghtml"
    }
   ],
   "PT": [
    {
-    "t": "mohamed salah natal",
+    "t": "desabamento",
     "n": "2000+",
-    "noti": "Salah publicou uma fotografia que todos os anos enfurece boa parte do mundo",
-    "u": "https://www.abola.pt/noticias/salah-publicou-uma-fotografia-que-todos-os-anos-enfurece-boa-parte-do-mundo-2026122513224279003"
+    "noti": "Um morto e quatro feridos confirmados após desabamento de edifício na Alemanha",
+    "u": "https://www.rtp.pt/noticias/mundo/um-morto-e-quatro-feridos-confirmados-apos-desabamento-de-edificio-na-alemanha_n1787990"
    },
    {
-    "t": "polícia judiciária",
+    "t": "luis suárez",
+    "n": "2000+",
+    "noti": "Palavra de capitão: Suárez fica até ao fim da época",
+    "u": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/palavra-de-capitao-suarez-fica-ate-ao-fim-da-epoca"
+   },
+   {
+    "t": "nd mais",
+    "n": "1000+",
+    "noti": "",
+    "u": ""
+   },
+   {
+    "t": "tomás araújo",
     "n": "500+",
-    "noti": "Polícia Judiciária abre 150 vagas em novo concurso para inspetores",
-    "u": "https://www.dn.pt/sociedade/polcia-judiciria-abre-150-vagas-em-novo-concurso-para-inspetores"
+    "noti": "«Não posso elogiar muito o mister»",
+    "u": "https://www.abola.pt/noticias/nao-posso-elogiar-muito-o-mister-2026122721515664163"
    },
    {
-    "t": "aston villa - leeds",
+    "t": "simona halep",
     "n": "500+",
-    "noti": "Aston Villa vs Leeds United: Premier League preview, team news, stats & head-to-head",
-    "u": "https://www.bbc.com/sport/football/live/cwkggn2xvxzxt"
+    "noti": "Ex-número um mundial afasta regresso aos courts e aponta a nova modalidade",
+    "u": "https://www.abola.pt/noticias/ex-numero-um-mundial-afasta-regresso-aos-courts-e-aponta-a-nova-modalidade-2026122810542745940"
    },
    {
-    "t": "tvi",
-    "n": "500+",
-    "noti": "Bastidores da TVI a descoberto no «Big Brother All Stars»: concorrentes revelam caso de colega retirada para o camarim",
-    "u": "https://dioguinho.com/bastidores-da-tvi-a-descoberto-no-big-brother-all-stars-concorrentes-revelam-caso-de-colega-retirada-para-o-camarim/"
-   },
-   {
-    "t": "cuba",
+    "t": "orçamento",
     "n": "200+",
-    "noti": "Estados Unidos posicionam navio de guerra ao largo de Cuba, visto por cruzeiro turístico",
-    "u": "https://pt.euronews.com/2026/12/26/estados-unidos-posiciona-navio-de-guerra-ao-largo-de-cuba-visto-por-cruzeiro-turistico"
+    "noti": "Habitação, saúde e educação são prioridades do «maior orçamento de sempre» de Vila do Bispo",
+    "u": "https://www.sulinformacao.pt/2026/12/habitacao-saude-e-educacao-sao-prioridades-do-maior-orcamento-de-sempre-de-vila-do-bispo/"
    },
    {
-    "t": "lotaria do natal",
+    "t": "antonio guterres",
     "n": "200+",
-    "noti": "Pai de Lamine Yamal ganha 60 mil euros na Lotaria de Natal",
-    "u": "https://sapo.pt/artigo/pai-de-lamine-yamal-ganha-60-mil-euros-na-lotaria-de-natal-6b2c01dd4ecad1b7e53ef333"
+    "noti": "O último secretário-geral?",
+    "u": "https://www.publico.pt/2026/12/27/mundo/analise/ultimo-secretariogeral-2199494"
    },
    {
-    "t": "michael douglas",
+    "t": "echeverri",
     "n": "200+",
-    "noti": "Inside Michael Douglas’s 190-Acre Mallorca Estate Which Offers a ‘Serene View and Privacy’",
-    "u": "https://www.instyle.com/michael-douglas-mallorca-estate-details-12386046"
-   },
-   {
-    "t": "boxing day",
-    "n": "200+",
-    "noti": "Best Boxing Day sales you can already shop in Canada: lululemon, Amazon, Walmart, Adidas, Best Buy and more",
-    "u": "https://ca.style.yahoo.com/best-boxing-day-sales-you-can-already-shop-in-canada-lululemon-amazon-walmart-adidas-best-buy-and-more-220000502.html"
+    "noti": "Benfica: craque para agarrar e dois ainda na luta",
+    "u": "https://www.abola.pt/noticias/benfica-craque-para-agarrar-e-dois-ainda-na-luta-2026122718534748172"
    }
   ],
   "FR": [
    {
-    "t": "maison",
-    "n": "10000+",
-    "noti": "Au Brésil, au moins 14 morts dans l’incendie d’une maison de retraite",
-    "u": "https://www.lemonde.fr/international/article/2026/12/26/au-bresil-au-moins-14-morts-dans-l-incendie-d-une-maison-de-retraite_6825478_3210.html"
+    "t": "yannick bru",
+    "n": "20000+",
+    "noti": "Vannes, Perpignan, Castres : dans les profondeurs du classement du Top 14, la lutte pour le maintien fait rage",
+    "u": "https://www.lequipe.fr/Rugby/Article/Vannes-perpignan-castres-dans-les-profondeurs-du-classement-du-top-14-la-lutte-pour-le-maintien-fait-rage/1753445"
    },
    {
-    "t": "bradley barcola",
+    "t": "orage",
+    "n": "5000+",
+    "noti": "Attention, ces départements sont menacés par les orages ce jeudi",
+    "u": "https://www.cnews.fr/france/2026-12-28/attention-ces-departements-sont-menaces-par-les-orages-ce-jeudi-1979830"
+   },
+   {
+    "t": "pyrénées",
+    "n": "2000+",
+    "noti": "\"Les conditions sont parfaites\" : après les dernières chutes de neige dans les Pyrénées, les vacanciers accourent à la montagne",
+    "u": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/pyrenees-atlantiques/les-conditions-sont-parfaites-apres-les-dernieres-chutes-de-neige-dans-les-pyrenees-les-vacanciers-accourent-a-la-montagne-3472061.html"
+   },
+   {
+    "t": "éolienne",
     "n": "1000+",
-    "noti": "La grande promesse de José Mourinho à Yan Diomandé, les coulisses du début de saison mitigé de Bradley Barcola",
-    "u": "https://www.footmercato.net/a8184854067932214021-la-grande-promesse-de-jose-mourinho-a-yan-diomande-les-coulisses-du-debut-de-saison-mitige-de-bradley-barcola"
+    "noti": "Un agriculteur a détruit une éolienne de 37 tonnes à l'aide de trois tracteurs, hors service sur ses terres depuis trois ans",
+    "u": "https://www.science-et-vie.com/technos-et-futur/un-agriculteur-a-detruit-une-eolienne-de-37-tonnes-a-laide-de-trois-tracteurs-hors-service-sur-ses-terres-depuis-trois-ans-270253.html"
    },
    {
-    "t": "quai rauba capeu",
+    "t": "médecine",
     "n": "500+",
-    "noti": "Victime d'un malaise au volant, un automobiliste fait une embardée sur le quai Rauba Capeu à Nice : 5 piétons percutés",
-    "u": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/alpes-maritimes/nice/victime-d-un-malaise-au-volant-un-automobiliste-fait-une-embardee-sur-le-quai-rauba-capeu-a-nice-5-pietons-percutes-3471728.html"
+    "noti": "Loire. Patrice Queneau est décédé : une vie consacrée à la médecine et au territoire stéphanois",
+    "u": "https://www.leprogres.fr/societe/2026/12/22/patrice-queneau-est-decede-une-vie-consacree-a-la-medecine-et-au-territoire-stephanois"
    },
    {
-    "t": "raffinerie",
+    "t": "jason statham",
     "n": "500+",
-    "noti": "",
-    "u": ""
+    "noti": "Jason Statham's 95-Minute \"John Wick Meets Die Hard\" Action Thriller Flop Is Officially a Streaming Hit",
+    "u": "https://movieweb.com/mutiny-jason-statham-action-thriller-streaming-hit-2026/"
    },
    {
-    "t": "ingrid alexandra de norvège",
-    "n": "200+",
-    "noti": "Mette-Marit absente de la messe de Noël, sa fille Ingrid Alexandra marche dans ses pas en tenue traditionnelle",
-    "u": "https://www.parismatch.com/mette-marit-absente-messe-noel-sa-fille-ingrid-alexandra-marche-dans-ses-pas-en-tenue-traditionnelle-5CTAfPhXxOo9OIBfECdVS7"
+    "t": "john wayne",
+    "n": "500+",
+    "noti": "78 Years Later, John Wayne's Best Western Still Beats 'The Searchers' and 'Rio Bravo'",
+    "u": "https://www.yahoo.com/entertainment/movies/articles/78-years-later-john-waynes-190016297.html"
    },
    {
-    "t": "trappes",
-    "n": "200+",
-    "noti": "Après l’attentat de Trappes, le poison du racisme à Lisieux",
-    "u": "https://www.lemonde.fr/idees/article/2026/12/26/apres-l-attentat-de-trappes-le-poison-du-racisme-a-lisieux_6825487_3232.html"
-   },
-   {
-    "t": "larry tanenbaum",
-    "n": "200+",
-    "noti": "ASSE - Le propriétaire des Verts, Larry Tanenbaum, pourrait faire partie du rachat d'un autre club",
-    "u": "https://madeinfoot.ouest-france.fr/infos/article-asse-le-proprietaire-des-verts-larry-tanenbaum-pourrait-faire-partie-du-rachat-d-un-autre-club-550215.html"
-   },
-   {
-    "t": "mercato",
-    "n": "200+",
-    "noti": "Arsenal pourrait réactiver la piste Vinicius Jr en janvier",
-    "u": "https://www.eurosport.fr/football/transferts/2026-2027/premier-league-i-liga-i-arsenal-pourrait-reactiver-la-piste-vinicius-en-janvier_sto23367488/story.shtml"
+    "t": "lucas bravo",
+    "n": "500+",
+    "noti": "‘Emily in Paris’ Star Lucas Bravo Says He Experienced Body Dysmorphia After His Mom Made Him Diet at Age 6",
+    "u": "https://people.com/emily-in-paris-star-lucas-bravo-was-put-on-a-diet-at-age-6-by-his-mom-12415322"
    }
   ],
   "DE": [
    {
-    "t": "neapel",
+    "t": "archie self",
+    "n": "2000+",
+    "noti": "Darts-WM 2027: Das ist Sensationssieger Archie Self - der nächste Luke Littler?",
+    "u": "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-heute-live17-jaehriger-sensationssieger-archie-self-ist-er-der-naechste-luke-littler-233274"
+   },
+   {
+    "t": "schokolade",
+    "n": "2000+",
+    "noti": "Deutsche Schokoladen-Kette schließt alle Filialen",
+    "u": "https://www.bild.de/news/inland/deutsche-schokoladen-kette-schliesst-alle-filialen-6b30e18774e1f287882e8e8d"
+   },
+   {
+    "t": "spezialeinsatzkommando",
+    "n": "2000+",
+    "noti": "Festnahme nach Schuss auf Auto",
+    "u": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/swr-festnahme-nach-schuss-auf-auto-100.html"
+   },
+   {
+    "t": "ich bin ein star – holt mich hier raus!",
     "n": "1000+",
-    "noti": "Druck im Untergrund: Über 127 Beben nahe Neapel, Boden hebt sich schneller",
-    "u": "https://de.euronews.com/2026/12/26/druck-untergrund-127-beben-nahe-neapel-phlegreische-felder"
+    "noti": "Dschungelcamp 2027: Start, Kandidaten, Stream auf RTL+, Sendetermine & Co. – alle Infos",
+    "u": "https://www.rtl.de/sendungen/ich-bin-ein-star/dschungelcamp-2027-start-kandidaten-stream-auf-rtl-sendetermine-co-alle-infos-id31683340.html"
    },
    {
-    "t": "el niño",
+    "t": "dirk schuster",
     "n": "1000+",
-    "noti": "Rescuers search for survivors after deadly Ecuador landslides",
-    "u": "https://www.bbc.com/news/videos/cklyyvr00yvpo"
-   },
-   {
-    "t": "vater",
-    "n": "1000+",
-    "noti": "Ehefrau starb mit 30 Jahren: Alleinerziehender Vater kämpft für vier Kinder",
-    "u": "https://www.merkur.de/lokales/bad-toelz/bad-toelz-ort28297/ehefrau-starb-mit-30-jahren-alleinerziehender-vater-kaempft-fuer-vier-kinder-94653344.html"
-   },
-   {
-    "t": "nico hülkenberg",
-    "n": "1000+",
-    "noti": "Betrugsprozess gegen Ex-Formel-1-Star! Brisante Details um Hülkenberg",
-    "u": "https://f1-insider.com/formel-1-sutil-betrug-huelkenberg-details-84912/"
-   },
-   {
-    "t": "wintersport",
-    "n": "500+",
-    "noti": "Wintersport heute live: Übertragung der Weltcups im Free-TV und Stream bei ARD, ZDF und Eurosport",
-    "u": "https://www.swp.de/sport/sport-mix/wintersport-heute-live-uebertragung-der-weltcups-im-free-tv-und-stream-bei-ard-zdf-und-eurosport-79880793.html"
-   },
-   {
-    "t": "michel aus lönneberga heute",
-    "n": "500+",
-    "noti": "Immer dieser Michel - Michel in der Suppenschüssel am 26. Dezember 2026 um 12:10 Uhr auf ZDF",
-    "u": "https://www.tvmovie.de/tv/immer-dieser-michel-michel-in-der-suppenschuessel-epg-240717160"
-   },
-   {
-    "t": "kevin costner",
-    "n": "500+",
-    "noti": "Netflix Officially Says Goodbye to Kevin Costner’s Near-Perfect Fantasy",
-    "u": "https://collider.com/kevin-costner-field-of-dreams-leaving-netflix-december-2026/"
+    "noti": "Offiziell: Aus für Dirk Schuster",
+    "u": "https://www.fussballtransfers.com/a7774651424785641904-nach-zwei-jahren-aus-fuer-schuster"
    },
    {
     "t": "léonie perry",
     "n": "500+",
-    "noti": "Athletin gegen ihren Willen in Klinik: „Konnte es allein nicht schaffen“",
-    "u": "https://www.sport1.de/news/wintersport/skilanglauf/2026/12/leonie-perry-spricht-ueber-krankheit-team-hilft"
+    "noti": "Langläuferin gegen ihren Willen 2 Monate in der Klinik: „Konnte mich allein nicht mehr befreien“",
+    "u": "https://www.bild.de/sport/mehr-sport/langlaeuferin-gegen-ihren-willen-2-monate-in-der-klinik-konnte-mich-allein-nicht-mehr-befreien-6b320a75a11b8fcd3184b65c"
+   },
+   {
+    "t": "greuther fürth",
+    "n": "500+",
+    "noti": "Fürth zieht Konsequenzen aus Krise: Trainer Vogel muss gehen",
+    "u": "https://www.sportschau.de/regional/br/br-fuerth-zieht-konsequenzen-aus-krise-trainer-vogel-muss-gehen-102.html"
+   },
+   {
+    "t": "hendrik holt",
+    "n": "200+",
+    "noti": "Ehefrau von Windkraftbetrüger Teilhaberin am Airport Rostock",
+    "u": "https://www.nordkurier.de/regional/brandenburg/ehefrau-von-windkraftbetrueger-teilhaberin-am-airport-rostock-5113847"
    }
   ],
   "IT": [
    {
-    "t": "gregorio mauro",
-    "n": "2000+",
-    "noti": "Lutto nel mondo del calcio: addio a Gregorio Mauro, fratello di Massimo",
-    "u": "https://www.sportmediaset.mediaset.it/altrenotizie/lutto-nel-mondo-del-calcio-addio-a-gregorio-mauro-fratello-di-massimo_120544177-202602k.shtml"
-   },
-   {
-    "t": "aston villa - leeds",
-    "n": "2000+",
-    "noti": "Aston Villa v Leeds United: Premier League – live",
-    "u": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live"
-   },
-   {
-    "t": "russia ucraina",
-    "n": "1000+",
-    "noti": "Guerra Ucraina ultime notizie. Esplosioni a Kiev dopo la fine della tregua: mezza capitale senz’acqua",
-    "u": "https://www.ilsole24ore.com/art/guerra-ucraina-ultime-notizie-esplosioni-kiev-poco-la-fine-tregua-mezza-capitale-senz-acqua-AJOFuKxC"
-   },
-   {
-    "t": "club brugge - charleroi",
-    "n": "1000+",
-    "noti": "Club Brugge KV vs Charleroi – Prediction, Where to Watch, Kick-off Time and Lineups 26-12",
-    "u": "https://oddsscanner.com/predictions/football/club-brugge-kv-x-charleroi-26-12-2026"
-   },
-   {
-    "t": "walter mazzarri",
+    "t": "anticipazioni forbidden fruit",
     "n": "500+",
-    "noti": "Mazzarri esonerato dall'Iraklis Salonicco, fatali le tre sconfitte di fila in campionato",
-    "u": "https://www.gazzetta.it/Calcio/Estero/26-12-2026/walter-mazzarri-esonerato-iraklis-salonicco.shtml"
+    "noti": "Forbidden Fruit, le anticipazioni dal 27 dicembre al 2 gennaio",
+    "u": "https://www.gazzetta.it/spettacolo-tv-gossip/storie/27-12-2026/forbidden-fruit-le-anticipazioni-dal-27-dicembre-al-2-gennaio-2027/la-settimana.shtml"
    },
    {
-    "t": "oroscopo 2027 capricorno",
+    "t": "inter tv",
     "n": "500+",
-    "noti": "Oroscopo della settimana dal 28 dicembre al 3 gennaio: più chiarezza organizzativa e intuizioni. Capricorno lucido, Scorpione magnetico,...",
-    "u": "https://www.leggo.it/schede/26_dicembre_2026_oroscopo_settimana_28_dicembre_3_gennaio_2026_2027_ecco_previsioni_tutti_segni-9970666.html"
+    "noti": "Inter-Sassuolo, orari e dove vederla in TV",
+    "u": "https://www.inter.it/it/notizie/inter-sassuolo-dove-vederla-in-tv-serie-a-2026-27"
    },
    {
-    "t": "aumento stipendio docenti gennaio 2027",
+    "t": "iphone 20",
     "n": "500+",
-    "noti": "Aumenti stipendi docenti gennaio 2027: ultima tranche prevista dal contratto scuola, ecco a quanto ammontano",
-    "u": "https://www.tecnicadellascuola.it/aumenti-stipendi-docenti-gennaio-2027-ultima-tranche-prevista-dal-contratto-scuola-ecco-a-quanto-ammontano"
+    "noti": "iPhone XX, spuntano le immagini del vetro che potrebbe far sparire le cornici",
+    "u": "https://www.macitynet.it/iphone-xx-spuntano-le-immagini-del-vetro-che-potrebbe-far-sparire-le-cornici/"
    },
    {
-    "t": "economia",
+    "t": "nucleo investigativo",
+    "n": "500+",
+    "noti": "Carabinieri, nuovi incarichi investigativi al Comando Provinciale",
+    "u": "https://www.rainews.it/tgr/lazio/articoli/2026/12/carabinieri-nuovi-incarichi-investigativi-al-comando-provinciale-65f2ee45-5f0f-40a6-a86e-051f9318005c.html"
+   },
+   {
+    "t": "wall street",
+    "n": "500+",
+    "noti": "Profiting From Wild Swings in Asian Markets",
+    "u": "https://www.wsj.com/finance/stocks/profiting-from-wild-swings-in-asian-markets-c1af3109"
+   },
+   {
+    "t": "vivaticket palermo",
+    "n": "500+",
+    "noti": "Capodanno 2027 a Palermo – “L’anno che verrà”: Nuove modalità di richiesta e rilascio dei pass riservati alle persone con disabilità – Città di Palermo",
+    "u": "https://www.comune.palermo.it/novita/capodanno-2027-a-palermo-lanno-che-verr-nuove-modalit-di-richiesta-e-rilascio-dei-pass-riservati-alle-persone-con-disabilit/"
+   },
+   {
+    "t": "amministrazione pubblica",
     "n": "200+",
-    "noti": "L'economia delle Marche: cala la manifattura, crescono i servizi alle imprese",
-    "u": "https://www.rainews.it/tgr/marche/articoli/2026/12/leconomia-delle-marche-cala-la-manifattura-crescono-i-servizi-alle-imprese-4fa11664-0e03-41cc-87c8-b75e3f699aa0.html"
+    "noti": "Stipendi PA 2027: Quanto Guadagna un Dipendente Pubblico per Profilo e Comparto",
+    "u": "https://www.concorsando.it/blog/stipendi-pa-2027-quanto-guadagna-dipendente-pubblico/"
+   },
+   {
+    "t": "johnsen",
+    "n": "200+",
+    "noti": "Report medico Johnsen",
+    "u": "https://www.palermofc.com/it/news/report-medico-johnsen"
    }
   ],
   "MX": [
    {
-    "t": "aston villa - leeds",
-    "n": "2000+",
-    "noti": "Premier League: 10 things to look out for this weekend",
-    "u": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
-   },
-   {
-    "t": "hoy no circula 26 de diciembre 2026",
-    "n": "500+",
-    "noti": "Hoy No Circula sábado 26 de diciembre de 2026: ¿qué autos descansan en CDMX y Edomex?",
-    "u": "https://www.eleconomista.com.mx/politica/hoy-circula-sabado-26-diciembre-2026-autos-descansan-cdmx-edomex-20261225-850733.html"
-   },
-   {
-    "t": "apagón eléctrico",
+    "t": "anthropic",
     "n": "200+",
-    "noti": "CFE anuncia corte de luz de 6 horas en Morelos el 26 de diciembre y estos son los municipios",
-    "u": "https://oem.com.mx/elsoldecuernavaca/local/cfe-anuncia-corte-de-luz-de-6-horas-en-morelos-el-26-de-diciembre-estos-son-los-municipios-33720379"
+    "noti": "Anthropic quietly spied on Claude Desktop accounts to hunt resellers, and now it's in damage-control mode",
+    "u": "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
    },
    {
-    "t": "grupo bronco muerte",
+    "t": "keanu reeves",
     "n": "200+",
-    "noti": "Bronco está de luto: lamentan la partida de famoso músico y querido compañero",
-    "u": "https://www.univision.com/famosos/bronco-luto-muere-famoso-musico-querido-companero"
+    "noti": "Keanu Reeves’ Action Masterpiece Is About to Disappear From Free Streaming",
+    "u": "https://www.imdb.com/news/ni66168858/?ref_=nmnw_art_perm"
    },
    {
-    "t": "championship",
-    "n": "200+",
-    "noti": "2026 in A-K Valley sports: Year filled with WPIAL, state championship performances",
-    "u": "https://triblive.com/sports/2026-in-a-k-valley-sports-year-filled-with-wpial-state-championship-performances/"
+    "t": "oye mi amor",
+    "n": "100+",
+    "noti": "Fher Olvera, de Maná, reacciona luego de que Sheinbaum trotara al ritmo de \"Oye, mi amor\": \"sí sabes, Claudia\"",
+    "u": "https://www.eluniversal.com.mx/espectaculos/fher-olvera-de-mana-reacciona-luego-de-que-claudia-sheinbaum-trotara-al-ritmo-de-oye-mi-amor/"
    },
    {
-    "t": "alud",
-    "n": "200+",
-    "noti": "Sube a 73 cifra de muertos en Perú por avalancha de lodo tras intensas lluvias",
-    "u": "https://www.dw.com/es/sube-a-73-cifra-de-muertos-en-per%C3%BA-por-avalancha-de-lodo/a-80296411"
+    "t": "uros durdevic",
+    "n": "100+",
+    "noti": "Pumas promete robarse el mercado invernal; te revelamos dos de cinco opciones para reforzar el ataque",
+    "u": "https://www.record.com.mx/historia/pumas-busca-cinco-jugadores-2026122805045108039"
    },
    {
-    "t": "christa pike",
-    "n": "200+",
-    "noti": "Sister details Christa Pike’s recovery after botched execution attempt",
-    "u": "https://www.washingtonpost.com/nation/2026/12/23/sister-details-christa-pikes-recovery-after-botched-execution-attempt/"
+    "t": "elsa pataky",
+    "n": "100+",
+    "noti": "Elsa Pataky rompe el silencio sobre supuesta separación de Chris Hemsworth",
+    "u": "https://www.panoramaweb.com.mx/tendencias/2026/12/21/elsa-pataky-rompe-el-silencio-sobre-supuesta-separacion-de-chris-hemsworth-56682.html"
    },
    {
-    "t": "jennifer lawrence",
-    "n": "200+",
-    "noti": "18 Times Jennifer Lawrence Took A Major Red Carpet Fashion Risk",
-    "u": "https://www.bustle.com/style/jennifer-lawrence-boldest-red-carpet-looks"
+    "t": "clima celaya",
+    "n": "100+",
+    "noti": "¿Llegó el frío para quedarse? Así será el clima en Guanajuato este lunes 28 de diciembre de 2026",
+    "u": "https://www.milenio.com/el-clima/clima-en-guanajuato-28-diciembre-2026"
+   },
+   {
+    "t": "licencia",
+    "n": "100+",
+    "noti": "Aumenta el número de módulos para la expedición de licencias de conducir en Jalisco",
+    "u": "https://www.informador.mx/jalisco/licencia-de-conducir-jalisco-aumenta-el-numero-de-modulos-para-la-expedicion-del-documento-20261227-0058.html"
+   },
+   {
+    "t": "hoy no circula 28 de diciembre 2026",
+    "n": "100+",
+    "noti": "Hoy No Circula lunes 28 de diciembre: qué autos descansan hoy en la CdMx y Edomex",
+    "u": "https://www.sinembargo.mx/4927288/hoy-no-circula-lunes-28-de-diciembre-que-autos-descansan-hoy-en-la-cdmx-y-edomex/"
    }
   ],
   "AR": [
    {
-    "t": "aston villa - leeds",
+    "t": "chapa retegui",
+    "n": "10000+",
+    "noti": "El emblema del hockey argentino Carlos Retegui confirmó que tiene cáncer: “Quiero transitar este proceso con amor, esperanza y gratitud”",
+    "u": "https://www.infobae.com/deportes/2026/12/28/el-emblema-del-hockey-argentino-carlos-retegui-confirmo-que-tiene-cancer-quiero-transitar-este-proceso-con-amor-esperanza-y-gratitud/"
+   },
+   {
+    "t": "trump cuba",
     "n": "2000+",
-    "noti": "Premier League: 10 things to look out for this weekend",
-    "u": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
+    "noti": "Cuba latest: US attacks Cuba with airstrikes on Havana shipyard",
+    "u": "https://www.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk"
    },
    {
-    "t": "alerta roja",
-    "n": "2000+",
-    "noti": "Tucumán continúa bajo alerta roja: fuertes lluvias y ráfagas de viento golpean la provincia",
-    "u": "https://www.lagaceta.com.ar/nota/1168551/sociedad/tucuman-continua-bajo-alerta-roja-fuertes-lluvias-rafagas-viento-golpean-provincia.html"
-   },
-   {
-    "t": "clorinda",
+    "t": "federico gomes gerth",
     "n": "500+",
-    "noti": "Drama en Formosa: el río Paraguay superó su crecida histórica en Clorinda",
-    "u": "https://www.cba24n.com.ar/argentina/drama-en-formosa--el-rio-paraguay-supero-su-crecida-historica-en-clorinda_a6b2e7539dfedaf15ab1e7ad3"
+    "noti": "Fue el “jugador N°27” de Argentina en el título de Qatar 2022, pero lleva casi cuatro años sin jugar y otra vez quedaría libre",
+    "u": "https://www.infobae.com/deportes/2026/12/28/fue-el-jugador-n27-de-argentina-en-el-titulo-de-qatar-2022-pero-lleva-casi-cuatro-anos-sin-jugar-y-otra-vez-quedaria-libre/"
    },
    {
-    "t": "carlos presti",
-    "n": "500+",
-    "noti": "Carlos Presti: “Es la primera vez que veo acciones concretas para defender la soberanía de las Islas Malvinas”",
-    "u": "https://www.infobae.com/politica/2026/12/26/carlos-presti-es-la-primera-vez-que-veo-acciones-concretas-para-defender-la-soberania-de-las-islas-malvinas/"
-   },
-   {
-    "t": "estado de inundación cerca de río gualeguay",
-    "n": "500+",
-    "noti": "",
-    "u": ""
-   },
-   {
-    "t": "empleado",
+    "t": "manuel cuesta morúa",
     "n": "200+",
-    "noti": "La \"ansiedad invisible\" que impulsa la comunicación entre los empleados que trabajan a distancia",
-    "u": "https://www.infobae.com/harvard-business-review/2026/12/26/la-ansiedad-invisible-que-impulsa-la-comunicacion-entre-los-empleados-que-trabajan-a-distancia/"
+    "noti": "La dictadura cubana detuvo al opositor Manuel Cuesta Morúa después del operativo de EEUU en La Habana",
+    "u": "https://www.infobae.com/cuba/2026/12/28/la-dictadura-cubana-detuvo-al-opositor-manuel-cuesta-morua-despues-del-operativo-de-eeuu-en-la-habana/"
    },
    {
-    "t": "juan pablo vojvoda",
+    "t": "dólar estadounidense",
     "n": "200+",
-    "noti": "Volvió para ascenderlo, fue definido como \"el mayor entrenador de la historia\" del club y continuará en el cargo",
-    "u": "https://www.tycsports.com/futbol-de-brasil/volvio-para-ascenderlo-fue-definido-como-el-mayor-entrenador-de-la-historia-del-club-y-continuara-en-el-cargo-id776379.html"
+    "noti": "El ataque de EEUU a Cuba sacude a los mercados: caen los futuros de Wall Street y se fortalece el dólar",
+    "u": "https://www.ambito.com/finanzas/el-ataque-eeuu-cuba-sacude-los-mercados-caen-los-futuros-wall-street-y-se-fortalece-el-dolar-n6360118"
    },
    {
-    "t": "festival",
-    "n": "100+",
-    "noti": "El club Atlético Quiroga realiza la 4ª edición del Festival Violeta |",
-    "u": "https://www.diariotiempodigital.com/cultura/arte/96275_el-club-atltico-quiroga-realiza-la-4-edicin-del-festival-violeta"
+    "t": "multa",
+    "n": "200+",
+    "noti": "ARCA aumenta 32,5% las multas y los montos para considerar delito a la evasión: qué cambia desde enero",
+    "u": "https://www.clarin.com/economia/arca-aumenta-325-multas-montos-considerar-delito-evasion-cambia-enero_0_zSQ5U0QPCh.html"
+   },
+   {
+    "t": "keanu reeves",
+    "n": "200+",
+    "noti": "John Wick 3: Parabellum y otras entregas de la saga dejan de estar disponibles en streaming gratuito",
+    "u": "https://www.lu9mardelplata.com.ar/john-wick-3-parabellum-y-otras-entregas-de-la-saga-dejan-de-estar-disponibles-en-streaming-gratuito"
+   },
+   {
+    "t": "elsa pataky",
+    "n": "200+",
+    "noti": "Elsa Pataky, referente fitness: “A los 50 ganás en madurez, pero perdés en vitalidad”",
+    "u": "https://www.lanacion.com.ar/lifestyle/elsa-pataky-referente-fitness-a-los-50-ganas-en-madurez-pero-perdes-en-vitalidad-nid24122026/"
    }
   ]
  },
  "redes": {
   "ES": [
-   {
-    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente…",
-    "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcUplTjNPd3dTMHpEMVVHWTUzeUJBYkxDbV9oMnB4ME00OVpiS21xcTdQWlRWYkFsRmNmbHNONzVwalJaaU9zTlMtN3Y3Y2xlM2RfeDItWV90S2otcDRmOHZDUlNHR3NPX1VrXzh2UGRWWmhKU1NVZllPMFd5X3RLeEpmeVZabDF0WllyQjhUaW1ra3RDU3hUb0JzUHZtdDM3OEp4UXBrVUpRNmlGanE5NVRJcTdsdGVEa1BZdUk1OXZqbEVHSmpjYlpUWVFsTXg4b0k0MFdmWXozZw?oc=5"
-   },
-   {
-    "t": "Toni Oreni, el técnico gaditano que se vuelve viral en TikTok por sus arengas para motivar a sus futbolistas: \"Que no es el Milan, es el Bahía de Cádiz\" - Diario de Cádiz",
-    "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQUDNEX1hTcTN1VHZha0ZYMmhEckNjRk1DSUY5OFZDYWhrSFVEXzhfN092MXR3b1J5Mi1kSVpFSWNrMHVuR3ZNaHZEakU2dVI0RkNUbUt2UFMxTWN6MVRsLXBsbXpQUFB2OGliTHVBSGt5aEVFNlU5czJCX0RONFpqMXpGUlU1QjFGLUFacWxpNUhxa19ZLXV4bHpxVkMxTGFVdHUwNmJvZ1RrQndCMVVORnNsMWRxQXFpSHVzZE9fajVSNExqNlJDWExhSUE2RDFyUk5z0gHYAUFVX3lxTFA4NnU4N3FzbnFfUUtkWS1FMjd3UDBKVHFKTFNsR3NSUmVvT1RUM2h4N2Z1d1lkVFhudnNkb2w3dHd0Y0hZYzBPSGpkUGt5VENCVUxjZ0FlZ1l4blFzTjMxMmVXem9CSFFPOXZWb21lQjFfQWZ0YzR2V1U5cVFYNlBGWVpwVWlCMm4yeVNlbGtxbGRUcURlZ0stcGVZN3FHeTQ1Z3NOd3IwUi16QklHVWVQZmxpVXRSb2dxS1phMDFXYTRyM1MxMWJkTmtuWFJyTlpxc1dtN0hjSA?oc=5"
-   },
    {
     "t": "El rey Carlos III se apunta al trend viral de TikTok con Idris Elba y las redes estallan - Qué.es",
     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE42RkxPYnZJUDhSVG4tWTV3UGJNaXRKdlpCREh6OTczUGVpaDYwN1IxZElSdU1RQTRqTjBiRXktbjktMElYNWpFUVZ2X3VDSDY5X3RPRDJmei1Vam1ZTnFXMlB0cEZYWjBoamVTRFg0ajA?oc=5"
@@ -3115,49 +3228,53 @@
     "u": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQUFVpaXFVTk9WaWVBbnRzRkUtVHNySTgtaG9yZXl1YTZlNGlCaUtwNzN0aHZnNGZWWVYxNjI3aVFIWkY5ZHE4VHZGSTdrdjZ2bXNKcFdNTENRTVV5a0wwbWl2RWozTlVRUmJ6WlpEVlpXRF9nYW9Kdk1HbFJ0QXlScHFTc0pJMHVRTmJzc19LV0xmeHFUdV8wUGplR0hrb0MtcXlHOEVsczJvbV9KNzFLY3FYR2VvajU5ZVExVi1aLVZwdjFZMW1CZV9OUzE4R0F0bzNfd3FaZzNMTHc4bk45Vy1qSHZrdEczZHJwVGtB0gHuAUFVX3lxTE11d2gxd0hJQ0lvMmxwYU5KcmZFSDBBd3hyVkl6RWpkekVvbEhkV2MzenUwZjc2eVc4bjBoX1FJanZsQ0VzV2tIQXBSU0VRVUdoVGR4Q1pUYkloY2E4WC1MOEdpaDVjRTRnYlptMENjRWNzQlN0ckZRLVlqNk5tekE0ZlJFY29PUGFWSGFwNFpxakdmNXptTDdtZjdyVGE3cnQ5SWRZbFNrOElOU08zLUw4ckdkMDUzdXNqX3BRV0JGYWdtZDh4NFZSOEljWnRwRmpwdnR4WVRyRXh4MjNNampGSGFQX1F4eVVPeUdubHc?oc=5"
    },
    {
+    "t": "¿Quiere hacerse viral en TikTok? 7 tendencias para la Navidad de 2026 - Euronews.com",
+    "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQzIyR25TXzZmVVNRX3poeGxBa2dlSnlsdkE1M0VsM09INUQ1b2hWSmM0d3FPaEI3UnZsRmpWdUdmZk9JOGt0UUFYVUZUM1h3ODB6QVZaNjBOUlh4cTl2T2FLWDlXa2xuTUhtU2hnZmhnRVNOSDFZUFdya202YWEwVlFFenBMVTBsVUh3N2FadFdaakVwNkpKZV9iSXdoaVVBMXdjX3RPaUpjSXE1VnZSeEVWajNuVWhhVENv?oc=5"
+   },
+   {
     "t": "El rey Carlos III se une a Idris Elba para hacer su propia versión de una tendencia viral de TikTok - Infobae",
     "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNazZUaURWZUp6NGV6MWhiZWdJb1QyWmo2QU16elVhRXhxVFlMOU1raGd1cjJBWGtwQ09zR3RudUh1Z01EWTZZbExZTldLbFUwNFEzMzJvdnFWSnE2eC0wYkx4TGtLTEo0V2Q1cmplcXpJQkhhaTdrRFcya3p5THk1VmtKRE1tNU5jckxjdi1WODRPTkgyb1BjMDVINUNucXFfclNfb2NLM2Qtb0o0ZVJDWkNiUHB2TVQwSkp2c1hmNkk4R3RtLUU4WHl6NHlwWm5oRXNVTG1QNGtxTEFadWxtcGFKaG83Z9IBgAJBVV95cUxObXpVZTItbXkxdTZJeG1tanIzakZBaGhPQ29TWjU3emFCU3E3clR0MnBtS2x6TnpianFZT0o1bHplWWEySm90Nk9fclhoQUQ4aVB4dFdVM0JaWVFfTkpQRFV6eXdINmFoYUcxQkJSUUg2Tmlucl9IZ2hyRkhiNWpDd004akNTeTRwX29sdlVfT1BpVmJxdU9DeEx1NG43SmhoV3Zsc3BBTC1fcTNlbjNZYzI4Z05fRGg3SnZNSUNocHRhV3VTNTMtUmFSRGdMWWtqR2VlT0VkdTF0MU5wMEJ5Q1U5S0pTbTdneGtXZU1YZUF2amlNZU5VbndzNUFsbzE1?oc=5"
    },
    {
-    "t": "La Nochebuena se reinventa: de la sopa de la abuela y las famosas patas de marisco, a la receta viral de TikTok - 101TV",
-    "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUFRzeDhCN2l4WEJyV1l6WmdYcnJoSWQzSzVVUkt1NWxLS0p0STJVZlJvQkhVRmlqZ0tkQl9vR210bFNxbUU3dnd0dkk1NDh6YnhsbFFPQXMzUjlVMkZpc2ozZnE0QlpZbmNEbnYxUlNmSnZnaE9yTU1NOEVLalllWmFJQkF0WWlITTBqQnZnbk94YTZYNjZUM1JFbXQ0bnBVSk5KVUp6aTVtR3Bxa2d5SnlEWTkwT3BWR3JhNHJfRTY0cHNYVkEya3JLd0tHTUNqb3hUVHFETQ?oc=5"
+    "t": "La señora que se ha hecho viral por tener calor y sudar en mitad de la nieve: “Me voy al coche a ponerme el aire acondicionado” - Cadena 100",
+    "u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZDF4YjZVRmZIamFaZmNwUkJMVGczRVhBbGFOb293aFFnSFRtd2dleUp3M2N0OGFOdzF3dmlJa3VCV2ZoTjlCa0Fxa3VCYXRVbVI3WTYtT2cxbkVSRVowczU5M2ZkbHFQVEwxTE5Qb0ZaT3psNnRaanhtZlV1M1IxWVNYY0lEcW5uOG0zOHpOaDVIMlZRRU9mTy1ISXZQSGNLZkdtdjNuZVpSUWJWNi1QWkRWRHhVb2ZfeFJURlE4cThaQUR6MEFOUXFjTmtsX1BMRzJYRmVuZzlBMG9oeVR5Vjhn0gHnAUFVX3lxTE1McENKb0Rjemx5blBJQmhfWUp1Sm9BVjZUY1VVU21fa01jcnBsX1ZQQkNWMk9jYkYzM0R2d0liamVJb1o2UWJEYW9VR3Q0YzRzU0tVMU5zRGJ1R293ZHhaRFNTNkFWRF9uQnNEWkFkdUFfbVpMdG1WNEEyQThGdFRZMGFUZVQtaWJpU1BZbjlOTVVFTV9iVV9pcGZGVFd4VE1IRVFlcmN4ZTZVN3dwSHNfQVNGeTRCQ08tYi1qMzhYc092UWdNYXJuc19ORldXOFJweFRSb2dZOEFjYWhtYW9MME9EODF2dw?oc=5"
+   },
+   {
+    "t": "¿Qué tiene el sérum de NIVEA que se volvió viral en TikTok? - Yahoo",
+    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLXRXV3hjbFBEbHZwOXhNaUFoWkdSNFJ2ZnRGOGdVZU1xWDdHLUlhUmx1bkVJT0EwTjU4eHFHd3FIbkxvMjJBbk4wbjZHT21oN19XdnU3MHQxLTAyWDIxRzBraUlxZFRid3lmbzhZcTFabFFEekZtRE1pX0IweXA0VktaV1hhTi1TTEhaRklRai1sRWs?oc=5"
    }
   ],
   "MX": [
    {
-    "t": "BBC News Mundo. . En 2023, dos amigas que estaban revisando Tiktok cuando detectaron una tendencia en alimentos que iba en ascenso.\n\nInspiradas en la creciente…",
-    "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcUplTjNPd3dTMHpEMVVHWTUzeUJBYkxDbV9oMnB4ME00OVpiS21xcTdQWlRWYkFsRmNmbHNONzVwalJaaU9zTlMtN3Y3Y2xlM2RfeDItWV90S2otcDRmOHZDUlNHR3NPX1VrXzh2UGRWWmhKU1NVZllPMFd5X3RLeEpmeVZabDF0WllyQjhUaW1ra3RDU3hUb0JzUHZtdDM3OEp4UXBrVUpRNmlGanE5NVRJcTdsdGVEa1BZdUk1OXZqbEVHSmpjYlpUWVFsTXg4b0k0MFdmWXozZw?oc=5"
-   },
-   {
     "t": "El rey Carlos III se une a Idris Elba para hacer su propia versión de una tendencia viral de TikTok - Infobae",
     "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNazZUaURWZUp6NGV6MWhiZWdJb1QyWmo2QU16elVhRXhxVFlMOU1raGd1cjJBWGtwQ09zR3RudUh1Z01EWTZZbExZTldLbFUwNFEzMzJvdnFWSnE2eC0wYkx4TGtLTEo0V2Q1cmplcXpJQkhhaTdrRFcya3p5THk1VmtKRE1tNU5jckxjdi1WODRPTkgyb1BjMDVINUNucXFfclNfb2NLM2Qtb0o0ZVJDWkNiUHB2TVQwSkp2c1hmNkk4R3RtLUU4WHl6NHlwWm5oRXNVTG1QNGtxTEFadWxtcGFKaG83Z9IBgAJBVV95cUxObXpVZTItbXkxdTZJeG1tanIzakZBaGhPQ29TWjU3emFCU3E3clR0MnBtS2x6TnpianFZT0o1bHplWWEySm90Nk9fclhoQUQ4aVB4dFdVM0JaWVFfTkpQRFV6eXdINmFoYUcxQkJSUUg2Tmlucl9IZ2hyRkhiNWpDd004akNTeTRwX29sdlVfT1BpVmJxdU9DeEx1NG43SmhoV3Zsc3BBTC1fcTNlbjNZYzI4Z05fRGg3SnZNSUNocHRhV3VTNTMtUmFSRGdMWWtqR2VlT0VkdTF0MU5wMEJ5Q1U5S0pTbTdneGtXZU1YZUF2amlNZU5VbndzNUFsbzE1?oc=5"
+   },
+   {
+    "t": "¿Qué tiene el sérum de NIVEA que se volvió viral en TikTok? - Yahoo",
+    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLXRXV3hjbFBEbHZwOXhNaUFoWkdSNFJ2ZnRGOGdVZU1xWDdHLUlhUmx1bkVJT0EwTjU4eHFHd3FIbkxvMjJBbk4wbjZHT21oN19XdnU3MHQxLTAyWDIxRzBraUlxZFRid3lmbzhZcTFabFFEekZtRE1pX0IweXA0VktaV1hhTi1TTEhaRklRai1sRWs?oc=5"
+   },
+   {
+    "t": "¿Quiere hacerse viral en TikTok? 7 tendencias para la Navidad de 2026 - Euronews.com",
+    "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQzIyR25TXzZmVVNRX3poeGxBa2dlSnlsdkE1M0VsM09INUQ1b2hWSmM0d3FPaEI3UnZsRmpWdUdmZk9JOGt0UUFYVUZUM1h3ODB6QVZaNjBOUlh4cTl2T2FLWDlXa2xuTUhtU2hnZmhnRVNOSDFZUFdya202YWEwVlFFenBMVTBsVUh3N2FadFdaakVwNkpKZV9iSXdoaVVBMXdjX3RPaUpjSXE1VnZSeEVWajNuVWhhVENv?oc=5"
    },
    {
     "t": "De una foto navideña a un reto viral: motociclistas invaden paso a desnivel en Saltillo - vanguardia.com.mx",
     "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdmVzcEIwX3dUaUVzRHBQc25maFNtempESldpRVQ1Uy1CelROak1PLXprdWVFUjh0M01pODVwTkx0bENTUUJ3Q2hVa2hZRXpTdzI0RC1JT1JxVWRIVnJid1NyRFkyVF9ZdkY4Y2FMM2hoLUZtZ2RFNU5xYVJSV2lDeEJxcjBKUnBRYTlPQ3g3ekZIU0U4NFJXSldkMnNHUFRKaFB5al9zZ2dyODVEVF9OVGduM1g0UGhtd19CUXYzeV95NTA0Z002azhUZTQ?oc=5"
    },
    {
-    "t": "¡La Navidad se vuelve viral! TikTok pone de moda los regalos personalizados - MÁSNOTICIAS",
-    "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRW04U3RVYkFWQ21vd3RwMlNKM2x2Qk1CR1JlV2pnNjd4OTAtRFB0YUYxNU8zVExvNWJkdlAzNG5feEtGLVlNRXA1TzAxUk0teEkzUExyclFKc1EyWVBkSGFLWDZHYm5xOTQ3dHB1WllBMFZEVUtsa1p6OFdTSzNDSlctYzF0eDJIcHRqRDNDdG85Q0RGODh6dlJwRTJIRVliS2pR?oc=5"
+    "t": "Maquillaje para Año Nuevo 2027; 5 ideas en tendencia para brillar - El Universal",
+    "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTXV2WS1RTWVqNjlRQ0F3UkxkVDU4Yld5UjFldTNhZHNhQ2dkTkJWSWtwRjJ6TmQ1UWpFQzZrYTNFY2Rsb21PbG1UOG56MFN6a3BCRWl3X1pTSFJuSXJVcVAtWmg1UV90T3BtcDlmbE4yUHpmdlQyblhWTFg4WTAxbUpPRTA5WjRVaFU5Nl9LYXV0OGRkR0VoYUxnME16UWxnc285NFFGV3dmd9IBvgFBVV95cUxPSzR5SWRTSnV4Ry1qYWZqMzBOeG1iUkE2ZUYxeGN1TnFGb1JSMWJDaHp3VlMwQWE3YTRMZEwzYVdWMnZxMzJsdzU5R1FXZjdDXzRqanRNUDVPbkRKV2JRZ1p3ZE1ZU096YTFuTDI5cUdWUzAtdVRWZjVjdGE0SGJOOHRZZk5oYUMyRUpIN2M0bFUwOHRUZTJXSG5hc1JkeFgwR0hSRjBBS3hVRVpweDQyX3hCLVZVUTE2T1hXRHNB?oc=5"
    },
    {
-    "t": "Cómo crear tu árbol de Navidad virtual con Abeto app: paso a paso para subirte al ‘trend’ viral - Excélsior",
-    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUXZxcWYzNVNHRGlXRXFKRVhhUE5hemlzbjhvUU56OWQzSFl6R1NrUElDYmdaT0l0Uzlua0I0ZWx3QzQ4X25nNElwTW5Jay1XaHVDQ0lfZ3p6Rzl4bmp3b1ZIaHNaaGtIODlGT05vTWtPLUFXMUt1eExNZHhFQmNZd0hreVNqN2hwMk5hU1FENXZZR3FSUG1BTG5mUFppRkV4LUtHWWFSNnZLVThzU1lJQlh2X0lhLVl2bVBBVDgzZ3VPeEHSAcgBQVVfeXFMUGlkODlHaUtwWGdHYzJDZmNIUGQ4bHhrOHA2TGJBWWVqemQzN0hZQzVqbUlWcF9uY0NoTEIydjhVTzJKR2w0RXk0bU44XzEtOF9fQk16U2NpM216Xzk0SmpkakFSQVBsSmtkMUVvdGZQMzJveDBSNTV3dmU5RmhzLXgtU2JXWkhHTkM4WFlxSkhwZTJsOHNUS1VRcy1oekRnWGoyVFVXN2xvb1JMQ1poelhPcUdTQUE3bDhqS1EwTGR6SFBVWDljNkc?oc=5"
+    "t": "¡TikTok reinventa las fiestas decembrinas! Lo hecho a mano se convierte en tendencia - MÁSNOTICIAS",
+    "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQckd2S1VReTZldWVlY2xuYks0SlVIcDVGN1g5ZWFmN2JQSENLa2V3eHp5aUZ5YWdma1kxNGdXQ2JpajlQNmFmOEp4VDZyb3ZOQTE3VFloYi1TeDhTNVFwN1JaaURBZ1ZOT21Dem5TaHVsVHhLQm94RlJZOEpTZU5EaTBjcURBbnUtdzlUd2dIbHVDeDZsZzNWWU1VLW53NTIyakFjdWZtQ3hnTWp0R2VB?oc=5"
    },
    {
-    "t": "Canciones de TikTok 2026: Las 10 Más Populares de la Semana - Metricool",
-    "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9KNUVQcEJ2SUxKXzRTTWJ2VVpJRWNRU28waWpEa1llazgxRE5vLUtweW9jMlVPWm53TUJ3VXdoSGllaTE0VDRaOVNncGt6TUlOeWZxTQ?oc=5"
-   },
-   {
-    "t": "El fenómeno viral de esta Navidad es un árbol virtual en el que tus amigos te pueden dejar regalos - Xataka Móvil",
-    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRlRKay1hQU42Vk9QdXJfNE41dTRQamRGWXgxck1ObXQ3QUloUndjd0pWeHhxWnAtODIyUF85OEg2aHF3WWZiWHBEaW4zSUpOcmlrdjU5ZkxRNTFpdlloZDAtckFkMnlJSXp5Y3VQUWlmVDNHWTVIcFZRaFdiOWZ3Z0E1M1h0WFhuMXZyUGhYSm0xTTg5ZEZpSDJDMkRlYnJnVE9HdUdOajNoQXdNUlZNSDJGY0pEa3FCRlByT0M1THFBdmfSAcgBQVVfeXFMUGJyVDBzZVVuM1FjZG90aVU0cnNoai1kN2hXd00zRnVQOGN1Zm9BajB5MkJRRUxLZldKR2tEVDEwMFBzV2dUU0lJUXZxVndIMk80XzRtaDZqVngwemY3M2NJNWlscjQ0MWYzRVg3SW9SRmFiUkxROGFsOGhHSi1uZnhrWWhvYVJ6WS1jSU1QVHZtYVFhSHJXUEk3dENERXBSNzc1eDhycS1aSW5qaFhSOTF6R2REeDN2SmlMeDBCQVVIS3ZLT0tzWFE?oc=5"
+    "t": "Las grandes estrellas del tenis convierten una cena de Navidad en un momento viral de TikTok - marca usa",
+    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQczZhM3ZvNkllUHRqYm9IcVM3b1BDRUoyeVlyWHRncm5qVms5alRyaXJhZFUtb3g2eWxjVmw1a1FRcUwwYXpFX3ZqdjVxLXlPLXQ3emowaXhrZDdheGI5UHphdVFpNmt2XzgyZFVGeldjMDZmODR2WVplcTF5REpCRkZ6SWpnZk4tWEhpdWlvZHpJZDNBVF9xbDdWNldHOEpCaWRiamhQN01yb05UUmRyQWJBb3dXN3Ut0gG-AUFVX3lxTE93Q3RCTDZIekNhWjVKbVlHMmNvc0ZzVkVQZGdqc0ZhVjlIbkZmRnA4eWFVUl9WLW9OZU5GUXlKS2MzUEhBcTF0NmVKUklGX3FGdDV6R2UtRlM5b2ViaTg5ejdqUmJMbDFxR2pGZzQ1S0FFdnpaaHpZeFkwcEpfSVFwOFgwOHdwZm5fMVBPQXJBcVhoTGQteFdHMmtNQk9mU216Y3RjZ1FqU1BuSlF1ZVZWVWUtUmhyQzZQYS0zMWc?oc=5"
    }
   ],
   "US": [
-   {
-    "t": "What Is a ‘Personal Curriculum’? The TikTok Trend That Has Adults Going Back to School (Sort Of) - VICE",
-    "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPR2RIVWdka2F0ejhTbEdoOXR2ZFk2ODNnZ0ZCbWQ5RXpCWG02MTRVX1BNODdwMEh6eTBzamloU2hIdWlmVGNnZXQ4aWFiRXdidHpWOGNqVmFQbm9iSG52WVJUYndhQ21xWktqdXhBMGhBYWk5UVpDLUhYeEFTWUdnbWlLOEtmM2xDbDdycDlzbXR0OWFCdTVtUmZhdEJDSHp0NS02blB0amdCWXdqeWVad2JYMXo1MDdscGxhOEw2Mnoxdw?oc=5"
-   },
    {
     "t": "Melania Trump’s 'Santa Mouse' reading sparks TikTok trend - Euronews.com",
     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMTNITmlJLXJmYnpTbGtCb2xUWXNvblBVUVk5T1ZvcjhzbmhSaDBtV1pOU3VyU25SZkt6SXpCajgxX25yRGQyR254VDBLb0kyQ2JoT0FqZEtFQm9zTGxuOS1ZQTJEdkFuOTJ1cTliR25ocXgxbENiTjFDWWUySU9DNnUyUWdfZkRSX2lfQTZfSDE0QXpm?oc=5"
@@ -3167,31 +3284,27 @@
     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQLXE3UDUxekQyR1BOTnU1bkY1Mnc2MnZaTTBzWWQtVThxWEZfSHRCendTLTR5T3ZDSGhMaFdOWGpRc0dYQm1FY09GZFU4MGo2aE9yVjgyaDFWUXhKeV9VaGdrQ25KeTFZV1FWaFFJV1VlUHpzTHptSDZOMlJsWFBkU2E3QXVfUXQ1a01UcVg3bEpraFVU0gGaAUFVX3lxTE84VEVVZjNVbFlhYm9Zd0lpNDNmSWZ2WDR2bHFnQ1ptUDQ2d19VcHJPbnN1SVkybHlCTkRLLWpZSkYxQUdOQVRSYzZ5aXJaUlV3WG5nTmZmazlRbnlOVHpOUDBGbG9mVFJydnZYSlVMVk9seXZybVptM3llOTAxZUhKSTg5X0RiQi1DOS14anMyanVSWmRvVWJNeEE?oc=5"
    },
    {
-    "t": "Nearly 200 miss flights at Texas airport amid viral TikTok trend - MySA",
-    "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVlgtcGoyNXhReUIxLTlOOUVIcnB6NnN3cGJZbUJURjZvMkxKM2k0VURPR1NTeHJURndNSjR2VFA4TDVtR0ZzVXZ5RWJUOUltenpOWDJXMHlyT18yUExwd0hLMXROaW4yWEJXQ0kwaTJNMUQ3S1lud3hQYTNsaTB3d19ZczN4NjQyMElhczh1aw?oc=5"
+    "t": "Avril Lavigne's 'I'm With You' TikTok trend, explained - Mashable",
+    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE43V2M4VUFFS0x4R3AxOXM1ajBxc1kzRmFpSUlfSGFQMU9ITEhoNnVrdElvcXZ6dm1LcGhXamZmYkRISXBqS1VhUFc1eTgteVlNbHFYVGY1UndlYk9aUDlOR3ljZmd0LWVneVlRZUstUDBzdw?oc=5"
    },
    {
-    "t": "‘I had no answers’: Mother demands change after son injured in dangerous trend - WOODTV.com",
-    "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZkFfUHpqVUZMR092MFRFMDBwY1BuRGhRZkt3WU5iYnNUZ1plenFkQXhBTXQwZjJmTXgxUEFQNlVaODQtNXYwMElRN3Zxb2tCcENRRDJrblZNQ3lieFZyay1DTGxKMkdZaGRQaVpOUllCOTB6cnZvMmVsZ2VtQzczQ0FUSlFURTdCNTM1R3V3NEEzVWllYlZuYnhoUldDSWhlOXM4bFNnYWxZOUhObjM2YjJGOEk1eGvSAbwBQVVfeXFMUHZsMExtZ1h0UDU3Q08wMXR5Wmw2Y0ZCd0EtVWNjSG40RXpaa0NBX1lTYnFZVGh1aUdrS0pZQUpCNVVCWTlVaXZjZWNSaFJvSnFneGs1dGU2OVBLOGU0WnZuUU0zNl9lei1wdFh4ZWdxdk5FZUl1bEplQndVRi1HQXJLbHFieHAzbHhtdDNuTUhseERLR0VBMFcwNU5qaldPQ2JtZTBlVnQwMW4wNDU4SDJDclBHOUdKR19JUU0?oc=5"
+    "t": "Nearly 200 miss flights at Texas airport amid viral TikTok trend - MySA",
+    "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVlgtcGoyNXhReUIxLTlOOUVIcnB6NnN3cGJZbUJURjZvMkxKM2k0VURPR1NTeHJURndNSjR2VFA4TDVtR0ZzVXZ5RWJUOUltenpOWDJXMHlyT18yUExwd0hLMXROaW4yWEJXQ0kwaTJNMUQ3S1lud3hQYTNsaTB3d19ZczN4NjQyMElhczh1aw?oc=5"
    },
    {
     "t": "‘Iconic’: King takes part in viral trend with Idris Elba ahead of new documentary - News24",
     "u": "https://news.google.com/rss/articles/CBMixgJBVV95cUxOZVpGd0ZsNDdhYTc0Z2ljM0VfTjY3MlhtMnhraTBpV0N1d0xqeUxwbFAwUnJIWDBQd0xRZjh1SFl5cFhnZnA3NTVyYXpEUDhEU3BNUjFyOTluVFFTcTlVNzQyNnl6YmozbURVclhLT2NvY1VieTcyQkpmT21RbVR0M29Gd0xNMkxzbmFHOUtWcy1GRmx3SnUwbS01RkVoVl9zQUJmVjloeU1UeE5tVXNsRmFIdlF6MUhNSmJwUDRkRUdiSUkzM1lfeXZOMjBTLXMxejlGSmRuWGF1aHB5bDlFc194Ti1kcVJYaUZRSl9fY0ota3FLWUZpMjVwNG5NYUJMNlJweHRncXJyVHhsRXBYWmVDS09nN1lBN0Y0VkZwaGs4YlVGMXV0Q0tjaHNmaHcyVm5KZVdvYUVPU2xnZXNnS3J2T0lkUdIBywJBVV95cUxObF9MSTJKRmQzVzdHZnNtY3VYTnlFQXZVaW92eWY4cXY5dGVQeEM4UVZSWmtmdFNfcXlNUVhRMkN6LXZrZXloLXo0RE43dnNJX1A3RXZoM0U1XzZhNGZTZlk5SVBkbUREMzlMWm84aW56cV90X3BOODZTUjdfdmhSU2JaSFdKenh3YXVVNVZ4cEVoNndHVDU5OThCWm53NWU3SGYwQVhOT2ZVbnV4Z2V2cXRQSVF2aUpyaDdzcC04UHBsQ1VTSDlreHRkNTUydFAtWTlreTF6eGxtRkQyUTVHOHRyN3ZGVXpzVHhLWmZsXzBtNmQ1NDlBaF9HNFRuaWNPYVFEdUhjUTJWZzI1bXhYRmdDa05zNnI2c3hrcU1mQnZSTW9pMGpROTRjTE5yYzZZWl9kWWR5dEJtY21JdHE4eENmYUNURVpOSmRF?oc=5"
    },
    {
-    "t": "Avril Lavigne's \"I'm with You\" Surges on Streaming Thanks to TikTok Trend - Exclaim!",
-    "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSmVFdWczbHFVOTJxZ1ZPd2VjcGFiMnpVWjNsQXpyNFNFTElZMEREMWU3VlpzOWJ0QVZaMGhXU2ZhQ244VW5NOWhvNDhacnBRcmt5NGo4bUlLRnM4dHI0TGxWc3VNWDE1TUl2dW5JS2FxT1Zkem93UGppRDl3V3pwOW9DM0c3WVJmd09JcEtKOVI4QS13a3RXOU9lVVExWWJ0SzIxVmJMdmw?oc=5"
+    "t": "TikTok choking challenge leaves boy with broken jaw in Michigan - FOX 8 News",
+    "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdVc5bTNqMjF3Z2V2YXJoeFFfSlpjekxiVDJDcnpSenViajl4VnJBM1ZfN184dmNwdjRlOUp1TjgzRFgxX200UWJxa3p5UkdEcHNVUDZHaVVEZW1XUzJWdGFncEJyb1JJOHZJZ2xVY0VlU01UcVFyRFdjQWFlTFpHOFZ5cGdCdzhRakVWaWpvNNIBlAFBVV95cUxOUEZqWU9GR3BGVWVEVkNiNVBmNzAtWkNreUIwMURoLUFfV0xiR1Q0UHVLUGZQQ3lvUVBOcFpoZXdZaUhmVmN1ZmNjNFZ5ZEJienNhWHRleE5SUjNIbkt5X3BPREhDYVRfT1M0bVhvRkdvQzl0cXFveEVkbzg1Zl92WGR2dndxZWd5aG10cFlzWXZEeUN5?oc=5"
+   },
+   {
+    "t": "What is ‘Tsundere Hmph’? Inside the bizarre trend taking over TikTok - Fast Company",
+    "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN0taVDFDcjctWVdQN2NGMGN0YjQybWsxV1hkVnI1MWRjbVJ4ZDdIQjliWHNXSnFhbjItbjRFdTZUWkNyV2hlWjU1UVJTUDd6QTlZaUZVbGQ3d01vUWVxaHowY0tTYndsY3RHNWI5RFJsZHVYS0w3WlhQcnFoMjFnaXlFUFJvWUtzcFA5SXBRNVFDa3R5YjNRMXI5eDVObklQSk15OA?oc=5"
    }
   ],
   "GB": [
-   {
-    "t": "Warning to drivers as viral trend could lead to £2,500 fine and driving ban - Oxford Mail",
-    "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX1NsZElGUk9MYVAzTkh4QTV4dWZfd0MzWmo4dlBkN2pOVHpuRURCS2hxdUJGVW1KakVTQTFMaU1yOTlUNDRQOFVqSERiS1FiYk1IUkd6a0lZOFpTbHVqamtvX1NYTjJCNTlYX201Zl8wcnRjdDV0RHpXTFJnOU45UlNLMWFNTWJJWi15Q0FQUjAzY1RGRFRyOTRCaG5DdUdkem40aHhhVWtRS0JWbEhfalhMU1N4VTBvNEhR?oc=5"
-   },
-   {
-    "t": "What Is a ‘Personal Curriculum’? The TikTok Trend That Has Adults Going Back to School (Sort Of) - VICE",
-    "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPR2RIVWdka2F0ejhTbEdoOXR2ZFk2ODNnZ0ZCbWQ5RXpCWG02MTRVX1BNODdwMEh6eTBzamloU2hIdWlmVGNnZXQ4aWFiRXdidHpWOGNqVmFQbm9iSG52WVJUYndhQ21xWktqdXhBMGhBYWk5UVpDLUhYeEFTWUdnbWlLOEtmM2xDbDdycDlzbXR0OWFCdTVtUmZhdEJDSHp0NS02blB0amdCWXdqeWVad2JYMXo1MDdscGxhOEw2Mnoxdw?oc=5"
-   },
    {
     "t": "King and Idris Elba take part in TikTok trend to tease documentary - The Telegraph",
     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdDFwTHNUZ3VNMjB4cjgxQksxaFdKeG5GY2pMSDR1clV0YzJ2Y29zMFQ5VzFzN3dRMVBYS25kc0N5aXFnbUM0SDUtaGtWeXhHZm9nUHJoR3ZoNjFVbVI5MDBtTXc1WnAzRGo4SG5FUFROUzdRRlVqVEhSY0JnSmk1a29ZM1hFTFhhNnZ6VkxTY3ZtVHYya00wTjFUVQ?oc=5"
@@ -3199,6 +3312,10 @@
    {
     "t": "Melania Trump’s 'Santa Mouse' reading sparks TikTok trend - Euronews.com",
     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMTNITmlJLXJmYnpTbGtCb2xUWXNvblBVUVk5T1ZvcjhzbmhSaDBtV1pOU3VyU25SZkt6SXpCajgxX25yRGQyR254VDBLb0kyQ2JoT0FqZEtFQm9zTGxuOS1ZQTJEdkFuOTJ1cTliR25ocXgxbENiTjFDWWUySU9DNnUyUWdfZkRSX2lfQTZfSDE0QXpm?oc=5"
+   },
+   {
+    "t": "Avril Lavigne's 'I'm With You' TikTok trend, explained - Mashable",
+    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE43V2M4VUFFS0x4R3AxOXM1ajBxc1kzRmFpSUlfSGFQMU9ITEhoNnVrdElvcXZ6dm1LcGhXamZmYkRISXBqS1VhUFc1eTgteVlNbHFYVGY1UndlYk9aUDlOR3ljZmd0LWVneVlRZUstUDBzdw?oc=5"
    },
    {
     "t": "King jumps on viral TikTok trend with Idris Elba in hilarious Netflix plug - AOL.co.uk",
@@ -3211,6 +3328,10 @@
    {
     "t": "‘Iconic’: King takes part in viral trend with Idris Elba ahead of new documentary - News24",
     "u": "https://news.google.com/rss/articles/CBMixgJBVV95cUxOZVpGd0ZsNDdhYTc0Z2ljM0VfTjY3MlhtMnhraTBpV0N1d0xqeUxwbFAwUnJIWDBQd0xRZjh1SFl5cFhnZnA3NTVyYXpEUDhEU3BNUjFyOTluVFFTcTlVNzQyNnl6YmozbURVclhLT2NvY1VieTcyQkpmT21RbVR0M29Gd0xNMkxzbmFHOUtWcy1GRmx3SnUwbS01RkVoVl9zQUJmVjloeU1UeE5tVXNsRmFIdlF6MUhNSmJwUDRkRUdiSUkzM1lfeXZOMjBTLXMxejlGSmRuWGF1aHB5bDlFc194Ti1kcVJYaUZRSl9fY0ota3FLWUZpMjVwNG5NYUJMNlJweHRncXJyVHhsRXBYWmVDS09nN1lBN0Y0VkZwaGs4YlVGMXV0Q0tjaHNmaHcyVm5KZVdvYUVPU2xnZXNnS3J2T0lkUdIBywJBVV95cUxObF9MSTJKRmQzVzdHZnNtY3VYTnlFQXZVaW92eWY4cXY5dGVQeEM4UVZSWmtmdFNfcXlNUVhRMkN6LXZrZXloLXo0RE43dnNJX1A3RXZoM0U1XzZhNGZTZlk5SVBkbUREMzlMWm84aW56cV90X3BOODZTUjdfdmhSU2JaSFdKenh3YXVVNVZ4cEVoNndHVDU5OThCWm53NWU3SGYwQVhOT2ZVbnV4Z2V2cXRQSVF2aUpyaDdzcC04UHBsQ1VTSDlreHRkNTUydFAtWTlreTF6eGxtRkQyUTVHOHRyN3ZGVXpzVHhLWmZsXzBtNmQ1NDlBaF9HNFRuaWNPYVFEdUhjUTJWZzI1bXhYRmdDa05zNnI2c3hrcU1mQnZSTW9pMGpROTRjTE5yYzZZWl9kWWR5dEJtY21JdHE4eENmYUNURVpOSmRF?oc=5"
+   },
+   {
+    "t": "'I thought it was just some silly trend on TikTok, but it ended up saving my life' - Yahoo News UK",
+    "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WQUJ0b1Rac0VjejVJVHZVSmtzVGZPUGxpRGcyWnZwU3FPWUpCNUV0akVZa0E2QmstSFJ3TEdQNm16cThjNDdzS1h3cmc3UTBoUC00OHlQUG5VajF0eHZHWDJWU1phSlJYTFAyVTkzS0o4UEFnd2hvOVNRbFg?oc=5"
    }
   ],
   "BR": [
@@ -3227,20 +3348,20 @@
     "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPN242REpOOW0xYzkxaGhQWkswVFRBZ2h1eGwycnFBSmJjcTZwTDcxU3UxR0doeG1kN3hCMTcydUhtMjR6THM5cG5PalhqMGFNaXZkV0ZSQldHRHdEUktwcGc3X2JsUm5hTHdUZU9lWkswSDFiUElyXzAyc2NtcVpudlBYdzg3MnlBcGpjZWRsa0tLTkhyQnlVbnVkMVdtbXdESUlqaTlCelpYQlBzTjh30gG0AUFVX3lxTFB0WHEtUmJtX2s3Z1Q2eFpXSTVlMUJnblRuUFBCMTVIM0FkeE5fRUJfMjE3eHpVUDNFRWJQUDdleW5vT0d5V3NTbThaOWZYeXJSNVlvVlg0dGY4QWlWTDRKQk5UWk9ONEkwUHZYbmFCb3ZYSW5QTUdPTVNNdjBBMkVmUzQ2ejNTZnJLZlJEdTk1MFJOVUZHSXhCdWZwcVR2dVVULTg1NE56RnNZaHVfRDYzYmpPdA?oc=5"
    },
    {
-    "t": "Soso Careca explicou por que deixou de seguir o namorado, MC Paiva, no Instagram. Em conversa com os seguidores nesta segunda-feira (21), a influenciadora revelou a…",
-    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xSHpzd1dfQVZLNFZBcXluYTNIa21pNmFlSUZaU1haWmRMN2xFbTRXWWsybkRlZGlTRFFjdy1OZGRfTThCOEt5ano2NTZsX0JNYUE?oc=5"
-   },
-   {
-    "t": "Trend do verão: Marina Ruy Barbosa resgata a estampa favorita dos anos 60 em look com babados - FFW",
-    "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa3IyNjFBdGlxR1c2ckY2RkVwSHMxR29xRU9iX1BmdW1OWFFMQm05QlZVU2NBUDhGZ2VZdV9TQnF4YzllUDNPY3g4QTNyVzVVcGNHcHJEbnVrajdlMmpxM3RuZXhRNkZfZGFtbWhkbXZJSDRvVEl6Z1FEb3FPQzlFek82WW1MYXJhVFBOa015TFF0ZW13NkhmMGkxNzhWUGNPV3IzUTZlaUI2bmIzZEdGeWNpeEZia2RGTXpVZHNCclBzTnhx?oc=5"
+    "t": "DICA DE LEITURA 📚 Jane Austen, que completaria 251 anos neste mês, tem obras para diferentes estados de espírito, da melancolia de \"Persuasão\" ao humor de \"A Abadia…",
+    "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1raUlrOHZFN3VEN0d5Y0NFSFBSZlVoWlpRbG9PNEdHVHRydVJpYktWYkJWOEtVWTVXX2lKbG1Na1pBc3V6QWNXSXRFQ0psQzZpVlE?oc=5"
    },
    {
     "t": "Você anda mais rápido que todo mundo na rua? Esse hábito virou tendência no TikTok - Exame",
     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdEtGOGpfakdib2dLQVl5UnZzdDJmYnRQQUVPa3VWc3RrbzlnX254UTRUMjZMc2laTUl4eFpSZmxPajVGODdhZjlFTy1vamVkVmFSSGMtQm9jRzBwd0VrR3Z4LURMNmNlbFVQbENXRkFtS2ZHbE1zQUw4SGNuSFpMZC03QnY1amdlYXNDc1pBX3BVR3V6Y2NpY1NncjhUN19STklEV202Q0h5WEE?oc=5"
    },
    {
-    "t": "Kibon aposta em memes de Gretchen para impulsionar consumo de sorvete no Natal - Mercado&Consumo",
-    "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYmQzWjdfbVBMc29fbkpjeXE4aDlqTEJ0SHRlQVFwZ3poTjZIbE5TTjMzaUxURjFNcXFWRHNZMnk3TDBDV2JLOHVLTkRvU1J1MmhDVW1jS2d5TEtaWFZ4eUxkMXpHaE5oTWtibTNXdlVzcnpwWmtKZUVrZjJCbGNEQzRhNmt3Si12NG9reDRTSHA2STV0cTZnUUpvUWppTGVwQlBlYkR3SkZUaGljbWVhTFJLNEhZdTFMcVFoYm5NRC1iX3NTbENrbmN2WdIB0AFBVV95cUxOTEU1dzNESl9ZN0FYTEF2OFRub2FXLVFib2tTc3hGZ21sa0JiNFZvMjZWcVZUYk0yNWlMNng1dWk4eVplNWdTVUlGdVlXdy1vaTVTRTZITjhaSVlHcEltdkUyOXdNSFBLVUpMNGk2TE9VNGpoV1dGVGptQlFLQUpTZXp3SzlWZGtHNlhkVWtCM1JvdkM1RTlYdDRmUExLNUVMeF9kUU1HT1R1QVFXdll4SnBOLWVmMm9oWWg0LWM4ZzBTVzlnR1Zkb3hFZTRmVVhJ?oc=5"
+    "t": "O que os brasileiros mais pediram para a IA do Google em 2026? Veja os cinco prompts mais usados - CNN Brasil",
+    "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeHBjRDRoZW9adTV3X3ZYRGZHTEVCYmJJcFVOclRhVjR4WFFEbE12TEtEVENVbTBzT0VmV2dadnlJU3pzZWlSbmlrT3RsbWF3WW15Mks2ZlBPNzMzc1A3SHZwc3F6ZjIydGVZcGxod1pwN2U3OUF3NVQ4cjdGZnZsTFA4T2dpdWsyRnZLQm5sWG40RC1Eck82UVFUN0g5WHdpakItOFlwTEVVMEgzWFpidkdFaGo1U3FFS0p2SlV2RzNIRmlNc1RGQg?oc=5"
+   },
+   {
+    "t": "Grinch paulista: motoboy viraliza ao trabalhar fantasiado em época natalina - Metrópoles",
+    "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOLWJoMDJvQVlWMkkzZENEY1RhZjd3aEctN1I3TnBncTN2aV9GNjVwVzlQVi1oTFMtVjNoWVVCTnJfR0ZpT3VVM3AwMkNoN3YxMFhlUFlFUDJkUE8tZmF4ZlVoajR6VDNYelBLcmhuZXd1ZnlzMXd4eE94dXJSb3Vhb09OZmJxZkFkTks1dHRKc1N4cG5qUC1kbkVxS2htMUQwOGFNR2tGUldiN2p1Z1I5Uw?oc=5"
    }
   ],
   "FR": [
@@ -3249,58 +3370,58 @@
     "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQ2U5cGtDbG45NGlNXy1yV3VzMDJCRVF1ZDF3ZzNUTTExOWVRZ05WX2xpSjBQRmxCc0xOVExFWXBIc1JtczNTOEJ4WW1jSHdsNHVlVDYtVFd5VnJqdGs1SFdld01OSFVvR3FySkJpM09JSjI0WVhORjNuOE9YQ1B3aUl2SGJkQmNyMHBUd2NqN2dPcDJ1TDV5akI3TC10NVJZZTlodlBPMm9KN0JCUnNCSzVyNGQ1ejJpMVVnUWpUYlNpTmJqVW9WTWVNVQ?oc=5"
    },
    {
-    "t": "Musique TikTok du moment : les plus écoutées cette semaine - Metricool",
-    "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8tWnJIZWl4ZWk3azR6MldEN3c4UWF4SUc5cGhGSV92NnE5SndHclNHMXZGUW5qUGwzd2xpV0RaczhFaU5NRHo2bUtTclhQWXJrMVVr?oc=5"
-   },
-   {
-    "t": "C’est quoi le « competitive walking », cette tendance que l’on voit partout sur TikTok ? - Le HuffPost",
-    "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNVdjVUkzcDZPNmNuMHhuVWV6bnBWTjRUUHlLdk1yS2xxbGw2VWdqNHdUVGl1NDBxU1V5Q1JSLXQ2Xy1KVkF3NHBIbldyaV91bWZ5dnhJWFpXa3V1cVJMX2JiaWwxb1F1Rm5TQ1pXZGdsTklYVy1OUXdEcGxhbzJmcnF5TjlDTFpiR19tVFhNX2JwXzFndnpOZzJmczdfZHU5M1hKUEdDc29xb0tDd3NtUC13eEJhTENmTGF3RkpoUGJIMHc5b25DOW5scjFiaUE?oc=5"
-   },
-   {
-    "t": "De la Macarena à TikTok : les danses qui accompagnent les hits - NRJ Belgique",
-    "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNa29JSFJVMFBSaWs1ZXR3NVFVYlU5dlZNLWszZHRhYUFFNHZiNzJnUk44SG04b3FfNTN0ZHN4ZE4wUzJrR1NvUG03SmRiTnlTeW5tSVdrTUt4dXpnb1pNMzBGU0tlVjR4alRlaEY2SkZHeG5GUHhlY0NjdFhiVHhJc0M1cUNOZWFTdTVNVUJPaklQdw?oc=5"
+    "t": "TikTok, Instagram, Snapchat : ce qui pourrait changer pour les adolescents en 2027 - NeozOne",
+    "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW15bnJSOHZGbzFrVHZ0TVdlMDJJTjNSUzVPN21SS3FhYnBLNHp6aW5lM1l1WFlWOFNPWTdmVUdYcUpSOXdtLUxJUGdKcElKYWtXSTIzQ1ByTkNtMkpkN0RCRG5WWGJ5aXk3bkVKenFkaFNzVmVaNmZBR2NOTmhqZnVxM0RrR3V0bUxBaFctR3ZrcmxxMFVBVW9RN3Fkb3lYdDU5Vk4xNVVobTFiN1Y0Qg?oc=5"
    },
    {
     "t": "En vidéo : quand Charles III se prête à la tendance « documentaire Netflix » avec brio, au côté d'Idris Elba - Paris Match",
     "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOR01WVTdEMTdjN3JIdGtoSlJuT2ZVNllyUjdzaFFQcmE0MEtWa09IY2hKQ3g0VFhyc3RBbXp5WmdMQ2UyVUV2Wnc3NWZwUVIyRG1LUENHcFVJYVkwbzl6QVBLNUJfck5Fbmx0ZVBHa296M3IwTUlaMDRDZXFnWHZvb3hULUJHUmVBYnJ0dTROOExsclREVWZDcl9BajdHTmNHTURaMWVUYnVseFhxZHZFQ2taLUZOc1RxMDdrWENhMVNOYU1Ga0tBUHlMd3NDOWNfamdjckVWMFcxdw?oc=5"
    },
    {
-    "t": "TikTok lance son Recap 2026 pour revenir sur les moments forts de l’année - J'ai un pote dans la com",
-    "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUVZPNnBGNE8zTDY2LUFwRVM0czVwaGllX3YwQTBfaGxKZnRlc0pfcnVZQmNrb0t2RDk3Z3RzM09XWkhOS1lWZUpjUy1xblI3RHhxQ0dWdm9iREdiOGtaTVUwS1U5eW9BWTlWenFuTi14VDc1UEFwT2ZUSnJLME1ReXVYcU5adHJtcDJCVw?oc=5"
-   },
-   {
     "t": "En vidéo : quand Charles III se prête à la tendance \"documentaire Netflix\" avec brio, au côté d'Idris Elba - parismatch.be",
     "u": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPV3J3bHdxbnZaYUY2VGp2TWJMLW11UTlBSUhqSTJFbkl4Z19WY3lVQlh1Y2phQjljSTQ0MHFNZ0gwWTlCRTNic3haeERNLTY5T2p1aUVmT2xQYXJHMVlGUnFLdTZEa1NydHhhcVpWYXNGTDVjRWViLVNZN0RqbzhFcWpBSTQzV3pWRDlYRDF0T2cxV2RkQzNESFJUSTBSTTYxMnJhZ2dqbktfQ3JwTnc4UUJSc0x6VTJ4a3V2U2N5QU1BUWxwcVRxUUtmQTh5SlVjclo4aXU3cFdqV1QtdGVEZXdpTFJFamxHeFJwT185NnpWSE5ncGQtU1pHQ25KeVlLNlJwaWJ0Z2xQUUNZblJVYjY3NTZxQQ?oc=5"
+   },
+   {
+    "t": "« I'm With You » d’Avril Lavigne connaît un regain de popularité grâce à une tendance virale sur TikTok - Billboard",
+    "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZThSUDIwVklrV3pjcFVQc21zNVdTZnRIblhhaTJnQzAtVTJpTHZxTEFCSlhUMS1Zc2F1QlB3dnREN1RKaWdSSk1qX3habTRBUU9SOXJEN091TUpDbjREdEEtOHZFN294QUFoQzBVYnd3ODFFc1ZKSVZHM2lidVdSSWEzWTE?oc=5"
+   },
+   {
+    "t": "Pourquoi tout le monde s’emballe pour la tendance Euro Winter ? - Yahoo Life France",
+    "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUFQ4UzBkc3h5TG51ajNyYUlNcC1DUGZrQjFqaExleEQtRUlveUZWX1hGcWYyMGhJSTJTUHZTX3dOZko2eFl1SzdOYnZFRi1YN1pjZGxfSHBqRFdHdnRkdHFLM3dwZ3M3ejdEcEpycXRiV2NWNlNfSVVHdWlNazd4UQ?oc=5"
+   },
+   {
+    "t": "Comment connecter ChatGPT à TikTok ? [en 5 étapes] - Metricool",
+    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84aWgzN00wM2psZDYzRTF5dVhuNm1YajRlVVV3NV8zV1JjcXNqS01Od0ZpTDRHN0dmMXYtSWlzQWhPNjB3YnZ6OFVGLXhhLXFRSkdBNEtjN0o5Z1hkQW1YLWstUTQyQVpReHc?oc=5"
    }
   ],
   "DE": [
    {
-    "t": "PingTok-Trend: Auf TikTok filmen sich Jugendliche im Drogenrausch - correctiv.org",
-    "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWFdGdEtrN1VtUXRiUHQwNW9wT0dLeTNidHhtaFJDOWJHSFNRWHNJcU9vX0I1YmRPT3FibGc3cmZxMHgxY3JTM2NjcTd3SW01eF93dVpoQnV4RWFEUFB3LTVfZ1FTbnl1bEJ2TURRak84UkVzSEtXcjhHNTBoclZnMVJvR1hxc3V6MUdLNHV1c3J2TG1rcEtTcXEzRV8tZFQ3SFhJQXVERk82U28ySm1wYm8xdGVEUQ?oc=5"
+    "t": "Zünden Schüler für Klicks auf TikTok das Schulklo an? - SWR",
+    "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWXo4eUJ1Sml2UlZUVTcwQk9KT3RGMmR1cDNZQURHRm5yVjBSalM1a1NveXUwRHhRVW5RSE1EcU9yVHFkMk9yVlVia3V0N0l2THdMXy1GLWZiSzkzQVRtN3FucW1RRVpMLU9lTi00NDFSYUVSSXI5bkpmeFVPb0hoektrYnBXejVkVVpodUxQdVAtWVZuM1Rhc0hDdko0aGk1T29EbXotX2NFaDl4REZnZkZRZ3RVd0dS?oc=5"
    },
    {
-    "t": "TikTok als Quelle für Zerstörung - Stiften sich Schüler an, an Schulen zu randalieren? - SWR",
-    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUmJXLXJvZmZCQ05JQ1UzUHFtekNkU1BKWXNCdWFsT3FuRmNOakd2SlY5MDgzQWdVNkJuSzE4U2cwbVQwTmk3cjlrX3dqUFVYcF92R0RubmFva2RIVTZPNkNsOS1Wcy1yeFQwWmFNZkFmNklOTFpNMC1oSEJ6ZkZGLVRkd0dFTlowckZBYWx2S0VHR0dQY0IzQllHdDdHWVptQWpoTGg3SlJLNGNJNGN5SFBmN2lfMm1Nd3p5NXhTMG8tbjg?oc=5"
+    "t": "„Bis es hässlich wird“: Tiktok-Trend erreicht den Osnabrücker Südkreis - noz.de",
+    "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRjlqNkFfS2hmY0p6TjVPVjVYcHl0R0xGTkRvbnRsSE94VFVHa2lIYVFJWXJ2ZnIxSEhEWXdGSFhieGtUMTcwRzVuVldLUldhT1RwRlVQbExWanRhVG9uS2hxSlExV3BvQ2RuZ1BkdHBkR29JWnJpRTRqN242Y2lQbTVYOUtXUDdYaVVMS3Zfa2dJSjZJclNSc0dYc1hPZWgtQkU1UDNIZVg4UDBLNzdBdzkwMU1mbUJWQnJNSkpVaHo1bHB4Z3c?oc=5"
+   },
+   {
+    "t": "Frau zeigt beim Einkaufsbummel Handzeichen: Als Passantin es sieht, ruft sie sofort die Polizei - TAG24",
+    "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaEtSbThQUDJkcWxOQ09NeFlUTjB0YlJJLTduUnpTcmRHNzgtMlhTenhpUDF3ZEcxTjhObmxhU0t3VWx3azJPTVRkT2NVbGFRSW9TQXBwSUFUak9tM2RmRVl5M1ZPUUZyS3RPdURzSnNuQTA3Q2RNSUtCdV9jclhEQk9DYmFNd29IV3dxMzFSbE1sRkZJRHo4NHVVVjdjRkthTXplRzQ2UVh0UFBCU3c?oc=5"
+   },
+   {
+    "t": "Was aktuell auf Instagram und TikTok viral geht - DWDL",
+    "u": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5FYWRkWW5jZTJSbVUtOEQ3OGh0enRwbDFFbUNKdEdPNm0zREx4Mkl2Sk4zRTFjb1ZSd0ZIdExVUQ?oc=5"
    },
    {
     "t": "Wieso König Charles mit Idris Elba nun einen viralen Trend parodiert - Kurier",
     "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdFc4SzVDdXVpRkxnOUpFVmxPR0pRRzNSeDljWngtQ21MczdGOEhFbkxwRnM2cGJlY2UwQjVpNlh5WWp1bUxaVHgwSmR0M1ZnejJiVFc3VmVrOWI3Z2lHOXVUcjFxQVNaaGlMa3dGaFFBX1AzTTlWMFpDSTJEVktpNnpCbS1Tb0RDUGF3WEprSVY1Q3hYNTdYTWxR?oc=5"
    },
    {
+    "t": "Ranking: Das sind die 5 neuen Trend-Reiseziele 2027 - Esquire",
+    "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxON3Iyak1MUDhUR2dZRWpJTFk2bUtPYkNhY29Cdk9CUFBkQlI1WjNxMHpCejNzYnM1UWZxb25ONVpydE9FdW9pbkpOSFFTTDkzdmh4dlB4N2ZRU21jUW0tTzh1dlFFSWIxalhYUU1FRlFSTHE3MWM3Vk1SRGd3dm5wbjktWQ?oc=5"
+   },
+   {
     "t": "Ausdruck von \"Brainrot\": \"Six-Seven\" war auch 2026 nicht totzukriegen - derStandard.de",
     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbWlJamd0X0g0X3d3NVR0emF3dHVBcXMzVm5abkE5XzlvS09IOURYOWJ2M2JCUTdYMmw3ek9rMVZGZzRGSW5LMjdzR1RnVGZwMnBGeXFBcnhuczk1Wnd0YnFOTzdYYU9HVHd0WUtoc2dyWGxfYVFubWZiU2xmYW54anp3eXBXNFZ5X3hKbVN6OUdmMm1razE5S3V4YURySW0xYlJYS09JbGMxbGFpRGhxVQ?oc=5"
-   },
-   {
-    "t": "Onsen statt Apres-Ski: Das sind die neuen Trend-Skigebiete 2027 - Esquire",
-    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNG9ieTV5Tk5ZYXpEb3c2Zl8xWDljSzNkTjJqRGtzMXl5cDMtdVVsUlNibDdwc05aMlhvbTVxS1A3Uk41aVlSVXFSOTJ1M0F6LWJhcnRPc1NrSEs1SHRNNDBXUldYOC0yUTQ0LUl1V20tRy1mMThrTDBWVXJiNnJJRTRhLUh0LTZHdkpQMXdDOUtmMW8?oc=5"
-   },
-   {
-    "t": "TikTok-Trends Dezember 2026: 5 aktuelle Trends zum Mitmachen - Metricool",
-    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5IaGo3SUh1TFJZZm45dkxZeGxuRHJFNGJtSjlrcWc5dGFCQllJdE9UNVYzNWtLMk5xN2lvbWh0SnBVTl9KT2txWW5YSEN6RWQt?oc=5"
-   },
-   {
-    "t": "Nach AD-Zulassung für Upadacitinib: Neue positive Daten - Deutsches Ärzteblatt",
-    "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOFhTeGNJakY1V2NFWEp3WDFFVWFuRVUtNjVFSGFnZTRxRV9hQzBIV3dhM2FpMU9BLUlydGUzSVBYQXo2ejA1N2o0WlZ3TGNVU3VBNFpjOE4zRVFaR2daQ3dBa3gxSzd6Qnl3aDFRSHBXb0hqelN4TVR6Vzd0NjA0Z1F1c3hOdnJQRDJqYmNDRFRMTDJFX3hYY0tzaUtVY3lpSjZOWHotMy04MEhmdV84N2tVQXYwMUVkcVRZeE41RWlHX0k5?oc=5"
    }
   ],
   "IT": [
@@ -3317,20 +3438,20 @@
     "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMXBfZzN2SEpDWVQ3YTBCUzE1VklHLW1YOFhVSE1yZUZpaXc5ZWRvNzNsSVRhdllnZnV6ZmkyMFlkSDJCd1BIQmxmaEw4RlhIOHRlSlpHX25TV1NUV2Q3R1FpaENjWUV2V0JJT043ZFBWdkM3cE85QkRmY3ZpTWlIeXRoM2xxa0JyN2VKeVJaZ0Jkb29abW11N3JBMkY?oc=5"
    },
    {
-    "t": "Hashtag Instagram più usati in Italia: lista per settore gennaio 2027 - Metricool",
-    "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xbXdaQzlVeHIyS2pleXg0a0VzbnNJZ3prdVVWWnZEUVVFaXprbVRpdEhwX3NWTmRhRDFwVThRY2NqcmhhUDA3SlVFblY5NldYNFowcDVydExzelFQYndr?oc=5"
+    "t": "I topi invadono i vicoli di Genova: il video diventa virale, un milione di views - Primocanale",
+    "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY1RjT3dFMndyVXlvdXlFWlJTT3FvQjZJcTdOYnhpQ3NqTkxsR0dFNjhzdy1ENEt1azBkTE02YjBGWDBac0tPTFNqOTZMY1FIVVRqaGZqOWxRRmdVU1dZYXZnV1pCdkMxNUZnR3Fac0VrN01BbUdzVzNsWldMckhWZ3otdFkzSEJSTEV0T2piVGFmNEVNUkpZ0gGcAUFVX3lxTE1PQW5paTA4WU5lWmM3WDJLTHBYRi04QnlqYXFCTThMaVliTkhOWm15eTlBaUZoU0dXdTdIRjVoeTJiOVhMZDBRUjVva01va3Ayc1Jfb2g5Yy1aRnBRWlhVMHNpQlNBcWpXU016NHN4dm53Qkx3ZFhTTzlaZWxyQmh6X3hkMlN1dUJxME55YmdkOG1NczFCV2R3SWozZQ?oc=5"
    },
    {
-    "t": "Enrico Mentana dice addio al Tg La7, la foto su Instagram con il cane è virale: «Diventerà un mito» - Leggo.it",
-    "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNV3Zhc201OUd2SC1ZRVIwOGk2R1pPbG4wNndWa2dqYkV5TE11dFRDM3VpaTdHRU5CMWhJaTNYYWliMVhxM1R2em15UVc4a2RoOHJPYkYwR0hFU1haTTBFa0p6bTlSM3VNSlo3MFdNSEhnM1V3WkVGZWk0MjI5aEpuZUpOOXpYazJlVVgzN2dvek5qS3FJbE91V19scWlsRUdJMDRTM0xCcnlFX2dxbzRIckczRTJldzZicmxDS3JZa2EzaG_SAaIBQVVfeXFMTVpfSEllN3k2UDhQajFEcnNSbC1UaDVNbTktRjJtUDJ2N2g5ajF1TG9nUmJieF9YYm1XTElEUVBCTXBIU3ZDRzd0dm1ldWRQZnBmMTdOMU14RVpRTFFtUjNsbHFCRVRrS1BVWlhRSVcyYkh4RXJ1b1BLejFROWRlaDl6QzBwOFJkYW1relAwNENiT2EyUk93M1RLeEpBakRwZWp3?oc=5"
+    "t": "Il trend delle acconciature con i capelli che riproducono l'albero di Natale - Cosmopolitan",
+    "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQd2wwaVVBUXhoR1VCb1Y2Zm1taHN4V1dTbUo0NkM1SDk0SWhodmVZckVlY3dDMTBvcnVsdEl2a2xnVDAyNzJwTHgzWWhHWHluTHpaVFpWTWRKaVF0Qzd1dVhXUlZ3Q0tFU240Nko4TVAyVzlpVW5ybS1jQ2JIZV9ybzkyLTFscmlzTVFGajI0Z0J5a3lmWG9IT1NPTnZwem1LVEV3TU95QUhvbDQ?oc=5"
+   },
+   {
+    "t": "Taglia l'erba a 81 anni per aiutare la moglie, TikTok gli cambia la vita: \"Un miracolo di Natale\" - Libero",
+    "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNS19ILUpkSllPTlAxLTVNemRkdnY4dzE0SjNJTi1aRnpJRWU2NWU2U3hFY0pJVmRsRGp0bll2akl6R1ItSGUwUXBRU3J3bU94ekhXYnhvaF9GR2QzWmJyWjJHSzFFeWFSNXpXUjFVYzM3WGxwbElfN19GU1U2cVJXZnhwRlNLMnlqT1ZIVld4Q002RmpqWHhqUk4xU1RDejBtSnJ4YVR3WTlkSXdXNHlBN2hVc9IBuAFBVV95cUxNc054WmgwbVlKWXFMeEp5U1dMY1hXWnZ2X2JUNU9pWHdLcUN4SWJhMlQwTngxUmRZNUZHRXdqNER3Q1VSOFlaWGJPQTVGV2JVRkJJa3p4REdSOUZGOUdScGRzRV9EUGg1ZWQtd2tDZkp4VTR0RkdPT3FFZUR5QUh3TG1aRjVyOTJTSU5GeVN1a0Rya3ZPVk5BelJHOXBwRVdkelUtNmRBYUE3OG82MGdYT1gySlNVMENu?oc=5"
    },
    {
     "t": "Unghie inverno 2026: manicure eleganti e di tendenza, dal bianco effetto neve al rosso cranberry - ELLE",
     "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaGVUTWplREFRUURQNVkyaHNLVXlTeGxfcUE0ck1pdW85NUgteF81MzFkQ0xDU1RWbTdUeGZRRjRybC13akF5bmRkTVphSVY0STlOSUt3d1FhZFA1QmVQb282M3RRSHkxdEVyNnF0YkRDZ0dWUmxmNE9tcS11dXVGM1VR?oc=5"
-   },
-   {
-    "t": "Chiude il negozio per la recita del figlio, il cartello è virale - Virgilio Sapere",
-    "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdk1iWjBvSVczeHVWVDZHVWs4NFBKeFpmN1NzUkRWSk5tZ0lWRGxqb3I5dXZzc1duaWVtV1dJZV9aS01Pb2ppSk04M3p0UTRhbE42WllnWEtUNVFaaUptVktfZzdhZlpud3BRZjJtN1BEZW9HMzdBdFREV05GMGtzMDAtX204VkZyc0tPakZTRlhSamtVbXBYdG5Hb2w0T002dFY3d2NLM1loWE5BbUZj?oc=5"
    }
   ]
  },
