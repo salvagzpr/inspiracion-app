@@ -48,3 +48,6 @@ window.pideIA = (t, b) => E ? pide({ op: 'ia', t, b }).then(r => r.t) : Promise.
 window.claude = { use: async n => E ? ({ db, assets, downloads, dictation })[n] || null : null };
 if (E) { trae(); envia(); addEventListener('online', () => { envia(); trae(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ult > 60000) trae(); }); setInterval(() => { if (!document.hidden && Date.now() - ult > 300000) trae(); }, 60000); }
 }
+// Con la página ya abierta, el enlace personal solo cambia lo que va tras #: se recarga para recogerlo. Otra ventana sin conectar se recarga al conectarse una.
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#enlace='))location.reload()});
+addEventListener('storage',e=>{if(e.key=='insp-enlace'&&!e.oldValue&&e.newValue)location.reload()});
