@@ -544,6 +544,7 @@ function recorridoSolo(o) { if (o) ls.s('insp-recorrido', o.off ? 'no' : 'si'); 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   use('dictation').then(d => { if (!d) return; dic = d; $('idM').hidden = $('dM').hidden = false; dictar($('idM'), $('idea')); dictar($('dM'), $('pX')); d.onFinal(({ text }) => { if (dest) { dest.value += (dest.value && !/\s$/.test(dest.value) ? ' ' : '') + text.trim(); dest.dispatchEvent(new Event('input')); } }); d.onState(({ state }) => { oye = state === 'listening'; if (state === 'idle') $('idM').textContent = $('dM').textContent = 'Dictar'; }); });
   addEventListener('insp-estado', e => { $('est').textContent = e.detail; $('est').hidden = !e.detail; });
+  if (window.inspEstado) { $('est').textContent = window.inspEstado; $('est').hidden = false; }
   db = await use('db'); if (!db) { $('aviso').hidden = false; $('aviso').textContent = 'Esta página no contiene datos. Abra en este dispositivo su enlace personal, que está en el menú «Inspiración» de la hoja de cálculo.'; return; }
   const lento = setTimeout(() => { if (!todas.length) $('aviso').textContent = 'La colección tarda en llegar. Se mostrará en cuanto haya conexión.'; }, 10000);
   const err = () => { $('aviso').hidden = false; $('aviso').textContent = 'Se ha perdido la conexión con la base de datos. Vuelva a abrir la página.'; };
