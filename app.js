@@ -298,7 +298,7 @@ function librosDe() {
 const colorL = k => { let n = 7; for (const c of k) n = (n * 31 + c.codePointAt(0)) >>> 0; return LOMO[n % LOMO.length]; };
 /* Portadas: de Open Library, que es libre y no pide clave. Solo se le envían título y autor. No hay catálogos públicos de lomos: el lomo se compone con los colores
    y un trozo de la portada, o es una foto que haga él. Lo elegido se guarda en ajustes/libros: o portada de Open Library, w obra, p portada propia, i lomo propio, c fondo, a acento, l imagen de la que salen. */
-let fichas = {}, buscando = false; const sinPortada = new Set(), OLC = (o, t) => `https://covers.openlibrary.org/b/id/${o}-${t}.jpg`;
+let fichas = {}, fichasListas = false, buscando = false, tp = 0; const sinPortada = new Set(), OLC = (o, t) => `https://covers.openlibrary.org/b/id/${o}-${t}.jpg`;
 const ponFicha = (k, d) => { fichas = { ...fichas, [k]: JSON.parse(JSON.stringify({ ...fichas[k], ...d })) }; return guardar(() => db.doc('ajustes/libros').set(fichas)); };
 const pideOL = async r => { const x = await fetch('https://openlibrary.org' + r); if (!x.ok) throw new Error('Open Library ' + x.status); return x.json(); };
 async function edicionesOL(w) { const j = await pideOL(`/works/${w}/editions.json?limit=100`), v = new Set(); return (j.entries || []).flatMap(e => (e.covers || []).filter(c => c > 0 && !v.has(c) && v.add(c)).slice(0, 1).map(c => ({ o: c, t: claveL(e.title), es: (e.languages || []).some(l => /spa$/.test(l.key)) }))); }
@@ -320,7 +320,7 @@ async function coloresDe(f) {
   return { c: hex(fo), a: ac ? hex(ac) : claro(fo) > 140 ? '#111111' : '#ffffff', l: f.p || String(f.o) };
 }
 async function buscaFichas() {
-  if (buscando || !db || !navigator.onLine) return; buscando = true;
+  if (buscando || !fichasListas || !db || !navigator.onLine) return; /* sin haber leído lo guardado, lo pisaría */ buscando = true;
   try {
     for (const b of librosDe()) {
       if (!b.k || sinPortada.has(b.k)) continue; let f = fichas[b.k] || {};
@@ -349,7 +349,7 @@ function pintaLec() {
   }));
   const b = ls0.find(y => y.k === libro), de = b ? b.l : ls0.flatMap(y => y.l), r = pasaje ? de.filter(p => p.id === pasaje) : de.filter(p => !q || N.casa(p, q)).map((p, i) => [p, i]).sort(([x, i], [y, j]) => b ? i - j : (y.c || '').localeCompare(x.c || '') || i - j).map(x => x[0]);
   $('leT').textContent = pasaje ? 'Un pasaje al azar' : b ? b.f : q ? 'Lo que coincide' : 'Lo último que ha subrayado'; $('leA').textContent = pasaje ? '' : b ? [b.a, b.l.length + (b.l.length === 1 ? ' fragmento' : ' fragmentos')].filter(Boolean).join(' · ') : '';
-  pintaPortada(pasaje ? null : b); $('leV').hidden = !b && !pasaje && !q; $('leR').hidden = !n; $('le').replaceChildren(...r.slice(0, leTope).map(p => recorte(p))); $('leM').hidden = r.length <= leTope;
+  clearTimeout(tp); tp = setTimeout(buscaFichas, 600); pintaPortada(pasaje ? null : b); $('leV').hidden = !b && !pasaje && !q; $('leR').hidden = !n; $('le').replaceChildren(...r.slice(0, leTope).map(p => recorte(p))); $('leM').hidden = r.length <= leTope;
 }
 $('leB').oninput = () => { pasaje = null; leTope = 60; clearTimeout(tl); tl = setTimeout(pintaLec, 180); };
 $('leM').onclick = () => { leTope += 60; pintaLec(); };
@@ -566,7 +566,7 @@ let dest = null, oye = false;
 function dictar(b, ta) { b.onclick = () => { if (oye) return dic.stop(); dest = ta; const p = dic.start(); b.textContent = 'Parar'; p.catch(e => { b.textContent = 'Dictar'; if (e.code === 'not_granted') { $('idM').hidden = $('dM').hidden = true; } }); }; }
 
 /* ---------- vistas ---------- */
-const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: () => { pintaLec(); setTimeout(buscaFichas, 400); }, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
+const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: pintaLec, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
 const vista = () => VIS[location.hash.slice(1)] ? location.hash.slice(1) : 'soltar';
 function pintar() { VIS[vista()](); }
 function ir() { guardaYa(); const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; const m = $('nav').querySelector('.on'); if (m) $('nav').scrollLeft = m.offsetLeft - $('nav').offsetLeft - 40; pintar(); }
@@ -638,7 +638,7 @@ function recorridoSolo(o) { if (o) ls.s('insp-recorrido', o.off ? 'no' : 'si'); 
   db.doc('ajustes/paseo').get().then(d => { if (d.exists) vistas = { ...(d.data().v || {}), ...vistas }; }).catch(() => {});
   lee('ideas', o => { ideas = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'ideas') pintaIdeas(); else if (vista() === 'textos') pintaTextos(); });
   fetch(INFORME, { cache: 'no-cache' }).then(r => r.json()).then(j => { informe = j; $('raU').textContent = 'Último informe automático: ' + corta(j.fecha) + '.'; novedadesSolas(); }).catch(() => {});
-  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (o.libros) { fichas = o.libros; if (vista() === 'lecturas') pintaLec(); } if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
+  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (o.libros) fichas = o.libros; if (!s.metadata.fromCache) fichasListas = true; if (vista() === 'lecturas') pintaLec(); if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
   lee('radar', o => { radar = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'radar') pintaRadar(); });
   lee('textos', lleganTextos); lee('versiones', o => { versiones = o; }); lee('canales', o => { canales = o; if (vista() === 'textos') pintaTextos(); });
   lee('tableros', o => { const n = {}; for (const [k, d] of Object.entries(o)) n[k] = tg[k] ? tabs[k] : JSON.parse(JSON.stringify(d)); for (const k in tg) if (tabs[k]) n[k] = tabs[k]; const igual = JSON.stringify(n) === JSON.stringify(tabs); tabs = n; if (!igual && vista() === 'tablero' && !tg[tb]) pintaTab(); });
