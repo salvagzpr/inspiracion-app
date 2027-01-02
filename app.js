@@ -296,24 +296,79 @@ function librosDe() {
   return [...m.values()].sort((a, b) => !a.k - !b.k || b.u.localeCompare(a.u) || a.f.localeCompare(b.f));
 }
 const colorL = k => { let n = 7; for (const c of k) n = (n * 31 + c.codePointAt(0)) >>> 0; return LOMO[n % LOMO.length]; };
+/* Portadas: de Open Library, que es libre y no pide clave. Solo se le envían título y autor. No hay catálogos públicos de lomos: el lomo se compone con los colores
+   y un trozo de la portada, o es una foto que haga él. Lo elegido se guarda en ajustes/libros: o portada de Open Library, w obra, p portada propia, i lomo propio, c fondo, a acento, l imagen de la que salen. */
+let fichas = {}, buscando = false; const sinPortada = new Set(), OLC = (o, t) => `https://covers.openlibrary.org/b/id/${o}-${t}.jpg`;
+const ponFicha = (k, d) => { fichas = { ...fichas, [k]: JSON.parse(JSON.stringify({ ...fichas[k], ...d })) }; return guardar(() => db.doc('ajustes/libros').set(fichas)); };
+const pideOL = async r => { const x = await fetch('https://openlibrary.org' + r); if (!x.ok) throw new Error('Open Library ' + x.status); return x.json(); };
+async function edicionesOL(w) { const j = await pideOL(`/works/${w}/editions.json?limit=100`), v = new Set(); return (j.entries || []).flatMap(e => (e.covers || []).filter(c => c > 0 && !v.has(c) && v.add(c)).slice(0, 1).map(c => ({ o: c, t: claveL(e.title), es: (e.languages || []).some(l => /spa$/.test(l.key)) }))); }
+async function buscaPortada(b) {
+  const t = b.f.replace(/\s*[([].*?[)\]]/g, '').split(':')[0].trim(), ap = claveL(b.a).split(' ').filter(x => x.length > 3), k = claveL(t);
+  const j = await pideOL(`/search.json?limit=8&fields=key,title,author_name,cover_i&title=${encodeURIComponent(t)}${b.a ? '&author=' + encodeURIComponent(b.a.split(/[,;&]/)[0]) : ''}`);
+  const d = (j.docs || []).filter(x => !ap.length || ap.some(y => claveL((x.author_name || []).join(' ')).split(' ').includes(y))); if (!d.length) return { o: 0 };
+  for (const x of d.slice(0, 2)) { const w = x.key.split('/').pop(), e = await edicionesOL(w).catch(() => []), m = e.find(y => y.t === k) || e.find(y => y.es); if (m) return { o: m.o, w }; }
+  const c = d.find(x => x.cover_i > 0); return c ? { o: c.cover_i, w: c.key.split('/').pop() } : { o: 0, w: d[0].key.split('/').pop() };
+}
+const cargaImg = async (f, t) => { const i = new Image(); i.crossOrigin = 'anonymous'; if (f.p) { await window.ponFoto(i, f.p); if (!i.src) throw new Error('sin foto'); } else i.src = OLC(f.o, t || 'M'); await i.decode(); return i; };
+const claro = ([r, g, b]) => (r * 299 + g * 587 + b * 114) / 1000, hex = c => '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+/* Fondo: el color que más se repite en el borde izquierdo, que es el que suele seguir en el lomo. Acento: el más vivo de la portada que se lea bien encima. */
+async function coloresDe(f) {
+  const i = await cargaImg(f), c = el('canvas', { width: 60, height: 90 }), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, 60, 90); const d = x.getImageData(0, 0, 60, 90).data, B = new Map(), T = new Map();
+  const suma = (m, p, n) => { const q = p.map(v => v >> 5).join(), g = m.get(q) || { n: 0, s: [0, 0, 0], k: 0 }; g.n += n; g.k++; p.forEach((v, j) => g.s[j] += v); m.set(q, g); };
+  for (let y = 0; y < 90; y++) for (let z = 0; z < 60; z++) { const j = (y * 60 + z) * 4, p = [d[j], d[j + 1], d[j + 2]]; if (z > 0 && z < 5) suma(B, p, 1); const v = Math.max(...p) - Math.min(...p); if (v > 70) suma(T, p, v / 255); }
+  const media = g => g.s.map(v => v / g.k), fo = media([...B.values()].sort((a, b) => b.n - a.n)[0]), ac = [...T.values()].sort((a, b) => b.n - a.n).map(media).find(p => Math.abs(claro(p) - claro(fo)) > 95);
+  return { c: hex(fo), a: ac ? hex(ac) : claro(fo) > 140 ? '#111111' : '#ffffff', l: f.p || String(f.o) };
+}
+async function buscaFichas() {
+  if (buscando || !db || !navigator.onLine) return; buscando = true;
+  try {
+    for (const b of librosDe()) {
+      if (!b.k || sinPortada.has(b.k)) continue; let f = fichas[b.k] || {};
+      try {
+        if (!f.p && f.o == null) { const n = await buscaPortada(b); await ponFicha(b.k, n); f = fichas[b.k]; }
+        if ((f.p || f.o) && f.l !== (f.p || String(f.o))) await ponFicha(b.k, await coloresDe(f)); else continue;
+      } catch { sinPortada.add(b.k); continue; }
+      if (vista() === 'lecturas') pintaLec();
+    }
+  } finally { buscando = false; }
+}
+function pintaPortada(b) {
+  const z = $('leP'), f = b && fichas[b.k] || {}; $('leH').hidden = !b || !b.k; z.hidden = !(f.p || f.o); $('leO').textContent = f.w && f.o ? 'Otra portada' : 'Buscar portada'; if (z.hidden) { z.removeAttribute('src'); z.dataset.l = ''; return; }
+  const l = f.p || String(f.o); if (z.dataset.l === l) return; z.dataset.l = l; z.alt = 'Portada de ' + b.f; z.onerror = () => z.hidden = true; if (f.p) window.ponFoto(z, f.p); else z.src = OLC(f.o, 'L');
+}
 function pintaLec() {
   const ls0 = librosDe(), q = $('leB').value.trim(), n = ls0.reduce((m, b) => m + b.l.length, 0); if (libro !== null && !ls0.some(b => b.k === libro)) libro = null;
   $('leN').textContent = n ? `${n} ${n === 1 ? 'fragmento' : 'fragmentos'} de ${ls0.length} ${ls0.length === 1 ? 'libro' : 'libros'}` : 'Aún no hay fragmentos. Haga una foto a un libro subrayado o sincronice el Kobo.';
   $('leE').replaceChildren(...ls0.map(b => {
     const on = b.k === libro, x = el('button', { type: 'button', className: 'lomo' + (on ? ' on' : ''), title: b.f }, el('b', { textContent: b.f }), el('span', { textContent: b.a }), el('i', { textContent: b.l.length }));
-    x.style.setProperty('--c', colorL(b.k)); x.style.setProperty('--w', Math.round(58 + Math.min(1, Math.sqrt(b.l.length / 40)) * 44) + 'px'); x.style.setProperty('--h', Math.round(225 + Math.min(1, b.f.length / 34) * 75) + 'px');
+    const f = fichas[b.k] || {}; x.style.setProperty('--c', f.c || colorL(b.k)); if (f.c) { x.classList.add('real'); x.style.setProperty('--a', f.a); }
+    if (f.i) { const g = el('img', { alt: '', className: 'foto' }); window.ponFoto(g, f.i); x.classList.add('propio'); x.append(g); } else if (f.p || f.o) { const g = el('img', { alt: '', className: 'arte', loading: 'lazy' }); g.onerror = () => g.remove(); if (f.p) window.ponFoto(g, f.p); else g.src = OLC(f.o, 'M'); x.insertBefore(g, x.lastChild); }
+    x.style.setProperty('--w', Math.round(58 + Math.min(1, Math.sqrt(b.l.length / 40)) * 44) + 'px'); x.style.setProperty('--h', Math.round(225 + Math.min(1, b.f.length / 34) * 75) + 'px');
     x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', `${b.f}${b.a ? ', ' + b.a : ''}: ${b.l.length} ${b.l.length === 1 ? 'fragmento' : 'fragmentos'}`);
     x.onclick = () => { libro = on ? null : b.k; pasaje = null; leTope = 60; pintaLec(); }; return x;
   }));
   const b = ls0.find(y => y.k === libro), de = b ? b.l : ls0.flatMap(y => y.l), r = pasaje ? de.filter(p => p.id === pasaje) : de.filter(p => !q || N.casa(p, q)).map((p, i) => [p, i]).sort(([x, i], [y, j]) => b ? i - j : (y.c || '').localeCompare(x.c || '') || i - j).map(x => x[0]);
   $('leT').textContent = pasaje ? 'Un pasaje al azar' : b ? b.f : q ? 'Lo que coincide' : 'Lo último que ha subrayado'; $('leA').textContent = pasaje ? '' : b ? [b.a, b.l.length + (b.l.length === 1 ? ' fragmento' : ' fragmentos')].filter(Boolean).join(' · ') : '';
-  $('leV').hidden = !b && !pasaje && !q; $('leR').hidden = !n; $('le').replaceChildren(...r.slice(0, leTope).map(p => recorte(p))); $('leM').hidden = r.length <= leTope;
+  pintaPortada(pasaje ? null : b); $('leV').hidden = !b && !pasaje && !q; $('leR').hidden = !n; $('le').replaceChildren(...r.slice(0, leTope).map(p => recorte(p))); $('leM').hidden = r.length <= leTope;
 }
 $('leB').oninput = () => { pasaje = null; leTope = 60; clearTimeout(tl); tl = setTimeout(pintaLec, 180); };
 $('leM').onclick = () => { leTope += 60; pintaLec(); };
 $('leV').onclick = () => { libro = pasaje = null; $('leB').value = ''; leTope = 60; pintaLec(); };
 $('leR').onclick = () => { const b = librosDe(), l = (libro === null ? b.flatMap(x => x.l) : b.find(x => x.k === libro)?.l || []).filter(p => p.id !== pasaje); if (!l.length) return; pasaje = alea(l).id; pintaLec(); };
 $('leF').onclick = () => $('pL').onclick();
+$('leO').onclick = async () => {
+  const b = librosDe().find(x => x.k === libro), f = b && fichas[b.k] || {}; if (!b) return; $('leO').disabled = true; sinPortada.delete(b.k);
+  try {
+    if (f.w && f.o) { const e = [...new Set((await edicionesOL(f.w)).sort((x, y) => y.es - x.es).map(x => x.o))], n = e[(e.indexOf(f.o) + 1) % e.length]; if (!n || n === f.o) toast('No hay otra portada de este libro.'); else await ponFicha(b.k, { o: n, p: undefined }); }
+    else { const n = await buscaPortada(b); await ponFicha(b.k, { ...n, p: undefined }); if (!n.o) toast('Open Library no tiene portada de este libro. Puede poner una foto suya.'); }
+    pintaLec(); buscaFichas();
+  } catch { toast('No se ha podido consultar Open Library.'); } $('leO').disabled = false;
+};
+/* La foto del lomo sustituye al compuesto; la de la portada sirve para componerlo. */
+for (const [id, c] of [['leIl', 'i'], ['leIp', 'p']]) $(id).onchange = async () => {
+  const k = libro, x = $(id).files[0]; $(id).value = ''; if (!x || !k) return; toast('Subiendo la foto…');
+  try { let y = x; if (c === 'i') { const m = await createImageBitmap(x); if (m.width > m.height) { const v = el('canvas', { width: m.height, height: m.width }), g = v.getContext('2d'); g.translate(m.height, 0); g.rotate(Math.PI / 2); g.drawImage(m, 0, 0); y = await new Promise(s => v.toBlob(s, 'image/jpeg', .9)); } } sinPortada.delete(k); await ponFicha(k, { [c]: (await assets.upload(await reduce(y))).id }); toast('Foto guardada.'); pintaLec(); buscaFichas(); } catch { toast('No se ha podido subir. Pruebe con un JPG o PNG.'); }
+};
 
 /* ---------- ideas ---------- */
 selec($('iE'), [['', 'Todos los estados'], ...EST.map(e => [e, e])]); selec($('iF'), [['', 'Todas las formas'], ...FOR.map(e => [e, e])]); $('iE').onchange = $('iF').onchange = () => pintaIdeas(1);
@@ -511,7 +566,7 @@ let dest = null, oye = false;
 function dictar(b, ta) { b.onclick = () => { if (oye) return dic.stop(); dest = ta; const p = dic.start(); b.textContent = 'Parar'; p.catch(e => { b.textContent = 'Dictar'; if (e.code === 'not_granted') { $('idM').hidden = $('dM').hidden = true; } }); }; }
 
 /* ---------- vistas ---------- */
-const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: pintaLec, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
+const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: () => { pintaLec(); setTimeout(buscaFichas, 400); }, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
 const vista = () => VIS[location.hash.slice(1)] ? location.hash.slice(1) : 'soltar';
 function pintar() { VIS[vista()](); }
 function ir() { guardaYa(); const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; const m = $('nav').querySelector('.on'); if (m) $('nav').scrollLeft = m.offsetLeft - $('nav').offsetLeft - 40; pintar(); }
@@ -533,7 +588,7 @@ const PASOS = [
   ['tablero', '#v-tablero .f', 'Tablero', 'Su corcho: mueva recortes, añada notas, enlace unos con otros y use plantillas. «Convertir en idea» recoge lo que haya. Funciona mejor en el ordenador.'],
   ['coleccion', '#bus', 'Colección', 'Todo lo guardado. Busque por palabra o filtre por tipo, tema o favoritas.'],
   ['coleccion', '#cop', 'Copia de seguridad', 'Descarga todo en un archivo. Además, sus datos están siempre en su hoja de Google, donde también puede escribir.'],
-  ['lecturas', '#leE', 'Lecturas', ['Sus libros, con lo que ha subrayado en cada uno. Pulse un lomo para abrirlo.', 'Lo del Kobo llega solo al sincronizar el lector.', 'Lo de papel, con «Foto de un libro».']],
+  ['lecturas', '#leE', 'Lecturas', ['Sus libros, con lo que ha subrayado en cada uno. Pulse un lomo para abrirlo.', 'Lo del Kobo llega solo al sincronizar el lector.', 'Lo de papel, con «Foto de un libro».', 'La portada se busca sola. También puede poner una foto de su lomo.']],
   ['ideas', '#iE', 'Ideas', 'Lo que ha ido guardando. Marque cada idea como semilla, en marcha o terminada, y decida su forma: texto, locución, pódcast, foto, vídeo o red social. «Escribir» la convierte en un texto.'],
   ['textos', '#txN', 'Textos', 'Aquí escribe la pieza entera, con la idea de partida y sus recortes al lado. Se guarda sola y puede conservar versiones para volver atrás.'],
   ['textos', '', 'Publicar en cada canal', ['Cada texto tiene una ficha para Substack, pódcast y YouTube, Reel y carrusel.', 'La IA adapta el texto a cada uno; usted lo corrige y lo copia.', 'Anote la fecha prevista y, después, el enlace. Lo pendiente sale al principio de «Textos».']],
@@ -583,7 +638,7 @@ function recorridoSolo(o) { if (o) ls.s('insp-recorrido', o.off ? 'no' : 'si'); 
   db.doc('ajustes/paseo').get().then(d => { if (d.exists) vistas = { ...(d.data().v || {}), ...vistas }; }).catch(() => {});
   lee('ideas', o => { ideas = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'ideas') pintaIdeas(); else if (vista() === 'textos') pintaTextos(); });
   fetch(INFORME, { cache: 'no-cache' }).then(r => r.json()).then(j => { informe = j; $('raU').textContent = 'Último informe automático: ' + corta(j.fecha) + '.'; novedadesSolas(); }).catch(() => {});
-  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
+  lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (o.libros) { fichas = o.libros; if (vista() === 'lecturas') pintaLec(); } if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
   lee('radar', o => { radar = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'radar') pintaRadar(); });
   lee('textos', lleganTextos); lee('versiones', o => { versiones = o; }); lee('canales', o => { canales = o; if (vista() === 'textos') pintaTextos(); });
   lee('tableros', o => { const n = {}; for (const [k, d] of Object.entries(o)) n[k] = tg[k] ? tabs[k] : JSON.parse(JSON.stringify(d)); for (const k in tg) if (tabs[k]) n[k] = tabs[k]; const igual = JSON.stringify(n) === JSON.stringify(tabs); tabs = n; if (!igual && vista() === 'tablero' && !tg[tb]) pintaTab(); });
