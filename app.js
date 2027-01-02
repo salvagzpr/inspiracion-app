@@ -21,6 +21,7 @@ function rehacer() {
   P = new Map();
   for (const [l, d] of Object.entries(lotes)) for (const [id, p] of Object.entries(d.items || {})) if (!p.del) P.set(id, { ...p, id, l });
   for (const [id, p] of Object.entries(sueltas)) P.set(id, { ...p, id });
+  for (const p of P.values()) if (p.t === 'fragmento' && !(p.g || []).length) p.g = N.temasDe(p.x || ''); /* los que llegan solos del lector vienen sin temas */
   todas = [...P.values()]; ix = N.indice(todas); $('aviso').hidden = todas.length > 0;
   if (listo.l && listo.p && !todas.length) $('aviso').textContent = 'La colección está vacía. Pulse «Añadir pieza» para empezar.';
   pintar();
@@ -33,7 +34,7 @@ async function nuevaIdea(x, p, via) { if (!x.trim() && !p.length) { toast('Escri
 
 /* ---------- recortes ---------- */
 const imagen = p => { const i = el('img', { alt: p.x || 'Foto' }); window.ponFoto(i, p.img); return i; };
-const pie = p => [p.a, p.f, p.pg && 'p. ' + p.pg].filter(Boolean).join(' · ');
+const pie = p => [p.a, p.f, p.pg && (/^[\divxlc]+([-–,. ]+\d+)*$/i.test(p.pg) ? 'p. ' : '') + p.pg].filter(Boolean).join(' · ');
 function resalta(nodo, texto, comunes) {
   if (!comunes || !comunes.length) { nodo.textContent = texto; return; }
   for (const t of texto.split(/([\p{L}\p{N}]+)/u)) nodo.append(t && comunes.includes(N.raizDe(N.norm(t))) ? el('mark', { textContent: t }) : t);
@@ -286,6 +287,34 @@ $('bus').oninput = () => { tope = 60; clearTimeout(ti); ti = setTimeout(pintaCol
 $('fF').onclick = () => { soloF = !soloF; $('fF').setAttribute('aria-pressed', soloF); $('fF').className = soloF ? 'p' : ''; pintaCol(); };
 $('cop').onclick = async () => { if (!desc) return toast('Las descargas no están disponibles aquí.'); try { await desc.save({ filename: 'inspiracion-' + hoy() + '.json', data: JSON.stringify({ fecha: hoy(), piezas: todas, ideas, radar, tableros: tabs, textos, versiones, publicaciones: canales }, null, 1) }); } catch { toast('No se ha guardado la copia.'); } };
 
+/* ---------- lecturas: los fragmentos, por libro ---------- */
+const LOMO = ['#ff7a63', '#ffe81f', '#62c8e0', '#ff8fe0', '#8ff0d0', '#ff9a1f', '#b9a8f5', '#9fd0ff'], SINL = 'Sin libro'; let libro = null, leTope = 60, pasaje = null, tl = 0;
+const claveL = f => N.norm(f || '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function librosDe() {
+  const m = new Map();
+  for (const p of todas) { if (p.t !== 'fragmento') continue; const k = claveL(p.f); if (!m.has(k)) m.set(k, { k, f: p.f || SINL, a: '', l: [], u: '' }); const b = m.get(k); b.l.push(p); if (!b.a && p.a) b.a = p.a; if ((p.c || '') > b.u) b.u = p.c; }
+  return [...m.values()].sort((a, b) => !a.k - !b.k || b.u.localeCompare(a.u) || a.f.localeCompare(b.f));
+}
+const colorL = k => { let n = 7; for (const c of k) n = (n * 31 + c.codePointAt(0)) >>> 0; return LOMO[n % LOMO.length]; };
+function pintaLec() {
+  const ls0 = librosDe(), q = $('leB').value.trim(), n = ls0.reduce((m, b) => m + b.l.length, 0); if (libro !== null && !ls0.some(b => b.k === libro)) libro = null;
+  $('leN').textContent = n ? `${n} ${n === 1 ? 'fragmento' : 'fragmentos'} de ${ls0.length} ${ls0.length === 1 ? 'libro' : 'libros'}` : 'Aún no hay fragmentos. Haga una foto a un libro subrayado o sincronice el Kobo.';
+  $('leE').replaceChildren(...ls0.map(b => {
+    const on = b.k === libro, x = el('button', { type: 'button', className: 'lomo' + (on ? ' on' : ''), title: b.f }, el('b', { textContent: b.f }), el('span', { textContent: b.a }), el('i', { textContent: b.l.length }));
+    x.style.setProperty('--c', colorL(b.k)); x.style.setProperty('--w', Math.round(58 + Math.min(1, Math.sqrt(b.l.length / 40)) * 44) + 'px'); x.style.setProperty('--h', Math.round(225 + Math.min(1, b.f.length / 34) * 75) + 'px');
+    x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', `${b.f}${b.a ? ', ' + b.a : ''}: ${b.l.length} ${b.l.length === 1 ? 'fragmento' : 'fragmentos'}`);
+    x.onclick = () => { libro = on ? null : b.k; pasaje = null; leTope = 60; pintaLec(); }; return x;
+  }));
+  const b = ls0.find(y => y.k === libro), de = b ? b.l : ls0.flatMap(y => y.l), r = pasaje ? de.filter(p => p.id === pasaje) : de.filter(p => !q || N.casa(p, q)).map((p, i) => [p, i]).sort(([x, i], [y, j]) => b ? i - j : (y.c || '').localeCompare(x.c || '') || i - j).map(x => x[0]);
+  $('leT').textContent = pasaje ? 'Un pasaje al azar' : b ? b.f : q ? 'Lo que coincide' : 'Lo último que ha subrayado'; $('leA').textContent = pasaje ? '' : b ? [b.a, b.l.length + (b.l.length === 1 ? ' fragmento' : ' fragmentos')].filter(Boolean).join(' · ') : '';
+  $('leV').hidden = !b && !pasaje && !q; $('leR').hidden = !n; $('le').replaceChildren(...r.slice(0, leTope).map(p => recorte(p))); $('leM').hidden = r.length <= leTope;
+}
+$('leB').oninput = () => { pasaje = null; leTope = 60; clearTimeout(tl); tl = setTimeout(pintaLec, 180); };
+$('leM').onclick = () => { leTope += 60; pintaLec(); };
+$('leV').onclick = () => { libro = pasaje = null; $('leB').value = ''; leTope = 60; pintaLec(); };
+$('leR').onclick = () => { const b = librosDe(), l = (libro === null ? b.flatMap(x => x.l) : b.find(x => x.k === libro)?.l || []).filter(p => p.id !== pasaje); if (!l.length) return; pasaje = alea(l).id; pintaLec(); };
+$('leF').onclick = () => $('pL').onclick();
+
 /* ---------- ideas ---------- */
 selec($('iE'), [['', 'Todos los estados'], ...EST.map(e => [e, e])]); selec($('iF'), [['', 'Todas las formas'], ...FOR.map(e => [e, e])]); $('iE').onchange = $('iF').onchange = () => pintaIdeas(1);
 function pintaIdeas(fz) {
@@ -482,10 +511,10 @@ let dest = null, oye = false;
 function dictar(b, ta) { b.onclick = () => { if (oye) return dic.stop(); dest = ta; const p = dic.start(); b.textContent = 'Parar'; p.catch(e => { b.textContent = 'Dictar'; if (e.code === 'not_granted') { $('idM').hidden = $('dM').hidden = true; } }); }; }
 
 /* ---------- vistas ---------- */
-const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
+const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: pintaLec, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
 const vista = () => VIS[location.hash.slice(1)] ? location.hash.slice(1) : 'soltar';
 function pintar() { VIS[vista()](); }
-function ir() { guardaYa(); const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; pintar(); }
+function ir() { guardaYa(); const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; const m = $('nav').querySelector('.on'); if (m) $('nav').scrollLeft = m.offsetLeft - $('nav').offsetLeft - 40; pintar(); }
 addEventListener('hashchange', ir); ir();
 
 /* ---------- recorrido guiado ---------- */
@@ -504,6 +533,7 @@ const PASOS = [
   ['tablero', '#v-tablero .f', 'Tablero', 'Su corcho: mueva recortes, añada notas, enlace unos con otros y use plantillas. «Convertir en idea» recoge lo que haya. Funciona mejor en el ordenador.'],
   ['coleccion', '#bus', 'Colección', 'Todo lo guardado. Busque por palabra o filtre por tipo, tema o favoritas.'],
   ['coleccion', '#cop', 'Copia de seguridad', 'Descarga todo en un archivo. Además, sus datos están siempre en su hoja de Google, donde también puede escribir.'],
+  ['lecturas', '#leE', 'Lecturas', ['Sus libros, con lo que ha subrayado en cada uno. Pulse un lomo para abrirlo.', 'Lo del Kobo llega solo al sincronizar el lector.', 'Lo de papel, con «Foto de un libro».']],
   ['ideas', '#iE', 'Ideas', 'Lo que ha ido guardando. Marque cada idea como semilla, en marcha o terminada, y decida su forma: texto, locución, pódcast, foto, vídeo o red social. «Escribir» la convierte en un texto.'],
   ['textos', '#txN', 'Textos', 'Aquí escribe la pieza entera, con la idea de partida y sus recortes al lado. Se guarda sola y puede conservar versiones para volver atrás.'],
   ['textos', '', 'Publicar en cada canal', ['Cada texto tiene una ficha para Substack, pódcast y YouTube, Reel y carrusel.', 'La IA adapta el texto a cada uno; usted lo corrige y lo copia.', 'Anote la fecha prevista y, después, el enlace. Lo pendiente sale al principio de «Textos».']],
