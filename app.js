@@ -115,7 +115,7 @@ const JUE = {
   voz: ['Voz', 'Un texto para locutar, con personaje e intención.', () => 1, () => 'Dígalo como ' + alea(VOZ[0]) + ', ' + alea(VOZ[1]) + '. ' + alea(VOZ[2]) + '.'],
   tema: ['Un tema', 'Varias miradas sobre un mismo asunto.', () => 4, () => '']
 };
-let vistas = {}, tv, modo = 'cruce', mesa = [], fijas = new Set(), t0 = 0;
+let enGrupo = ls.g('insp-grupo') === '1', vistas = {}, tv, modo = 'cruce', mesa = [], fijas = new Set(), t0 = 0;
 $('fuerte').checked = ls.g('insp-fuerte') === '1';
 const bolsa = () => todas.filter(p => ($('fuerte').checked || !p.s) && (modo === 'palabras' ? p.t === 'palabra' : modo === 'giro' ? /frase/.test(p.t) : modo === 'voz' ? ['frase', 'chiste', 'fragmento', 'blog y pódcast'].includes(p.t) && (p.x || '').length > 60 : p.t !== 'palabra'));
 function tirar(nuevo) {
@@ -138,6 +138,8 @@ function tirar(nuevo) {
   $('cons').textContent = c; t0 = Date.now(); pintaJuego();
 }
 function pintaJuego() {
+  $('juQ').replaceChildren(...[['A solas', false], ['En grupo', true]].map(([t, g]) => { const b = boton(t, () => { enGrupo = g; ls.s('insp-grupo', g ? '1' : '0'); pintaJuego(); }, g === enGrupo ? 'on' : ''); b.setAttribute('aria-pressed', g === enGrupo); return b; }));
+  $('juS').hidden = enGrupo; $('grp').hidden = !enGrupo; if (enGrupo) return pintaGrupo();
   $('juT').textContent = JUE[modo][0]; $('juD').innerHTML = ''; $('juD').append(el('span', { textContent: JUE[modo][1], style: 'background:var(--bg)' }));
   $('modos').replaceChildren(...Object.entries(JUE).map(([k, j]) => { const b = el('button', { type: 'button', textContent: j[0], className: k === modo ? 'p' : '' }); b.onclick = () => { modo = k; tirar(true); }; return b; }));
   if (!mesa.length && bolsa().length && modo !== 'carta') return tirar();
@@ -285,7 +287,7 @@ function pintaCol() {
 }
 $('bus').oninput = () => { tope = 60; clearTimeout(ti); ti = setTimeout(pintaCol, 180); }; $('fT').onchange = $('fG').onchange = () => { tope = 60; pintaCol(); }; $('vm').onclick = () => { tope += 60; pintaCol(); };
 $('fF').onclick = () => { soloF = !soloF; $('fF').setAttribute('aria-pressed', soloF); $('fF').className = soloF ? 'p' : ''; pintaCol(); };
-$('cop').onclick = async () => { if (!desc) return toast('Las descargas no están disponibles aquí.'); try { await desc.save({ filename: 'inspiracion-' + hoy() + '.json', data: JSON.stringify({ fecha: hoy(), piezas: todas, ideas, radar, tableros: tabs, textos, versiones, publicaciones: canales }, null, 1) }); } catch { toast('No se ha guardado la copia.'); } };
+$('cop').onclick = async () => { if (!desc) return toast('Las descargas no están disponibles aquí.'); try { await desc.save({ filename: 'inspiracion-' + hoy() + '.json', data: JSON.stringify({ fecha: hoy(), piezas: todas, ideas, radar, tableros: tabs, textos, versiones, publicaciones: canales, porver, grupo }, null, 1) }); } catch { toast('No se ha guardado la copia.'); } };
 
 /* ---------- lecturas: los fragmentos, por libro ---------- */
 const LOMO = ['#ff7a63', '#ffe81f', '#62c8e0', '#ff8fe0', '#8ff0d0', '#ff9a1f', '#b9a8f5', '#9fd0ff'], SINL = 'Sin libro'; let libro = null, leTope = 60, pasaje = null, tl = 0;
@@ -337,6 +339,7 @@ function pintaPortada(b) {
   const l = f.p || String(f.o); if (z.dataset.l === l) return; z.dataset.l = l; z.alt = 'Portada de ' + b.f; z.onerror = () => z.hidden = true; if (f.p) window.ponFoto(z, f.p); else z.src = OLC(f.o, 'L');
 }
 function pintaLec() {
+  pintaFuera();
   const ls0 = librosDe(), q = $('leB').value.trim(), n = ls0.reduce((m, b) => m + b.l.length, 0); if (libro !== null && !ls0.some(b => b.k === libro)) libro = null;
   $('leN').textContent = n ? `${n} ${n === 1 ? 'fragmento' : 'fragmentos'} de ${ls0.length} ${ls0.length === 1 ? 'libro' : 'libros'}` : 'Aún no hay fragmentos. Haga una foto a un libro subrayado o sincronice el Kobo.';
   $('leE').replaceChildren(...ls0.map(b => {
@@ -369,6 +372,69 @@ for (const [id, c] of [['leIl', 'i'], ['leIp', 'p']]) $(id).onchange = async () 
   const k = libro, x = $(id).files[0]; $(id).value = ''; if (!x || !k) return; toast('Subiendo la foto…');
   try { let y = x; if (c === 'i') { const m = await createImageBitmap(x); if (m.width > m.height) { const v = el('canvas', { width: m.height, height: m.width }), g = v.getContext('2d'); g.translate(m.height, 0); g.rotate(Math.PI / 2); g.drawImage(m, 0, 0); y = await new Promise(s => v.toBlob(s, 'image/jpeg', .9)); } } sinPortada.delete(k); await ponFicha(k, { [c]: (await assets.upload(await reduce(y))).id }); toast('Foto guardada.'); pintaLec(); buscaFichas(); } catch { toast('No se ha podido subir. Pruebe con un JPG o PNG.'); }
 };
+
+/* ---------- por ver, y libros fuera de Goodreads ---------- */
+/* Pestaña «Por ver», aparte de «Piezas» para que los títulos no entren en los juegos ni en las afinidades. Los de clase «libro» salen en Lecturas. */
+const CLV = { programa: ['Programas', '#ffe81f'], serie: ['Series', '#62c8e0'], teatro: ['Teatro', '#ff7a63'], pintura: ['Pintura', '#8ff0d0'], cine: ['Cine, por explorar', '#ff8fe0'], otro: ['Otros', '#e6d3b8'] };
+let porver = {}, pvClase = '', pvVistas = false, pvUna = null;
+const ponPV = (id, d) => { porver = { ...porver, [id]: d }; return guardar(() => db.doc('porver/' + id).set(sinId(d))); };
+const giro = (id, g) => { let n = 7; for (const c of id) n = (n * 31 + c.codePointAt(0)) >>> 0; n = Math.imul(n ^ n >>> 15, 2654435761) >>> 0; return ((n >>> 8) % 1000 / 500 - 1) * g + 'deg'; };
+const pintaPV = () => { if (vista() === 'porver') pintaPorver(); else if (vista() === 'lecturas') pintaFuera(); };
+async function quitaDe(c, id, d, n) { if (await guardar(() => db.doc(c + '/' + id).delete())) toast(n, () => guardar(() => db.doc(c + '/' + id).set(sinId(d)))); }
+const campo = (t, v, o = {}) => { const i = el(o.area ? 'textarea' : 'input', { value: v || '', ...(o.area ? { rows: o.area } : {}) }); return [i, el('label', { textContent: t }, i)]; };
+function editaPV(id, d) {
+  const lib = d.k === 'libro', s = el('select'), [t, lt] = campo('Título', d.t), [au, la] = campo('Autor', d.a), [n, ln] = campo('Nota', d.n, { area: 2 }), [u, lu] = campo('Enlace', d.u), [o, lo] = campo('Su opinión', d.o, { area: 3 }), e = el('p', { className: 's', style: 'margin:0' }); e.setAttribute('role', 'alert');
+  if (!lib) selec(s, Object.entries(CLV).map(([k, v]) => [k, v[0]]), d.k);
+  const v = ventana(d.t ? 'Editar' : 'Añadir libro', lt, lib ? la : el('label', { textContent: 'Clase' }, s), ln, lu, lo, e, el('div', { className: 'f' }, boton('Guardar', async () => {
+    if (!t.value.trim()) { e.textContent = 'Falta el título.'; return; } if (u.value.trim() && !/^https?:\/\//.test(u.value.trim())) { e.textContent = 'El enlace debe empezar por https://'; return; }
+    if (await ponPV(id, { ...d, t: t.value.trim(), k: lib ? 'libro' : s.value, a: au.value.trim(), n: n.value.trim(), u: u.value.trim(), o: o.value.trim() })) { v.close(); pintaPV(); }
+  }, 'p'), boton('Cancelar', () => v.close()), d.t ? boton('Eliminar', () => { v.close(); quitaDe('porver', id, d, 'Eliminado.'); }) : null));
+}
+function yaVisto(id, d) {
+  const [o, lo] = campo('¿Qué le ha parecido? (opcional)', d.o, { area: 3 }), fin = async idea => { const y = { ...d, e: 'visto', d: hoy(), o: o.value.trim() }; v.onclose = () => v.remove(); v.close(); if (await ponPV(id, y)) { pintaPV(); if (idea) sacaIdea(y); else toast('Hecho. Está en «' + (d.k === 'libro' ? 'Leídos' : 'Ya vistas') + '».', async () => { await ponPV(id, d); pintaPV(); }); } };
+  const v = ventana(d.t, lo, el('div', { className: 'f' }, boton('Guardar', () => fin(), 'p'), boton('Guardar y sacar una idea', () => fin(true)), boton('Cancelar', () => v.close()))); v.onclose = () => { v.remove(); pintaPV(); };
+}
+const sacaIdea = d => nuevaIdea('Sobre «' + d.t + '»' + (d.o ? ': ' + d.o : ''), [], 'Por ver');
+function pintaPorver() {
+  const l = Object.entries(porver).filter(([, d]) => d.k !== 'libro'), ve = l.filter(([, d]) => !!d.e === pvVistas), cl = d => CLV[d.k] ? d.k : 'otro', n = k => ve.filter(([, d]) => cl(d) === k).length;
+  if (pvClase && !n(pvClase)) pvClase = ''; if (!$('pvC').options.length) selec($('pvC'), Object.entries(CLV).map(([k, v]) => [k, v[0]]), ls.g('insp-porver') || 'programa');
+  $('pvK').replaceChildren(...[['', 'Todo', ve.length], ...Object.entries(CLV).map(([k, v]) => [k, v[0], n(k)])].filter(x => !x[0] || x[2]).map(([k, t, c]) => boton(t + ' (' + c + ')', () => { pvClase = k; pvUna = null; pintaPorver(); }, k === pvClase ? 'p' : '')));
+  $('pvV').className = pvVistas ? 'p' : ''; $('pvV').setAttribute('aria-pressed', pvVistas); $('pvA').hidden = pvVistas || !ve.length; $('pvA').textContent = pvUna ? 'Otra al azar' : 'Elegir una al azar';
+  if (pvUna && !ve.some(([i]) => i === pvUna)) pvUna = null; const r = ve.filter(([i, d]) => pvUna ? i === pvUna : !pvClase || cl(d) === pvClase).sort(([x, a], [y, b]) => pvVistas ? (b.d || '').localeCompare(a.d || '') : (b.c || '').localeCompare(a.c || '') || parseFloat(giro(x, 1)) - parseFloat(giro(y, 1)) || x.localeCompare(y)); /* mezcladas, pero siempre en el mismo orden */
+  $('pvL').replaceChildren(...(r.length ? r.map(([id, d]) => {
+    const g = boton(d.e ? 'Devolver' : d.k === 'cine' ? 'Explorado' : 'Visto', () => { if (d.e) return ponPV(id, { ...d, e: '', d: '' }).then(pintaPV); x.classList.add('rota'); setTimeout(() => yaVisto(id, d), 380); });
+    g.setAttribute('aria-label', g.textContent + ': ' + d.t);
+    const x = el('article', { className: 'ent' + (d.e ? ' vista' : '') }, el('div', {}, el('span', { className: 'k', textContent: CLV[cl(d)][0] + (d.d ? ' · ' + corta(d.d) : '') }), el('h3', { textContent: d.t }), d.n ? el('p', { textContent: d.n }) : null, d.o ? el('p', { textContent: '«' + d.o + '»' }) : null, /^https?:\/\//.test(d.u || '') ? el('a', { href: d.u, target: '_blank', rel: 'noopener', textContent: 'Abrir enlace' }) : null, el('div', { className: 'f' }, boton('Editar', () => editaPV(id, d)), boton('Sacar una idea', () => sacaIdea(d)))), g);
+    const z = d.t.length; x.style.setProperty('--c', CLV[cl(d)][1]); x.style.setProperty('--w', Math.min(430, 230 + z * 6) + 'px'); x.style.setProperty('--h', (z < 14 ? 32 : z < 28 ? 26 : 21) + 'px'); x.style.setProperty('--r', giro(id, .9)); return x;
+  }) : [el('p', { textContent: pvVistas ? 'Todavía no ha marcado nada como visto.' : 'No queda nada pendiente. Añada algo arriba.' })]), pvUna ? boton('Ver todo', () => { pvUna = null; pintaPorver(); }) : '');
+}
+$('pvF').onsubmit = async e => { e.preventDefault(); const t = $('pvT').value.trim(), k = $('pvC').value; if (!t) return $('pvT').focus(); ls.s('insp-porver', k); if (await ponPV(nid(), { t, k, c: hoy() })) { $('pvT').value = ''; pvVistas = false; pvUna = null; pvClase = ''; pintaPorver(); } };
+$('pvV').onclick = () => { pvVistas = !pvVistas; pvUna = null; pintaPorver(); };
+$('pvA').onclick = () => { const l = Object.entries(porver).filter(([i, d]) => d.k !== 'libro' && !d.e && i !== pvUna && (!pvClase || (CLV[d.k] ? d.k : 'otro') === pvClase)); if (l.length) pvUna = alea(l)[0]; pintaPorver(); };
+function pintaFuera() {
+  const l = Object.entries(porver).filter(([, d]) => d.k === 'libro').sort(([, a], [, b]) => a.t.localeCompare(b.t)); $('lfN').textContent = 'Libros que no están en Goodreads (' + l.length + ')';
+  const fila = ([id, d]) => el('div', { className: 'lf' }, el('div', {}, el('b', { textContent: d.t }), el('div', { className: 's', textContent: [d.a, d.n, d.o && '«' + d.o + '»'].filter(Boolean).join(' · ') }), /^https?:\/\//.test(d.u || '') ? el('a', { href: d.u, target: '_blank', rel: 'noopener', textContent: 'Abrir enlace', style: 'color:inherit' }) : null), d.e ? null : boton('Leído', () => yaVisto(id, d)), boton('Editar', () => editaPV(id, d)));
+  $('lfL').replaceChildren(...[['Por leer', x => !x.e], ['Leídos', x => x.e]].map(([t, f]) => { const r = l.filter(([, d]) => f(d)); return el('div', {}, el('h3', { textContent: t }), ...(r.length ? r.map(fila) : [el('p', { className: 's', textContent: 'Ninguno.' })])); }));
+}
+$('lfA').onclick = () => editaPV(nid(), { k: 'libro', c: hoy() });
+
+/* ---------- jugar en grupo: una baraja de juegos ---------- */
+const BLO = { dibujo: ['Dibujo e improvisación', '✎', '#ff8fe0', '#b0006f'], beber: ['Beber', '♥', '#ff9a1f', '#c4001d'], cartas: ['Cartas y mesa', '♠', '#62c8e0', '#111'] };
+let grupo = {}, grB = '', grU = null;
+const ponGr = (id, d) => { grupo = { ...grupo, [id]: d }; return guardar(() => db.doc('grupo/' + id).set(sinId(d))); }, blo = d => BLO[d.k] ? d.k : 'dibujo', falta = d => !d.x || /completar/.test(d.e || '');
+function naipe(id, d, f) { const b = boton('', f, 'naipe' + (id === grU ? ' on' : '')), q = BLO[blo(d)]; b.append(el('span', { textContent: d.t }), falta(d) ? el('small', { textContent: 'Reglas por completar' }) : ''); b.style.setProperty('--c', q[2]); b.style.setProperty('--t', q[3]); b.style.setProperty('--p', '"' + q[1] + '"'); b.style.setProperty('--r', giro(id, 2.4)); return b; }
+function editaGr(id, d) {
+  const s = el('select'), [t, lt] = campo('Juego', d.t), [x, lx] = campo('Reglas', d.x, { area: 8 }), [mi, m] = marca('Faltan reglas por completar', d.e), e = el('p', { className: 's', style: 'margin:0' }); e.setAttribute('role', 'alert'); selec(s, Object.entries(BLO).map(([k, v]) => [k, v[0]]), blo(d));
+  const v = ventana(d.t ? 'Editar juego' : 'Añadir juego', lt, el('label', { textContent: 'Bloque' }, s), lx, m, e, el('div', { className: 'f' }, boton('Guardar', async () => { if (!t.value.trim()) { e.textContent = 'Falta el nombre.'; return; } if (await ponGr(id, { ...d, t: t.value.trim(), k: s.value, x: x.value.trim(), e: mi.checked ? 'por completar' : '' })) { v.close(); grU = id; pintaJuego(); } }, 'p'), boton('Cancelar', () => v.close()), d.t ? boton('Eliminar', () => { v.close(); grU = null; quitaDe('grupo', id, d, 'Juego eliminado.'); }) : null));
+}
+function pintaGrupo() {
+  const l = Object.entries(grupo), r = l.filter(([, d]) => !grB || blo(d) === grB).sort(([x, a], [y, b]) => Object.keys(BLO).indexOf(blo(a)) - Object.keys(BLO).indexOf(blo(b)) || x.localeCompare(y)), u = grupo[grU];
+  const azar = () => { const c = r.filter(([i]) => i !== grU); if (c.length) grU = alea(c)[0]; pintaGrupo(); $('grC').scrollIntoView({ block: 'nearest' }); };
+  $('juT').textContent = 'Jugar en grupo'; $('juD').replaceChildren(el('span', { textContent: 'Una baraja de juegos para cuando haya gente. Elija una carta o saque una al azar.', style: 'background:var(--bg)' }));
+  $('modos').replaceChildren(...[['', 'Todos'], ...Object.entries(BLO).map(([k, v]) => [k, v[0]])].map(([k, t]) => boton(t, () => { grB = k; grU = null; pintaGrupo(); }, k === grB ? 'p' : '')), boton('Sacar carta', azar, 'p'), boton('Añadir juego', () => editaGr(nid(), { k: grB || 'dibujo', c: hoy() })));
+  const z = $('grC'), firma = u ? grU + JSON.stringify(u) : ''; z.hidden = !u; if (u && z.dataset.f !== firma) z.replaceChildren(naipe('', u, () => editaGr(grU, u)), el('div', {}, el('h3', { textContent: u.t }), el('p', { className: 'regla', textContent: u.x || 'Solo está el nombre. Pulse «Editar» y escriba las reglas.' }), u.x && falta(u) ? el('p', { textContent: 'Faltan reglas por completar.', style: 'font-weight:600' }) : null, el('div', { className: 'f' }, boton('Editar', () => editaGr(grU, grupo[grU])), boton('Recoger', () => { grU = null; pintaGrupo(); })))); z.dataset.f = firma;
+  $('grM').replaceChildren(...(r.length ? r.map(([id, d]) => naipe(id, d, () => { grU = id; pintaGrupo(); $('grC').scrollIntoView({ block: 'nearest' }); })) : [el('p', { textContent: 'Aún no hay juegos en este bloque.' })]));
+}
 
 /* ---------- ideas ---------- */
 selec($('iE'), [['', 'Todos los estados'], ...EST.map(e => [e, e])]); selec($('iF'), [['', 'Todas las formas'], ...FOR.map(e => [e, e])]); $('iE').onchange = $('iF').onchange = () => pintaIdeas(1);
@@ -566,7 +632,7 @@ let dest = null, oye = false;
 function dictar(b, ta) { b.onclick = () => { if (oye) return dic.stop(); dest = ta; const p = dic.start(); b.textContent = 'Parar'; p.catch(e => { b.textContent = 'Dictar'; if (e.code === 'not_granted') { $('idM').hidden = $('dM').hidden = true; } }); }; }
 
 /* ---------- vistas ---------- */
-const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: pintaLec, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
+const VIS = { soltar: pintaSoltar, radar: pintaRadar, jugar: pintaJuego, tablero: pintaTab, coleccion: pintaCol, lecturas: pintaLec, porver: pintaPorver, ideas: () => pintaIdeas(), textos: () => pintaTextos() };
 const vista = () => VIS[location.hash.slice(1)] ? location.hash.slice(1) : 'soltar';
 function pintar() { VIS[vista()](); }
 function ir() { guardaYa(); const v = vista(); for (const k in VIS) $('v-' + k).hidden = k !== v; for (const a of $('nav').children) a.className = a.hash === '#' + v ? 'on' : ''; const m = $('nav').querySelector('.on'); if (m) $('nav').scrollLeft = m.offsetLeft - $('nav').offsetLeft - 40; pintar(); }
@@ -583,12 +649,13 @@ const PASOS = [
   ['soltar', '#mas', 'Añadir pieza', ['Escribir, dictar o pegar una pieza, o varias a la vez.', '«Foto de un libro»: copia lo que haya subrayado en papel.', '«Importar de Kobo»: trae los subrayados del lector, desde el ordenador.', 'Tipo «foto»: guarda una imagen suya.']],
   ['radar', '#ral .ra', 'Radar', 'Efemérides, tendencias y conversaciones que puede aprovechar, con su fecha y una propuesta. De cada una puede sacar una idea o ver qué piezas suyas encajan. También puede descartarla.'],
   ['radar', '#raC', 'Novedades', 'Cada lunes GitHub reúne datos de varios países. La primera vez que abra la aplicación después, la IA elige algunos y los redacta. Con este botón pide más. Compruebe las fechas antes de publicar.'],
-  ['jugar', '#modos', 'Jugar', 'Diez formas de cruzar piezas cuando no sale nada: cruces, retos, cadenas, paseos y ejercicios de voz. Pulse una y después «Otra tirada».'],
+  ['jugar', '#modos', 'Jugar', 'Diez formas de cruzar piezas cuando no sale nada: cruces, retos, cadenas, paseos y ejercicios de voz. Pulse una y después «Otra tirada». Arriba, «En grupo» abre una baraja de juegos para cuando haya gente.'],
   ['jugar', '#juN', 'Lo que salga del juego', 'Escríbalo aquí mismo. Después puede guardarlo como idea o llevar las piezas al tablero.'],
   ['tablero', '#v-tablero .f', 'Tablero', 'Su corcho: mueva recortes, añada notas, enlace unos con otros y use plantillas. «Convertir en idea» recoge lo que haya. Funciona mejor en el ordenador.'],
   ['coleccion', '#bus', 'Colección', 'Todo lo guardado. Busque por palabra o filtre por tipo, tema o favoritas.'],
   ['coleccion', '#cop', 'Copia de seguridad', 'Descarga todo en un archivo. Además, sus datos están siempre en su hoja de Google, donde también puede escribir.'],
   ['lecturas', '#leE', 'Lecturas', ['Sus libros, con lo que ha subrayado en cada uno. Pulse un lomo para abrirlo.', 'Lo del Kobo llega solo al sincronizar el lector.', 'Lo de papel, con «Foto de un libro».', 'La portada se busca sola. También puede poner una foto de su lomo.']],
+  ['porver', '#pvF', 'Por ver', ['Programas, series, teatro, pintura y nombres de cine pendientes.', 'Arranque el resguardo cuando lo vea y, si quiere, anote su opinión o saque una idea.', 'Los libros que no están en Goodreads se guardan en «Lecturas».']],
   ['ideas', '#iE', 'Ideas', 'Lo que ha ido guardando. Marque cada idea como semilla, en marcha o terminada, y decida su forma: texto, locución, pódcast, foto, vídeo o red social. «Escribir» la convierte en un texto.'],
   ['textos', '#txN', 'Textos', 'Aquí escribe la pieza entera, con la idea de partida y sus recortes al lado. Se guarda sola y puede conservar versiones para volver atrás.'],
   ['textos', '', 'Publicar en cada canal', ['Cada texto tiene una ficha para Substack, pódcast y YouTube, Reel y carrusel.', 'La IA adapta el texto a cada uno; usted lo corrige y lo copia.', 'Anote la fecha prevista y, después, el enlace. Lo pendiente sale al principio de «Textos».']],
@@ -605,7 +672,7 @@ function colocaPaso() {
   c.style.left = Math.max(m, x) + 'px'; c.style.top = Math.max(m, y) + 'px';
 }
 async function pintaPaso() {
-  const [v, q, t, x] = PASOS[paso], yo = paso; if (vista() !== v) location.hash = v;
+  const [v, q, t, x] = PASOS[paso], yo = paso; if (v === 'jugar' && enGrupo) { enGrupo = false; pintaJuego(); } if (vista() !== v) location.hash = v;
   $('recN').textContent = 'Paso ' + (paso + 1) + ' de ' + PASOS.length; $('recT').textContent = t; $('recX').replaceChildren(Array.isArray(x) ? el('ul', {}, ...x.map(l => el('li', { textContent: l }))) : el('p', { textContent: x }));
   $('recB').hidden = !paso; $('recS').textContent = paso === PASOS.length - 1 ? 'Empezar' : 'Siguiente'; $('recF').hidden = paso === PASOS.length - 1;
   await new Promise(r => setTimeout(r, 80)); if (yo !== paso || !$('rec').open) return;
@@ -640,6 +707,7 @@ function recorridoSolo(o) { if (o) ls.s('insp-recorrido', o.off ? 'no' : 'si'); 
   fetch(INFORME, { cache: 'no-cache' }).then(r => r.json()).then(j => { informe = j; $('raU').textContent = 'Último informe automático: ' + corta(j.fecha) + '.'; novedadesSolas(); }).catch(() => {});
   lee('ajustes', (o, s) => { ajRadar = o.radar || ajRadar; if (o.libros) fichas = o.libros; if (!s.metadata.fromCache) fichasListas = true; if (vista() === 'lecturas') pintaLec(); if (!s.metadata.fromCache) { recorridoSolo(o.recorrido); radarListo = true; setTimeout(novedadesSolas, 1500); } });
   lee('radar', o => { radar = Object.entries(o).map(([id, d]) => ({ ...d, id })); if (vista() === 'radar') pintaRadar(); });
+  lee('porver', o => { porver = o; pintaPV(); }); lee('grupo', o => { grupo = o; if (vista() === 'jugar' && enGrupo) pintaJuego(); });
   lee('textos', lleganTextos); lee('versiones', o => { versiones = o; }); lee('canales', o => { canales = o; if (vista() === 'textos') pintaTextos(); });
   lee('tableros', o => { const n = {}; for (const [k, d] of Object.entries(o)) n[k] = tg[k] ? tabs[k] : JSON.parse(JSON.stringify(d)); for (const k in tg) if (tabs[k]) n[k] = tabs[k]; const igual = JSON.stringify(n) === JSON.stringify(tabs); tabs = n; if (!igual && vista() === 'tablero' && !tg[tb]) pintaTab(); });
 })();

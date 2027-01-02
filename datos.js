@@ -5,7 +5,7 @@ const G = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { ret
 let nuevo = null, quieto = ''; // quieto: aviso que queda cuando no hay nada pendiente
 const m = location.hash.match(/^#enlace=(.+)$/);
 if (m) { const [u, k] = decodeURIComponent(m[1]).split('|'); if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u) && k) { nuevo = { u, k }; localStorage.removeItem('insp-cache'); if (!P('insp-enlace', nuevo)) quieto = 'No queda sitio en este navegador para guardar el enlace personal: al cerrar habrá que abrirlo de nuevo.'; } else window.inspEstado = 'Ese enlace personal no es válido o está incompleto.'; history.replaceState(null, '', location.pathname); }
-const E = nuevo || G('insp-enlace'), COLS = ['piezas', 'ideas', 'radar', 'tableros', 'ajustes', 'textos', 'versiones', 'canales'];
+const E = nuevo || G('insp-enlace'), COLS = ['piezas', 'ideas', 'radar', 'tableros', 'ajustes', 'textos', 'versiones', 'canales', 'porver', 'grupo'];
 let S = G('insp-cache') || {}, cola = G('insp-cola') || [], oyen = [], visto = !!G('insp-cache'), fresco = false, enviando = false, ult = 0, envios = 0;
 COLS.forEach(c => S[c] = S[c] || {}); S.lotes = {};
 const copia = x => JSON.parse(JSON.stringify(x)), estado = t => { window.inspEstado = t; dispatchEvent(new CustomEvent('insp-estado', { detail: t })); };
